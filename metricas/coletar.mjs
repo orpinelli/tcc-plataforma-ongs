@@ -13,7 +13,8 @@ const PASTA_RESULTADOS = path.join(RAIZ, "metricas", "resultados");
 const LIMITE_ARQUIVO_GRANDE = 150; // linhas
 const LIMITE_COGNITIVA = 15; // padrão do SonarQube
 // Instrumentação do painel (idêntica nos dois MVPs) não entra nas métricas.
-const IGNORADOS = /[\\/]monitoramento[\\/]/;
+// Fora da medição: instrumentação do TCC e a animação da página inicial (código idêntico nos dois MVPs).
+const IGNORADOS = /([\\/]monitoramento[\\/])|MaosPontilhadas\.tsx$/;
 
 // ---------- utilidades ----------
 function listarArquivos(pasta) {
@@ -67,7 +68,7 @@ async function medirComplexidade(src) {
     cwd: RAIZ,
     overrideConfigFile: true,
     overrideConfig: [
-      { ignores: ["**/monitoramento/**"] },
+      { ignores: ["**/monitoramento/**", "**/MaosPontilhadas.tsx"] },
       {
         files: ["**/*.{ts,tsx}"],
         languageOptions: { parser: tseslint.parser, parserOptions: { ecmaFeatures: { jsx: true } } },
@@ -101,7 +102,7 @@ async function medirComplexidade(src) {
 function medirDuplicacao(src, id) {
   const saida = path.join(PASTA_RESULTADOS, "tmp", `jscpd-${id}`);
   fs.rmSync(saida, { recursive: true, force: true });
-  capturar(`npx jscpd "${src}" --reporters json --output "${saida}" --min-tokens 40 --format "typescript,tsx" --ignore "**/monitoramento/**" --silent`);
+  capturar(`npx jscpd "${src}" --reporters json --output "${saida}" --min-tokens 40 --format "typescript,tsx" --ignore "**/monitoramento/**,**/MaosPontilhadas.tsx" --silent`);
   const arquivo = path.join(saida, "jscpd-report.json");
   if (!fs.existsSync(arquivo)) throw new Error("jscpd não gerou o relatório em " + saida);
   const { total } = JSON.parse(fs.readFileSync(arquivo, "utf8")).statistics;

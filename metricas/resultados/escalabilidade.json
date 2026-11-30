@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-11-30T10:58:10.247Z",
+  "geradoEm": "2026-11-30T12:05:34.185Z",
   "experimentos": [
     {
       "id": "voluntariado",
@@ -11,6 +11,9 @@
       "A": {
         "arquivosAlterados": 2,
         "arquivosNovos": 0,
+        "linhasEmArquivosExistentes": 15,
+        "maiorMudancaEmUmArquivo": 9,
+        "maiorArquivoTocado": 199,
         "trechosAlterados": 6,
         "linhasAdicionadas": 12,
         "linhasRemovidas": 3,
@@ -22,6 +25,9 @@
       "B": {
         "arquivosAlterados": 1,
         "arquivosNovos": 0,
+        "linhasEmArquivosExistentes": 7,
+        "maiorMudancaEmUmArquivo": 7,
+        "maiorArquivoTocado": 50,
         "trechosAlterados": 1,
         "linhasAdicionadas": 7,
         "linhasRemovidas": 0,
@@ -40,6 +46,9 @@
       "A": {
         "arquivosAlterados": 9,
         "arquivosNovos": 3,
+        "linhasEmArquivosExistentes": 15,
+        "maiorMudancaEmUmArquivo": 94,
+        "maiorArquivoTocado": 198,
         "trechosAlterados": 14,
         "linhasAdicionadas": 260,
         "linhasRemovidas": 0,
@@ -58,6 +67,9 @@
       "B": {
         "arquivosAlterados": 19,
         "arquivosNovos": 10,
+        "linhasEmArquivosExistentes": 61,
+        "maiorMudancaEmUmArquivo": 44,
+        "maiorArquivoTocado": 85,
         "trechosAlterados": 44,
         "linhasAdicionadas": 293,
         "linhasRemovidas": 17,
@@ -81,6 +93,434 @@
           "features/prestacao-contas/actions.ts",
           "hooks/useAcaoFormulario.ts",
           "lib/ia/gemini.ts"
+        ]
+      }
+    },
+    {
+      "id": "identidade-visual",
+      "descricao": "E3 · Nova identidade visual, página inicial e busca",
+      "porte": "Grande",
+      "branch": "evolucao/v2",
+      "inicio": "f1dfaef7f28f1aad8589ba0de9b0ed4640d60997",
+      "fim": "7a93e536ab3b64311322f532ea6463b014e9bd93",
+      "A": {
+        "arquivosAlterados": 21,
+        "arquivosNovos": 2,
+        "linhasEmArquivosExistentes": 602,
+        "maiorMudancaEmUmArquivo": 177,
+        "maiorArquivoTocado": 198,
+        "trechosAlterados": 147,
+        "linhasAdicionadas": 594,
+        "linhasRemovidas": 223,
+        "arquivos": [
+          "app/Assistente.tsx",
+          "app/ListaEntidades.tsx",
+          "app/MaosPontilhadas.tsx",
+          "app/[slug]/page.tsx",
+          "app/admin/BotoesStatus.tsx",
+          "app/admin/page.tsx",
+          "app/cadastrar/page.tsx",
+          "app/entidades/page.tsx",
+          "app/entrar/page.tsx",
+          "app/error.tsx",
+          "app/globals.css",
+          "app/layout.tsx",
+          "app/page.tsx",
+          "app/painel/FormEntidade.tsx",
+          "app/painel/layout.tsx",
+          "app/painel/necessidades/GerenciarNecessidades.tsx",
+          "app/painel/necessidades/page.tsx",
+          "app/painel/page.tsx",
+          "app/painel/perfil/page.tsx",
+          "app/painel/prestacao-contas/GerenciarPrestacoes.tsx",
+          "app/painel/prestacao-contas/page.tsx"
+        ]
+      },
+      "B": {
+        "arquivosAlterados": 49,
+        "arquivosNovos": 11,
+        "linhasEmArquivosExistentes": 318,
+        "maiorMudancaEmUmArquivo": 177,
+        "maiorArquivoTocado": 177,
+        "trechosAlterados": 82,
+        "linhasAdicionadas": 616,
+        "linhasRemovidas": 125,
+        "arquivos": [
+          "app/admin/page.tsx",
+          "app/entidades/page.tsx",
+          "app/error.tsx",
+          "app/globals.css",
+          "app/layout.tsx",
+          "app/page.tsx",
+          "app/painel/layout.tsx",
+          "components/atoms/Alerta.tsx",
+          "components/atoms/BarraProgresso.tsx",
+          "components/atoms/Botao.tsx",
+          "components/atoms/Rotulo.tsx",
+          "components/atoms/Selo.tsx",
+          "components/atoms/Titulo.tsx",
+          "components/atoms/estilos.ts",
+          "components/molecules/Cartao.tsx",
+          "components/molecules/CartaoIndicador.tsx",
+          "components/molecules/EstadoVazio.tsx",
+          "components/molecules/Tabela.tsx",
+          "components/organisms/Cabecalho.tsx",
+          "components/organisms/MaosPontilhadas.tsx",
+          "components/organisms/MenuPainel.tsx",
+          "components/organisms/Rodape.tsx",
+          "components/organisms/index.ts",
+          "components/templates/ModeloPagina.tsx",
+          "features/admin/components/TabelaEntidadesAdmin.tsx",
+          "features/assistente/components/Assistente.tsx",
+          "features/assistente/components/RespostaAssistente.tsx",
+          "features/auth/components/FormCadastro.tsx",
+          "features/auth/components/FormLogin.tsx",
+          "features/entidades/components/CabecalhoEntidade.tsx",
+          "features/entidades/components/CartaoEntidade.tsx",
+          "features/entidades/containers/PaginaEntidadeContainer.tsx",
+          "features/entidades/containers/ResumoPainelContainer.tsx",
+          "features/institucional/components/ChamadaOng.tsx",
+          "features/institucional/components/ComoFunciona.tsx",
+          "features/institucional/components/Destaques.tsx",
+          "features/institucional/components/Hero.tsx",
+          "features/institucional/components/Transparencia.tsx",
+          "features/institucional/components/estilos.ts",
+          "features/institucional/containers/PaginaInicialContainer.tsx",
+          "features/institucional/modelo.ts",
+          "features/institucional/repositorio.ts",
+          "features/necessidades/components/CartaoNecessidade.tsx",
+          "features/necessidades/components/FormNecessidade.tsx",
+          "features/necessidades/components/ItemGestaoNecessidade.tsx",
+          "features/prestacao-contas/components/FormPrestacao.tsx",
+          "features/prestacao-contas/components/TabelaPrestacoes.tsx",
+          "lib/formatadores.ts",
+          "providers/NotificacaoProvider.tsx"
+        ]
+      }
+    },
+    {
+      "id": "doacao",
+      "descricao": "E4 · Simulação de doação (Pix ou cartão)",
+      "porte": "Médio",
+      "branch": "evolucao/v2",
+      "inicio": "7a93e536ab3b64311322f532ea6463b014e9bd93",
+      "fim": "0344cb71ce974a81c7f81cd92e3bd4d7168379ed",
+      "A": {
+        "arquivosAlterados": 2,
+        "arquivosNovos": 1,
+        "linhasEmArquivosExistentes": 6,
+        "maiorMudancaEmUmArquivo": 177,
+        "maiorArquivoTocado": 177,
+        "trechosAlterados": 3,
+        "linhasAdicionadas": 183,
+        "linhasRemovidas": 0,
+        "arquivos": [
+          "app/[slug]/BotaoDoar.tsx",
+          "app/[slug]/page.tsx"
+        ]
+      },
+      "B": {
+        "arquivosAlterados": 17,
+        "arquivosNovos": 12,
+        "linhasEmArquivosExistentes": 19,
+        "maiorMudancaEmUmArquivo": 40,
+        "maiorArquivoTocado": 44,
+        "trechosAlterados": 20,
+        "linhasAdicionadas": 273,
+        "linhasRemovidas": 5,
+        "arquivos": [
+          "components/atoms/estilos.ts",
+          "components/molecules/Modal.tsx",
+          "components/molecules/index.ts",
+          "features/doacoes/actions.ts",
+          "features/doacoes/components/BotaoDoar.tsx",
+          "features/doacoes/components/EtapaCartao.tsx",
+          "features/doacoes/components/EtapaConcluida.tsx",
+          "features/doacoes/components/EtapaEscolha.tsx",
+          "features/doacoes/components/EtapaPix.tsx",
+          "features/doacoes/components/RodapeEtapa.tsx",
+          "features/doacoes/hooks/useFluxoDoacao.ts",
+          "features/doacoes/modelo.ts",
+          "features/doacoes/repositorio.ts",
+          "features/doacoes/schemas.ts",
+          "features/entidades/containers/PaginaEntidadeContainer.tsx",
+          "features/necessidades/components/CartaoNecessidade.tsx",
+          "features/necessidades/components/ListaNecessidades.tsx"
+        ]
+      }
+    },
+    {
+      "id": "graficos",
+      "descricao": "E5 · Transparência com gráficos",
+      "porte": "Pequeno",
+      "branch": "evolucao/v2",
+      "inicio": "0344cb71ce974a81c7f81cd92e3bd4d7168379ed",
+      "fim": "49f4275655223ddc899f8b0d8f5186db0316e295",
+      "A": {
+        "arquivosAlterados": 1,
+        "arquivosNovos": 0,
+        "linhasEmArquivosExistentes": 55,
+        "maiorMudancaEmUmArquivo": 55,
+        "maiorArquivoTocado": 180,
+        "trechosAlterados": 3,
+        "linhasAdicionadas": 52,
+        "linhasRemovidas": 3,
+        "arquivos": [
+          "app/[slug]/page.tsx"
+        ]
+      },
+      "B": {
+        "arquivosAlterados": 5,
+        "arquivosNovos": 3,
+        "linhasEmArquivosExistentes": 3,
+        "maiorMudancaEmUmArquivo": 57,
+        "maiorArquivoTocado": 57,
+        "trechosAlterados": 6,
+        "linhasAdicionadas": 98,
+        "linhasRemovidas": 0,
+        "arquivos": [
+          "components/molecules/Graficos.tsx",
+          "components/molecules/index.ts",
+          "features/entidades/containers/PaginaEntidadeContainer.tsx",
+          "features/prestacao-contas/components/GraficosTransparencia.tsx",
+          "features/prestacao-contas/graficos.ts"
+        ]
+      }
+    },
+    {
+      "id": "campanhas",
+      "descricao": "E6 · Campanhas com prazo",
+      "porte": "Médio",
+      "branch": "evolucao/v2",
+      "inicio": "49f4275655223ddc899f8b0d8f5186db0316e295",
+      "fim": "4870bc51b76d3d0b6f2545bbabab9d66ea330fa8",
+      "A": {
+        "arquivosAlterados": 4,
+        "arquivosNovos": 2,
+        "linhasEmArquivosExistentes": 49,
+        "maiorMudancaEmUmArquivo": 146,
+        "maiorArquivoTocado": 226,
+        "trechosAlterados": 5,
+        "linhasAdicionadas": 222,
+        "linhasRemovidas": 0,
+        "arquivos": [
+          "app/[slug]/page.tsx",
+          "app/painel/campanhas/GerenciarCampanhas.tsx",
+          "app/painel/campanhas/page.tsx",
+          "app/painel/layout.tsx"
+        ]
+      },
+      "B": {
+        "arquivosAlterados": 11,
+        "arquivosNovos": 9,
+        "linhasEmArquivosExistentes": 14,
+        "maiorMudancaEmUmArquivo": 34,
+        "maiorArquivoTocado": 57,
+        "trechosAlterados": 14,
+        "linhasAdicionadas": 224,
+        "linhasRemovidas": 1,
+        "arquivos": [
+          "app/painel/campanhas/page.tsx",
+          "components/organisms/MenuPainel.tsx",
+          "features/campanhas/actions.ts",
+          "features/campanhas/components/CartaoCampanha.tsx",
+          "features/campanhas/components/FormCampanha.tsx",
+          "features/campanhas/components/ListaCampanhas.tsx",
+          "features/campanhas/containers/GestaoCampanhasContainer.tsx",
+          "features/campanhas/modelo.ts",
+          "features/campanhas/repositorio.ts",
+          "features/campanhas/schemas.ts",
+          "features/entidades/containers/PaginaEntidadeContainer.tsx"
+        ]
+      }
+    },
+    {
+      "id": "novidades",
+      "descricao": "E7 · Mural de novidades",
+      "porte": "Médio",
+      "branch": "evolucao/v2",
+      "inicio": "4870bc51b76d3d0b6f2545bbabab9d66ea330fa8",
+      "fim": "3365f4da420fe44f8edd999ed7ff383dfcd64de6",
+      "A": {
+        "arquivosAlterados": 6,
+        "arquivosNovos": 3,
+        "linhasEmArquivosExistentes": 27,
+        "maiorMudancaEmUmArquivo": 91,
+        "maiorArquivoTocado": 247,
+        "trechosAlterados": 7,
+        "linhasAdicionadas": 191,
+        "linhasRemovidas": 0,
+        "arquivos": [
+          "app/[slug]/page.tsx",
+          "app/layout.tsx",
+          "app/novidades/page.tsx",
+          "app/painel/layout.tsx",
+          "app/painel/novidades/GerenciarNovidades.tsx",
+          "app/painel/novidades/page.tsx"
+        ]
+      },
+      "B": {
+        "arquivosAlterados": 15,
+        "arquivosNovos": 11,
+        "linhasEmArquivosExistentes": 16,
+        "maiorMudancaEmUmArquivo": 38,
+        "maiorArquivoTocado": 68,
+        "trechosAlterados": 18,
+        "linhasAdicionadas": 230,
+        "linhasRemovidas": 1,
+        "arquivos": [
+          "app/novidades/page.tsx",
+          "app/painel/novidades/page.tsx",
+          "components/organisms/Cabecalho.tsx",
+          "components/organisms/MenuPainel.tsx",
+          "features/entidades/containers/PaginaEntidadeContainer.tsx",
+          "features/novidades/actions.ts",
+          "features/novidades/components/CartaoNovidade.tsx",
+          "features/novidades/components/FormNovidade.tsx",
+          "features/novidades/components/ListaNovidades.tsx",
+          "features/novidades/containers/GestaoNovidadesContainer.tsx",
+          "features/novidades/containers/MuralContainer.tsx",
+          "features/novidades/modelo.ts",
+          "features/novidades/repositorio.ts",
+          "features/novidades/schemas.ts",
+          "lib/formatadores.ts"
+        ]
+      }
+    },
+    {
+      "id": "seguir",
+      "descricao": "E8 · Seguir ONGs",
+      "porte": "Pequeno",
+      "branch": "evolucao/v2",
+      "inicio": "3365f4da420fe44f8edd999ed7ff383dfcd64de6",
+      "fim": "ddfc7bda9212f59a775ff2ad729537967d59a27b",
+      "A": {
+        "arquivosAlterados": 4,
+        "arquivosNovos": 2,
+        "linhasEmArquivosExistentes": 9,
+        "maiorMudancaEmUmArquivo": 56,
+        "maiorArquivoTocado": 251,
+        "trechosAlterados": 5,
+        "linhasAdicionadas": 97,
+        "linhasRemovidas": 1,
+        "arquivos": [
+          "app/[slug]/BotaoSeguir.tsx",
+          "app/[slug]/page.tsx",
+          "app/layout.tsx",
+          "app/seguindo/page.tsx"
+        ]
+      },
+      "B": {
+        "arquivosAlterados": 8,
+        "arquivosNovos": 5,
+        "linhasEmArquivosExistentes": 14,
+        "maiorMudancaEmUmArquivo": 35,
+        "maiorArquivoTocado": 72,
+        "trechosAlterados": 10,
+        "linhasAdicionadas": 120,
+        "linhasRemovidas": 3,
+        "arquivos": [
+          "app/seguindo/page.tsx",
+          "components/organisms/Cabecalho.tsx",
+          "features/entidades/components/CabecalhoEntidade.tsx",
+          "features/entidades/containers/PaginaEntidadeContainer.tsx",
+          "features/seguir/armazenamento.ts",
+          "features/seguir/components/BotaoSeguir.tsx",
+          "features/seguir/components/ListaSeguindo.tsx",
+          "features/seguir/hooks/useSeguindo.ts"
+        ]
+      }
+    },
+    {
+      "id": "sobre-contato-mapa",
+      "descricao": "E9 · Sobre, contato e mapa",
+      "porte": "Médio",
+      "branch": "evolucao/v2",
+      "inicio": "ddfc7bda9212f59a775ff2ad729537967d59a27b",
+      "fim": "5e24236c7cff517996100bcea33906f36c40e676",
+      "A": {
+        "arquivosAlterados": 2,
+        "arquivosNovos": 0,
+        "linhasEmArquivosExistentes": 190,
+        "maiorMudancaEmUmArquivo": 97,
+        "maiorArquivoTocado": 330,
+        "trechosAlterados": 11,
+        "linhasAdicionadas": 177,
+        "linhasRemovidas": 13,
+        "arquivos": [
+          "app/[slug]/page.tsx",
+          "app/painel/FormEntidade.tsx"
+        ]
+      },
+      "B": {
+        "arquivosAlterados": 10,
+        "arquivosNovos": 4,
+        "linhasEmArquivosExistentes": 84,
+        "maiorMudancaEmUmArquivo": 32,
+        "maiorArquivoTocado": 95,
+        "trechosAlterados": 16,
+        "linhasAdicionadas": 167,
+        "linhasRemovidas": 13,
+        "arquivos": [
+          "features/entidades/components/CabecalhoEntidade.tsx",
+          "features/entidades/components/ContatoEntidade.tsx",
+          "features/entidades/components/FormEntidade.tsx",
+          "features/entidades/components/MapaEntidade.tsx",
+          "features/entidades/components/SobreEntidade.tsx",
+          "features/entidades/containers/PaginaEntidadeContainer.tsx",
+          "features/entidades/contato.ts",
+          "features/entidades/modelo.ts",
+          "features/entidades/repositorio.ts",
+          "features/entidades/schemas.ts"
+        ]
+      }
+    },
+    {
+      "id": "galeria",
+      "descricao": "E10 · Galeria de fotos",
+      "porte": "Médio",
+      "branch": "evolucao/v2",
+      "inicio": "5e24236c7cff517996100bcea33906f36c40e676",
+      "fim": "4a4f2538b9e833d741d2b0a9bc0e204e2839cff5",
+      "A": {
+        "arquivosAlterados": 5,
+        "arquivosNovos": 3,
+        "linhasEmArquivosExistentes": 18,
+        "maiorMudancaEmUmArquivo": 113,
+        "maiorArquivoTocado": 345,
+        "trechosAlterados": 7,
+        "linhasAdicionadas": 197,
+        "linhasRemovidas": 0,
+        "arquivos": [
+          "app/[slug]/Galeria.tsx",
+          "app/[slug]/page.tsx",
+          "app/painel/galeria/GerenciarGaleria.tsx",
+          "app/painel/galeria/page.tsx",
+          "app/painel/layout.tsx"
+        ]
+      },
+      "B": {
+        "arquivosAlterados": 12,
+        "arquivosNovos": 9,
+        "linhasEmArquivosExistentes": 16,
+        "maiorMudancaEmUmArquivo": 39,
+        "maiorArquivoTocado": 93,
+        "trechosAlterados": 15,
+        "linhasAdicionadas": 209,
+        "linhasRemovidas": 1,
+        "arquivos": [
+          "next.config.ts",
+          "app/painel/galeria/page.tsx",
+          "components/organisms/MenuPainel.tsx",
+          "features/entidades/containers/PaginaEntidadeContainer.tsx",
+          "features/galeria/actions.ts",
+          "features/galeria/components/FormFoto.tsx",
+          "features/galeria/components/Galeria.tsx",
+          "features/galeria/components/GradeFotosGestao.tsx",
+          "features/galeria/containers/GestaoGaleriaContainer.tsx",
+          "features/galeria/modelo.ts",
+          "features/galeria/repositorio.ts",
+          "features/galeria/schemas.ts"
         ]
       }
     }

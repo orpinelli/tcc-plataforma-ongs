@@ -26,6 +26,9 @@ const METRICAS_ESCALA = [
   { chave: "trechosAlterados", rotulo: "Trechos de código alterados", melhor: "menor" },
   { chave: "linhasAdicionadas", rotulo: "Linhas adicionadas", melhor: "menor" },
   { chave: "linhasRemovidas", rotulo: "Linhas removidas", melhor: "menor" },
+  { chave: "linhasEmArquivosExistentes", rotulo: "Linhas mudadas em arquivos que já existiam", melhor: "menor" },
+  { chave: "maiorMudancaEmUmArquivo", rotulo: "Maior mudança em um único arquivo (linhas)", melhor: "menor" },
+  { chave: "maiorArquivoTocado", rotulo: "Tamanho do maior arquivo alterado (linhas)", melhor: "menor" },
 ];
 
 function vencedor(m, a, b) {
