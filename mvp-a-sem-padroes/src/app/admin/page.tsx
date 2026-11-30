@@ -73,13 +73,13 @@ export default async function Admin() {
                 </td>
                 <td className="px-4 py-2">
                   {e.status === "aprovada" && (
-                    <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-medium text-emerald-800">Aprovada</span>
+                    <span className="rounded-full bg-tinta px-2.5 py-0.5 text-xs font-medium text-white">Aprovada</span>
                   )}
                   {e.status === "pendente" && (
-                    <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-medium text-amber-800">Pendente</span>
+                    <span className="rounded-full border border-dashed border-suave bg-white px-2.5 py-0.5 text-xs font-medium text-apoio">Pendente</span>
                   )}
                   {e.status === "rejeitada" && (
-                    <span className="rounded-full bg-red-100 px-2.5 py-0.5 text-xs font-medium text-red-800">Rejeitada</span>
+                    <span className="rounded-full border border-red-200 bg-white px-2.5 py-0.5 text-xs font-medium text-red-700">Rejeitada</span>
                   )}
                 </td>
                 <td className="px-4 py-2 text-right">

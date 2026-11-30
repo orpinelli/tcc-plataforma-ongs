@@ -149,7 +149,7 @@ export default function FormEntidade({ entidade }: { entidade?: Dados }) {
         <textarea id="historia" rows={5} value={dados.historia} onChange={(e) => alterar("historia", e.target.value)} className={classeCampo} />
       </div>
       {erro && <p className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700">{erro}</p>}
-      {sucesso && <p className="rounded-full bg-emerald-50 px-3 py-2 text-sm text-tinta">{sucesso}</p>}
+      {sucesso && <p className="rounded-xl border border-borda bg-white px-3 py-2 text-sm text-tinta">{sucesso}</p>}
       <button
         type="submit"
         disabled={salvando}

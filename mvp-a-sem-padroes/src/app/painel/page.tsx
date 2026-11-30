@@ -36,13 +36,13 @@ export default async function Painel() {
       <div className="flex flex-wrap items-center gap-3">
         <h1 className="text-[clamp(28px,2.4vw,40px)] font-medium tracking-[-0.03em] text-tinta">{entidade.nome}</h1>
         {entidade.status === "aprovada" && (
-          <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-medium text-emerald-800">Aprovada</span>
+          <span className="rounded-full bg-tinta px-2.5 py-0.5 text-xs font-medium text-white">Aprovada</span>
         )}
         {entidade.status === "pendente" && (
-          <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-medium text-amber-800">Aguardando aprovação</span>
+          <span className="rounded-full border border-dashed border-suave bg-white px-2.5 py-0.5 text-xs font-medium text-apoio">Aguardando aprovação</span>
         )}
         {entidade.status === "rejeitada" && (
-          <span className="rounded-full bg-red-100 px-2.5 py-0.5 text-xs font-medium text-red-800">Rejeitada</span>
+          <span className="rounded-full border border-red-200 bg-white px-2.5 py-0.5 text-xs font-medium text-red-700">Rejeitada</span>
         )}
       </div>
       {entidade.status === "aprovada" ? (

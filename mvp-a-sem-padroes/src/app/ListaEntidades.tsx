@@ -72,7 +72,7 @@ export default function ListaEntidades({ entidades }: { entidades: Entidade[] })
               href={"/" + e.slug}
               className="rounded-2xl border border-borda bg-white p-5 transition hover:border-tinta"
             >
-              <span className="inline-block rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-medium text-emerald-800">{e.causa}</span>
+              <span className="inline-block rounded-full bg-tinta px-2.5 py-0.5 text-xs font-medium text-white">{e.causa}</span>
               <h2 className="mt-3 text-lg font-semibold text-tinta">{e.nome}</h2>
               <p className="mt-1 text-sm text-suave">
                 {e.cidade}

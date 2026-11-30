@@ -153,12 +153,12 @@ export default function GerenciarNecessidades({ entidadeId, necessidades }: { en
               <div className="flex items-center gap-2">
                 <h3 className="font-semibold text-tinta">{n.titulo}</h3>
                 {n.tipo === "dinheiro" ? (
-                  <span className="rounded-full bg-sky-100 px-2.5 py-0.5 text-xs font-medium text-sky-800">Dinheiro</span>
+                  <span className="rounded-full border border-borda bg-white px-2.5 py-0.5 text-xs font-medium text-tinta">Dinheiro</span>
                 ) : (
-                  <span className="rounded-full bg-violet-100 px-2.5 py-0.5 text-xs font-medium text-violet-800">Item</span>
+                  <span className="rounded-full border border-borda bg-fundo px-2.5 py-0.5 text-xs font-medium text-apoio">Item</span>
                 )}
                 {n.status === "concluida" && (
-                  <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-medium text-emerald-800">Concluída</span>
+                  <span className="rounded-full bg-tinta px-2.5 py-0.5 text-xs font-medium text-white">Concluída</span>
                 )}
               </div>
               <div className="flex gap-2">

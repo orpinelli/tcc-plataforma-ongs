@@ -27,7 +27,7 @@ export default async function PaginaEntidade({ params }: PageProps<"/[slug]">) {
   return (
     <div className="mx-auto max-w-6xl space-y-10 px-6 pt-32 pb-20">
       <section className="rounded-2xl border border-borda bg-white p-6">
-        <span className="inline-block rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-medium text-emerald-800">{entidade.causa}</span>
+        <span className="inline-block rounded-full bg-tinta px-2.5 py-0.5 text-xs font-medium text-white">{entidade.causa}</span>
         <h1 className="mt-4 text-[clamp(32px,3vw,52px)] font-medium tracking-[-0.03em] text-tinta">{entidade.nome}</h1>
         <p className="mt-1 text-sm text-suave">
           {entidade.cidade}
@@ -61,9 +61,9 @@ export default async function PaginaEntidade({ params }: PageProps<"/[slug]">) {
                   <div className="flex items-start justify-between gap-2">
                     <h3 className="font-semibold text-tinta">{n.titulo}</h3>
                     {n.tipo === "dinheiro" ? (
-                      <span className="rounded-full bg-sky-100 px-2.5 py-0.5 text-xs font-medium text-sky-800">Dinheiro</span>
+                      <span className="rounded-full border border-borda bg-white px-2.5 py-0.5 text-xs font-medium text-tinta">Dinheiro</span>
                     ) : (
-                      <span className="rounded-full bg-violet-100 px-2.5 py-0.5 text-xs font-medium text-violet-800">Item</span>
+                      <span className="rounded-full border border-borda bg-fundo px-2.5 py-0.5 text-xs font-medium text-apoio">Item</span>
                     )}
                   </div>
                   {n.descricao && <p className="mt-2 text-sm text-apoio">{n.descricao}</p>}
