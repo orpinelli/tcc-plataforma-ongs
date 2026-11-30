@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import BotaoDoar from "./BotaoDoar";
 import BotaoSeguir from "./BotaoSeguir";
+import Galeria from "./Galeria";
 
 export default async function PaginaEntidade({ params }: PageProps<"/[slug]">) {
   const { slug } = await params;
@@ -36,6 +37,13 @@ export default async function PaginaEntidade({ params }: PageProps<"/[slug]">) {
     .select("*")
     .eq("entidade_id", entidade.id)
     .order("data", { ascending: false });
+
+  const { data: fotos } = await supabase.from("fotos").select("*").eq("entidade_id", entidade.id).order("criado_em", { ascending: false });
+  const galeria = (fotos ?? []).map((f) => ({
+    id: f.id,
+    legenda: f.legenda,
+    url: supabase.storage.from("galeria").getPublicUrl(f.caminho).data.publicUrl,
+  }));
 
   let totalGasto = 0;
   for (const p of prestacoes ?? []) totalGasto += Number(p.valor);
@@ -154,6 +162,13 @@ export default async function PaginaEntidade({ params }: PageProps<"/[slug]">) {
           >
             Ver mapa ampliado
           </a>
+        </section>
+      )}
+
+      {galeria.length > 0 && (
+        <section>
+          <h2 className="mb-4 text-[clamp(22px,1.8vw,30px)] font-medium tracking-tight text-tinta">Galeria</h2>
+          <Galeria fotos={galeria} />
         </section>
       )}
 

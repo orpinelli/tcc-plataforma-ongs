@@ -6,6 +6,7 @@ const itens = [
   { href: "/painel/necessidades", rotulo: "Necessidades" },
   { href: "/painel/campanhas", rotulo: "Campanhas" },
   { href: "/painel/novidades", rotulo: "Novidades" },
+  { href: "/painel/galeria", rotulo: "Galeria" },
   { href: "/painel/prestacao-contas", rotulo: "Prestação de contas" },
 ];
 

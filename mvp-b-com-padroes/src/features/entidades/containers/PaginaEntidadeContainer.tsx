@@ -7,6 +7,8 @@ import { repositorioCampanhas } from "@/features/campanhas/repositorio";
 import { ListaNovidades } from "@/features/novidades/components/ListaNovidades";
 import { repositorioNovidades } from "@/features/novidades/repositorio";
 import { BotaoSeguir } from "@/features/seguir/components/BotaoSeguir";
+import { Galeria } from "@/features/galeria/components/Galeria";
+import { repositorioGaleria } from "@/features/galeria/repositorio";
 import { BotaoDoar } from "@/features/doacoes/components/BotaoDoar";
 import { ListaNecessidades } from "@/features/necessidades/components/ListaNecessidades";
 import { repositorioNecessidades } from "@/features/necessidades/repositorio";
@@ -25,11 +27,12 @@ export async function PaginaEntidadeContainer({ slug }: { slug: string }) {
   const entidade = await repositorioEntidades(db).buscarPublica(slug);
   if (!entidade) notFound();
 
-  const [necessidades, prestacoes, campanhas, novidades] = await Promise.all([
+  const [necessidades, prestacoes, campanhas, novidades, fotos] = await Promise.all([
     repositorioNecessidades(db).listarDaEntidade(entidade.id),
     repositorioPrestacoes(db).listarDaEntidade(entidade.id),
     repositorioCampanhas(db).listarDaEntidade(entidade.id),
     repositorioNovidades(db).listarDaEntidade(entidade.id),
+    repositorioGaleria(db).listarDaEntidade(entidade.id),
   ]);
 
   return (
@@ -44,6 +47,14 @@ export async function PaginaEntidadeContainer({ slug }: { slug: string }) {
       </section>
       {entidade.latitude !== null && entidade.longitude !== null && (
         <MapaEntidade nome={entidade.nome} latitude={entidade.latitude} longitude={entidade.longitude} />
+      )}
+      {fotos.length > 0 && (
+        <section>
+          <Titulo nivel={2} className="mb-4">
+            Galeria
+          </Titulo>
+          <Galeria fotos={fotos} />
+        </section>
       )}
       {campanhas.length > 0 && (
         <section>
