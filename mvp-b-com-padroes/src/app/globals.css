@@ -1,7 +1,45 @@
 @import "tailwindcss";
 
+/* Identidade visual: tinta preta sobre branco quente, fonte Inter. */
+@theme {
+  --color-fundo: #f7f7f5;
+  --color-tinta: #111111;
+  --color-suave: #9a9a9a;
+  --color-apoio: #7b7b7b;
+  --color-borda: #e6e5e1;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
 body {
-  background: #f8faf9;
-  color: #1f2937;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--color-fundo);
+  color: var(--color-tinta);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Brilho arco-íris sob o botão principal (única cor da interface). */
+.brilho-arco-iris {
+  position: relative;
+  display: inline-block;
+}
+.brilho-arco-iris::before {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: -6px;
+  height: 16px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, #ffcf5a, #7dffa8, #5ad7ff, #9b7bff, #ff6fd8, #ffb36b);
+  filter: blur(9px);
+  opacity: 0.85;
+  transition: all 0.3s;
+}
+.brilho-arco-iris:hover::before {
+  opacity: 1;
+  filter: blur(12px);
+  bottom: -9px;
+}
+.brilho-arco-iris > * {
+  position: relative;
 }

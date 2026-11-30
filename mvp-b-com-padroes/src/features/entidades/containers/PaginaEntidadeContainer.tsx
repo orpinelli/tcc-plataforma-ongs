@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { Titulo } from "@/components/atoms";
+import { ModeloConteudo } from "@/components/templates";
 import { createClient } from "@/lib/supabase/server";
 import { ListaNecessidades } from "@/features/necessidades/components/ListaNecessidades";
 import { repositorioNecessidades } from "@/features/necessidades/repositorio";
@@ -20,7 +21,7 @@ export async function PaginaEntidadeContainer({ slug }: { slug: string }) {
   ]);
 
   return (
-    <div className="space-y-8">
+    <ModeloConteudo className="space-y-10">
       <CabecalhoEntidade entidade={entidade} />
       <section>
         <Titulo nivel={2} className="mb-4">
@@ -34,6 +35,6 @@ export async function PaginaEntidadeContainer({ slug }: { slug: string }) {
         </Titulo>
         <TabelaPrestacoes prestacoes={prestacoes} mensagemVazia="Nenhum gasto registrado ainda." />
       </section>
-    </div>
+    </ModeloConteudo>
   );
 }

@@ -39,7 +39,7 @@ export async function ResumoPainelContainer() {
         aprovada ? (
           <>
             Página pública:{" "}
-            <Link href={`/${entidade.slug}`} className="font-medium text-emerald-700 hover:underline">
+            <Link href={`/${entidade.slug}`} className="font-medium text-tinta hover:underline">
               /{entidade.slug}
             </Link>
           </>

@@ -1,10 +1,11 @@
 import { MenuPainel } from "@/components/organisms";
+import { ModeloConteudo } from "@/components/templates";
 
 export default function LayoutPainel({ children }: LayoutProps<"/painel">) {
   return (
-    <div>
+    <ModeloConteudo>
       <MenuPainel />
       {children}
-    </div>
+    </ModeloConteudo>
   );
 }

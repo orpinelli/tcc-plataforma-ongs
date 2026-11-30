@@ -11,11 +11,16 @@ export function ModeloPagina({ titulo, subtitulo, extra, children, estreito }: P
           <Titulo>{titulo}</Titulo>
           {extra}
         </div>
-        {subtitulo && <div className="mt-1 text-sm text-gray-600">{subtitulo}</div>}
+        {subtitulo && <div className="mt-1 text-sm text-apoio">{subtitulo}</div>}
       </div>
       {children}
     </div>
   );
+}
+
+/** Área de conteúdo abaixo do cabeçalho flutuante. */
+export function ModeloConteudo({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  return <div className={`mx-auto max-w-6xl px-6 pt-32 pb-20 ${className}`}>{children}</div>;
 }
 
 /** Layout em duas colunas: formulário à esquerda, lista à direita. */

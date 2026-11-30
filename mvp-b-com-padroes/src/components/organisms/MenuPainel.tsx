@@ -9,9 +9,9 @@ const itens = [
 
 export function MenuPainel() {
   return (
-    <nav className="mb-6 flex flex-wrap gap-2 text-sm">
+    <nav className="mb-8 flex flex-wrap gap-2 text-sm">
       {itens.map((item) => (
-        <Link key={item.href} href={item.href} className="rounded-md border border-gray-200 bg-white px-3 py-1.5 text-gray-700 hover:border-emerald-300">
+        <Link key={item.href} href={item.href} className="rounded-full border border-borda bg-white px-3 py-1.5 text-tinta/80 hover:border-tinta">
           {item.rotulo}
         </Link>
       ))}

@@ -31,7 +31,7 @@ export default function BotoesStatus({ id, status }: { id: string; status: strin
         <button
           disabled={salvando}
           onClick={() => alterar("aprovada")}
-          className="rounded-md bg-emerald-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-60"
+          className="rounded-full bg-tinta px-3.5 py-1.5 text-sm font-medium text-white transition hover:-translate-y-px disabled:opacity-60"
         >
           Aprovar
         </button>
@@ -40,7 +40,7 @@ export default function BotoesStatus({ id, status }: { id: string; status: strin
         <button
           disabled={salvando}
           onClick={() => alterar("rejeitada")}
-          className="rounded-md border border-red-200 px-3 py-1.5 text-sm text-red-700 hover:bg-red-50 disabled:opacity-60"
+          className="rounded-full border border-red-200 px-3.5 py-1.5 text-sm text-red-700 hover:bg-red-50 disabled:opacity-60"
         >
           Rejeitar
         </button>

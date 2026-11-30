@@ -20,7 +20,7 @@ export default async function PrestacaoContas() {
 
   return (
     <div>
-      <h1 className="mb-6 text-2xl font-bold text-gray-900">Prestação de contas</h1>
+      <h1 className="mb-6 text-[clamp(28px,2.4vw,40px)] font-medium tracking-[-0.03em] text-tinta">Prestação de contas</h1>
       <GerenciarPrestacoes entidadeId={entidade.id} prestacoes={prestacoes ?? []} />
     </div>
   );

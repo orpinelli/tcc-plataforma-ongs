@@ -24,28 +24,28 @@ export default async function Admin() {
   const rejeitadas = lista.filter((e) => e.status === "rejeitada").length;
 
   return (
-    <div>
-      <h1 className="text-2xl font-bold text-gray-900">Administração</h1>
-      <p className="mt-1 text-sm text-gray-600">Aprove ou rejeite os cadastros de entidades.</p>
+    <div className="mx-auto max-w-6xl px-6 pt-32 pb-20">
+      <h1 className="text-[clamp(28px,2.4vw,40px)] font-medium tracking-[-0.03em] text-tinta">Administração</h1>
+      <p className="mt-1 text-sm text-apoio">Aprove ou rejeite os cadastros de entidades.</p>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-3">
-        <div className="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
-          <p className="text-sm text-gray-500">Pendentes</p>
-          <p className="mt-1 text-2xl font-bold text-gray-900">{pendentes}</p>
+        <div className="rounded-2xl border border-borda bg-white p-5">
+          <p className="text-sm text-suave">Pendentes</p>
+          <p className="mt-1 text-2xl font-medium tracking-tight text-tinta">{pendentes}</p>
         </div>
-        <div className="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
-          <p className="text-sm text-gray-500">Aprovadas</p>
-          <p className="mt-1 text-2xl font-bold text-gray-900">{aprovadas}</p>
+        <div className="rounded-2xl border border-borda bg-white p-5">
+          <p className="text-sm text-suave">Aprovadas</p>
+          <p className="mt-1 text-2xl font-medium tracking-tight text-tinta">{aprovadas}</p>
         </div>
-        <div className="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
-          <p className="text-sm text-gray-500">Rejeitadas</p>
-          <p className="mt-1 text-2xl font-bold text-gray-900">{rejeitadas}</p>
+        <div className="rounded-2xl border border-borda bg-white p-5">
+          <p className="text-sm text-suave">Rejeitadas</p>
+          <p className="mt-1 text-2xl font-medium tracking-tight text-tinta">{rejeitadas}</p>
         </div>
       </div>
 
-      <div className="mt-6 overflow-x-auto rounded-lg border border-gray-200 bg-white shadow-sm">
+      <div className="mt-6 overflow-x-auto rounded-2xl border border-borda bg-white">
         <table className="w-full text-left text-sm">
-          <thead className="bg-gray-50 text-gray-600">
+          <thead className="bg-fundo text-apoio">
             <tr>
               <th className="px-4 py-2 font-medium">Entidade</th>
               <th className="px-4 py-2 font-medium">Causa</th>
@@ -56,8 +56,8 @@ export default async function Admin() {
           </thead>
           <tbody>
             {lista.map((e) => (
-              <tr key={e.id} className="border-t border-gray-100">
-                <td className="px-4 py-2 font-medium text-gray-900">
+              <tr key={e.id} className="border-t border-borda">
+                <td className="px-4 py-2 font-medium text-tinta">
                   {e.status === "aprovada" ? (
                     <Link href={"/" + e.slug} className="hover:underline">
                       {e.nome}

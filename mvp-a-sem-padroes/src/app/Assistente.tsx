@@ -40,9 +40,9 @@ export default function Assistente() {
   }
 
   return (
-    <section className="mb-8 rounded-lg border border-emerald-200 bg-emerald-50 p-5">
-      <h2 className="font-semibold text-gray-900">Pergunte ao assistente</h2>
-      <p className="mt-1 text-sm text-gray-600">Ex.: &quot;Quem precisa de ração?&quot; ou &quot;Como o Lar Esperança usou as doações?&quot;</p>
+    <section className="mb-8 rounded-2xl border border-borda bg-white p-5">
+      <h2 className="font-semibold text-tinta">Pergunte ao assistente</h2>
+      <p className="mt-1 text-sm text-apoio">Ex.: &quot;Quem precisa de ração?&quot; ou &quot;Como o Lar Esperança usou as doações?&quot;</p>
       <form onSubmit={perguntar} className="mt-3 flex flex-col gap-2 sm:flex-row">
         <input
           value={pergunta}
@@ -50,27 +50,27 @@ export default function Assistente() {
           maxLength={300}
           aria-label="Pergunta para o assistente"
           placeholder="Digite sua pergunta"
-          className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-200"
+          className="w-full rounded-xl border border-borda bg-white px-3 py-2 text-sm focus:border-tinta focus:outline-none"
         />
         <button
           type="submit"
           disabled={carregando}
-          className="rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-60"
+          className="rounded-full bg-tinta px-5 py-2.5 text-sm font-medium text-white transition hover:-translate-y-px disabled:opacity-60"
         >
           {carregando ? "Pensando..." : "Perguntar"}
         </button>
       </form>
-      {erro && <p className="mt-3 rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">{erro}</p>}
+      {erro && <p className="mt-3 rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700">{erro}</p>}
       {resposta && (
-        <div className="mt-4 rounded-md bg-white p-4 text-sm text-gray-800 shadow-sm">
+        <div className="mt-4 rounded-2xl bg-white p-4 text-sm text-tinta">
           <p className="whitespace-pre-line">{resposta}</p>
           {fontes.length > 0 && (
-            <p className="mt-3 text-xs text-gray-500">
+            <p className="mt-3 text-xs text-suave">
               Fontes:{" "}
               {fontes.map((f, i) => (
                 <span key={f.slug}>
                   {i > 0 && ", "}
-                  <Link href={"/" + f.slug} className="font-medium text-emerald-700 hover:underline">
+                  <Link href={"/" + f.slug} className="font-medium text-tinta hover:underline">
                     {f.nome}
                   </Link>
                 </span>

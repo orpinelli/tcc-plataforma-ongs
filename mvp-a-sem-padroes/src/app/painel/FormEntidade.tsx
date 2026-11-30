@@ -86,74 +86,74 @@ export default function FormEntidade({ entidade }: { entidade?: Dados }) {
   }
 
   const classeCampo =
-    "w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-200";
+    "w-full rounded-xl border border-borda bg-white px-3 py-2 text-sm focus:border-tinta focus:outline-none";
 
   return (
-    <form onSubmit={salvar} className="space-y-4 rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
+    <form onSubmit={salvar} className="space-y-4 rounded-2xl border border-borda bg-white p-6">
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="nome" className="mb-1 block text-sm font-medium text-gray-700">
+          <label htmlFor="nome" className="mb-1 block text-sm font-medium text-tinta/80">
             Nome da entidade
           </label>
           <input id="nome" value={dados.nome} onChange={(e) => alterar("nome", e.target.value)} className={classeCampo} />
         </div>
         <div>
-          <label htmlFor="slug" className="mb-1 block text-sm font-medium text-gray-700">
+          <label htmlFor="slug" className="mb-1 block text-sm font-medium text-tinta/80">
             Endereço da página (/{dados.slug || "nome"})
           </label>
           <input id="slug" value={dados.slug} onChange={(e) => alterar("slug", e.target.value)} className={classeCampo} />
         </div>
         <div>
-          <label htmlFor="causa" className="mb-1 block text-sm font-medium text-gray-700">
+          <label htmlFor="causa" className="mb-1 block text-sm font-medium text-tinta/80">
             Causa
           </label>
           <input id="causa" value={dados.causa} onChange={(e) => alterar("causa", e.target.value)} placeholder="Ex.: Idosos, Educação" className={classeCampo} />
         </div>
         <div className="grid grid-cols-3 gap-2">
           <div className="col-span-2">
-            <label htmlFor="cidade" className="mb-1 block text-sm font-medium text-gray-700">
+            <label htmlFor="cidade" className="mb-1 block text-sm font-medium text-tinta/80">
               Cidade
             </label>
             <input id="cidade" value={dados.cidade} onChange={(e) => alterar("cidade", e.target.value)} className={classeCampo} />
           </div>
           <div>
-            <label htmlFor="uf" className="mb-1 block text-sm font-medium text-gray-700">
+            <label htmlFor="uf" className="mb-1 block text-sm font-medium text-tinta/80">
               UF
             </label>
             <input id="uf" maxLength={2} value={dados.uf} onChange={(e) => alterar("uf", e.target.value)} className={classeCampo} />
           </div>
         </div>
         <div>
-          <label htmlFor="email_contato" className="mb-1 block text-sm font-medium text-gray-700">
+          <label htmlFor="email_contato" className="mb-1 block text-sm font-medium text-tinta/80">
             E-mail de contato
           </label>
           <input id="email_contato" value={dados.email_contato} onChange={(e) => alterar("email_contato", e.target.value)} className={classeCampo} />
         </div>
         <div>
-          <label htmlFor="telefone" className="mb-1 block text-sm font-medium text-gray-700">
+          <label htmlFor="telefone" className="mb-1 block text-sm font-medium text-tinta/80">
             Telefone
           </label>
           <input id="telefone" value={dados.telefone} onChange={(e) => alterar("telefone", e.target.value)} className={classeCampo} />
         </div>
       </div>
       <div>
-        <label htmlFor="descricao" className="mb-1 block text-sm font-medium text-gray-700">
+        <label htmlFor="descricao" className="mb-1 block text-sm font-medium text-tinta/80">
           Descrição curta
         </label>
         <textarea id="descricao" rows={2} value={dados.descricao} onChange={(e) => alterar("descricao", e.target.value)} className={classeCampo} />
       </div>
       <div>
-        <label htmlFor="historia" className="mb-1 block text-sm font-medium text-gray-700">
+        <label htmlFor="historia" className="mb-1 block text-sm font-medium text-tinta/80">
           História
         </label>
         <textarea id="historia" rows={5} value={dados.historia} onChange={(e) => alterar("historia", e.target.value)} className={classeCampo} />
       </div>
-      {erro && <p className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">{erro}</p>}
-      {sucesso && <p className="rounded-md bg-emerald-50 px-3 py-2 text-sm text-emerald-700">{sucesso}</p>}
+      {erro && <p className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700">{erro}</p>}
+      {sucesso && <p className="rounded-full bg-emerald-50 px-3 py-2 text-sm text-tinta">{sucesso}</p>}
       <button
         type="submit"
         disabled={salvando}
-        className="rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-60"
+        className="rounded-full bg-tinta px-5 py-2.5 text-sm font-medium text-white transition hover:-translate-y-px disabled:opacity-60"
       >
         {salvando ? "Salvando..." : entidade ? "Salvar alterações" : "Enviar cadastro"}
       </button>

@@ -12,7 +12,7 @@ export function FormPrestacao() {
   return (
     <Cartao className="p-6">
       <form ref={formRef} onSubmit={aoEnviar} className="space-y-4">
-        <h2 className="font-semibold text-gray-900">Novo gasto</h2>
+        <h2 className="font-semibold text-tinta">Novo gasto</h2>
         <CampoFormulario id="data" rotulo="Data" erros={erros.data}>
           <Campo id="data" name="data" type="date" defaultValue={new Date().toISOString().slice(0, 10)} />
         </CampoFormulario>
