@@ -14,6 +14,9 @@ import { GraficosTransparencia } from "@/features/prestacao-contas/components/Gr
 import { TabelaPrestacoes } from "@/features/prestacao-contas/components/TabelaPrestacoes";
 import { repositorioPrestacoes } from "@/features/prestacao-contas/repositorio";
 import { CabecalhoEntidade } from "../components/CabecalhoEntidade";
+import { ContatoEntidade } from "../components/ContatoEntidade";
+import { MapaEntidade } from "../components/MapaEntidade";
+import { SobreEntidade } from "../components/SobreEntidade";
 import { repositorioEntidades } from "../repositorio";
 
 /** Página pública da entidade: compõe três features (entidade, necessidades e prestação de contas). */
@@ -35,6 +38,13 @@ export async function PaginaEntidadeContainer({ slug }: { slug: string }) {
         entidade={entidade}
         acao={<BotaoSeguir ong={{ slug: entidade.slug, nome: entidade.nome, causa: entidade.causa, cidade: entidade.cidade, uf: entidade.uf }} />}
       />
+      <section className="grid gap-4 md:grid-cols-3">
+        <SobreEntidade entidade={entidade} />
+        <ContatoEntidade entidade={entidade} />
+      </section>
+      {entidade.latitude !== null && entidade.longitude !== null && (
+        <MapaEntidade nome={entidade.nome} latitude={entidade.latitude} longitude={entidade.longitude} />
+      )}
       {campanhas.length > 0 && (
         <section>
           <Titulo nivel={2} className="mb-4">

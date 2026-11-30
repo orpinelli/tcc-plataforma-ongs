@@ -14,6 +14,11 @@ export type Entidade = {
   uf: string;
   emailContato: string;
   telefone: string;
+  endereco: string;
+  latitude: number | null;
+  longitude: number | null;
+  anoFundacao: number | null;
+  site: string;
   status: StatusEntidade;
 };
 

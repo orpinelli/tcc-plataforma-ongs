@@ -23,6 +23,7 @@ export default async function PaginaEntidade({ params }: PageProps<"/[slug]">) {
     .eq("entidade_id", entidade.id)
     .order("termina_em", { ascending: false });
   const hoje = new Date().toISOString().slice(0, 10);
+  const digitos = (entidade.telefone ?? "").replace(/\D/g, "");
 
   const { data: novidades } = await supabase
     .from("novidades")
@@ -66,17 +67,95 @@ export default async function PaginaEntidade({ params }: PageProps<"/[slug]">) {
           {entidade.uf ? " - " + entidade.uf : ""}
         </p>
         <p className="mt-4 text-tinta/80">{entidade.descricao}</p>
-        {entidade.historia && (
-          <div className="mt-6">
-            <h2 className="text-lg font-semibold text-tinta">Nossa história</h2>
-            <p className="mt-2 whitespace-pre-line text-tinta/80">{entidade.historia}</p>
-          </div>
-        )}
-        <div className="mt-6 flex flex-wrap gap-4 text-sm text-apoio">
-          {entidade.email_contato && <span>E-mail: {entidade.email_contato}</span>}
-          {entidade.telefone && <span>Telefone: {entidade.telefone}</span>}
+      </section>
+
+      <section className="grid gap-4 md:grid-cols-3">
+        <div className="rounded-2xl border border-borda bg-white p-6 md:col-span-2">
+          <h2 className="text-lg font-semibold text-tinta">Sobre a ONG</h2>
+          <p className="mt-2 whitespace-pre-line text-tinta/80">{entidade.historia || entidade.descricao}</p>
+          {(entidade.ano_fundacao || entidade.site) && (
+            <div className="mt-4 flex flex-wrap gap-4 text-sm text-apoio">
+              {entidade.ano_fundacao && <span>Fundada em {entidade.ano_fundacao}</span>}
+              {entidade.site && (
+                <a href={entidade.site} target="_blank" rel="noopener noreferrer" className="font-medium text-tinta hover:underline">
+                  Visitar o site
+                </a>
+              )}
+            </div>
+          )}
+        </div>
+        <div className="rounded-2xl border border-borda bg-white p-6">
+          <h2 className="text-lg font-semibold text-tinta">Contato</h2>
+          {!entidade.telefone && !entidade.email_contato && !entidade.endereco ? (
+            <p className="mt-3 text-sm text-suave">Nenhum contato informado.</p>
+          ) : (
+            <dl className="mt-3 space-y-3 text-sm">
+              {entidade.telefone && (
+                <div>
+                  <dt className="text-suave">Telefone</dt>
+                  <dd className="mt-0.5">
+                    <a href={"tel:+55" + digitos} className="font-medium text-tinta hover:underline">
+                      {entidade.telefone}
+                    </a>
+                  </dd>
+                </div>
+              )}
+              {digitos.length >= 10 && (
+                <div>
+                  <dt className="text-suave">WhatsApp</dt>
+                  <dd className="mt-0.5">
+                    <a href={"https://wa.me/55" + digitos} target="_blank" rel="noopener noreferrer" className="font-medium text-tinta hover:underline">
+                      Conversar no WhatsApp
+                    </a>
+                  </dd>
+                </div>
+              )}
+              {entidade.email_contato && (
+                <div>
+                  <dt className="text-suave">E-mail</dt>
+                  <dd className="mt-0.5">
+                    <a href={"mailto:" + entidade.email_contato} className="font-medium text-tinta hover:underline">
+                      {entidade.email_contato}
+                    </a>
+                  </dd>
+                </div>
+              )}
+              {entidade.endereco && (
+                <div>
+                  <dt className="text-suave">Endereço</dt>
+                  <dd className="mt-0.5 text-tinta/80">{entidade.endereco}</dd>
+                </div>
+              )}
+            </dl>
+          )}
         </div>
       </section>
+
+      {entidade.latitude != null && entidade.longitude != null && (
+        <section>
+          <h2 className="mb-4 text-[clamp(22px,1.8vw,30px)] font-medium tracking-tight text-tinta">Onde estamos</h2>
+          <div className="overflow-hidden rounded-2xl border border-borda bg-white">
+            <iframe
+              title={"Mapa: " + entidade.nome}
+              src={
+                "https://www.openstreetmap.org/export/embed.html?bbox=" +
+                (entidade.longitude - 0.01) + "," + (entidade.latitude - 0.006) + "," + (entidade.longitude + 0.01) + "," + (entidade.latitude + 0.006) +
+                "&layer=mapnik&marker=" + entidade.latitude + "," + entidade.longitude
+              }
+              className="h-80 w-full"
+              loading="lazy"
+            />
+          </div>
+          <a
+            href={"https://www.openstreetmap.org/?mlat=" + entidade.latitude + "&mlon=" + entidade.longitude + "#map=16/" + entidade.latitude + "/" + entidade.longitude}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-2 inline-block text-sm text-apoio hover:text-black hover:underline"
+          >
+            Ver mapa ampliado
+          </a>
+        </section>
+      )}
 
       {campanhas && campanhas.length > 0 && (
         <section>

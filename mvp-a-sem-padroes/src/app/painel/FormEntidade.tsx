@@ -15,13 +15,52 @@ type Dados = {
   uf: string;
   email_contato: string;
   telefone: string;
+  endereco: string;
+  latitude: string;
+  longitude: string;
+  ano_fundacao: string;
+  site: string;
 };
 
-const vazio: Dados = { nome: "", slug: "", causa: "", descricao: "", historia: "", cidade: "", uf: "", email_contato: "", telefone: "" };
+type EntidadeBanco = Omit<Dados, "latitude" | "longitude" | "ano_fundacao" | "endereco" | "site"> & {
+  endereco?: string;
+  latitude?: number | null;
+  longitude?: number | null;
+  ano_fundacao?: number | null;
+  site?: string;
+};
 
-export default function FormEntidade({ entidade }: { entidade?: Dados }) {
+const vazio: Dados = {
+  nome: "",
+  slug: "",
+  causa: "",
+  descricao: "",
+  historia: "",
+  cidade: "",
+  uf: "",
+  email_contato: "",
+  telefone: "",
+  endereco: "",
+  latitude: "",
+  longitude: "",
+  ano_fundacao: "",
+  site: "",
+};
+
+export default function FormEntidade({ entidade }: { entidade?: EntidadeBanco }) {
   const router = useRouter();
-  const [dados, setDados] = useState<Dados>(entidade ?? vazio);
+  const [dados, setDados] = useState<Dados>(
+    entidade
+      ? {
+          ...entidade,
+          endereco: entidade.endereco ?? "",
+          latitude: entidade.latitude == null ? "" : String(entidade.latitude),
+          longitude: entidade.longitude == null ? "" : String(entidade.longitude),
+          ano_fundacao: entidade.ano_fundacao == null ? "" : String(entidade.ano_fundacao),
+          site: entidade.site ?? "",
+        }
+      : vazio,
+  );
   const [erro, setErro] = useState("");
   const [sucesso, setSucesso] = useState("");
   const [salvando, setSalvando] = useState(false);
@@ -46,10 +85,18 @@ export default function FormEntidade({ entidade }: { entidade?: Dados }) {
     if (dados.nome.trim().length < 3) return setErro("O nome deve ter pelo menos 3 caracteres.");
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(dados.slug) || dados.slug.length < 3)
       return setErro("O endereço deve ter letras minúsculas, números e hífens.");
-    if (["entrar", "cadastrar", "painel", "admin", "sair", "api"].includes(dados.slug)) return setErro("Este endereço é reservado.");
+    if (["entrar", "cadastrar", "painel", "admin", "sair", "api", "entidades", "novidades", "seguindo"].includes(dados.slug)) return setErro("Este endereço é reservado.");
     if (!dados.causa.trim()) return setErro("Informe a causa da entidade.");
     if (dados.uf && !/^[A-Za-z]{2}$/.test(dados.uf)) return setErro("A UF deve ter 2 letras.");
     if (dados.email_contato && !dados.email_contato.includes("@")) return setErro("E-mail de contato inválido.");
+    const latitude = dados.latitude.trim() === "" ? null : Number(dados.latitude.replace(",", "."));
+    const longitude = dados.longitude.trim() === "" ? null : Number(dados.longitude.replace(",", "."));
+    if (latitude !== null && (isNaN(latitude) || latitude < -90 || latitude > 90)) return setErro("Latitude inválida.");
+    if (longitude !== null && (isNaN(longitude) || longitude < -180 || longitude > 180)) return setErro("Longitude inválida.");
+    if ((latitude === null) !== (longitude === null)) return setErro("Informe latitude e longitude juntas.");
+    const ano = dados.ano_fundacao.trim() === "" ? null : Number(dados.ano_fundacao);
+    if (ano !== null && (!Number.isInteger(ano) || ano < 1800 || ano > new Date().getFullYear())) return setErro("Ano de fundação inválido.");
+    if (dados.site.trim() && !/^https?:\/\//.test(dados.site.trim())) return setErro("O site deve começar com http:// ou https://.");
 
     setSalvando(true);
     const supabase = createClient();
@@ -63,6 +110,11 @@ export default function FormEntidade({ entidade }: { entidade?: Dados }) {
       uf: dados.uf.toUpperCase(),
       email_contato: dados.email_contato.trim(),
       telefone: dados.telefone.trim(),
+      endereco: dados.endereco.trim(),
+      latitude: latitude,
+      longitude: longitude,
+      ano_fundacao: ano,
+      site: dados.site.trim(),
     };
 
     let error;
@@ -134,6 +186,39 @@ export default function FormEntidade({ entidade }: { entidade?: Dados }) {
             Telefone
           </label>
           <input id="telefone" value={dados.telefone} onChange={(e) => alterar("telefone", e.target.value)} className={classeCampo} />
+        </div>
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="sm:col-span-2">
+          <label htmlFor="endereco" className="mb-1 block text-sm font-medium text-tinta/80">
+            Endereço
+          </label>
+          <input id="endereco" value={dados.endereco} onChange={(e) => alterar("endereco", e.target.value)} className={classeCampo} />
+        </div>
+        <div>
+          <label htmlFor="latitude" className="mb-1 block text-sm font-medium text-tinta/80">
+            Latitude
+          </label>
+          <input id="latitude" inputMode="decimal" value={dados.latitude} onChange={(e) => alterar("latitude", e.target.value)} className={classeCampo} />
+        </div>
+        <div>
+          <label htmlFor="longitude" className="mb-1 block text-sm font-medium text-tinta/80">
+            Longitude
+          </label>
+          <input id="longitude" inputMode="decimal" value={dados.longitude} onChange={(e) => alterar("longitude", e.target.value)} className={classeCampo} />
+        </div>
+        <p className="text-xs text-suave sm:col-span-2">Dica: no Google Maps, clique com o botão direito no local para copiar as coordenadas.</p>
+        <div>
+          <label htmlFor="ano_fundacao" className="mb-1 block text-sm font-medium text-tinta/80">
+            Ano de fundação
+          </label>
+          <input id="ano_fundacao" inputMode="numeric" value={dados.ano_fundacao} onChange={(e) => alterar("ano_fundacao", e.target.value)} className={classeCampo} />
+        </div>
+        <div>
+          <label htmlFor="site" className="mb-1 block text-sm font-medium text-tinta/80">
+            Site
+          </label>
+          <input id="site" value={dados.site} onChange={(e) => alterar("site", e.target.value)} placeholder="https://" className={classeCampo} />
         </div>
       </div>
       <div>

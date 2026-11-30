@@ -1,8 +1,15 @@
 import { z } from "zod";
 
-export const SLUGS_RESERVADOS = ["entrar", "cadastrar", "painel", "admin", "sair", "api"];
+export const SLUGS_RESERVADOS = ["entrar", "cadastrar", "painel", "admin", "sair", "api", "entidades", "novidades", "seguindo"];
 
 const textoOpcional = z.string().trim().default("");
+
+/** Número opcional vindo do formulário: vazio vira null; aceita vírgula decimal. */
+const numeroOpcional = (min: number, max: number, mensagem: string) =>
+  z.preprocess(
+    (v) => (v === "" || v == null ? null : Number(String(v).replace(",", "."))),
+    z.number(mensagem).min(min, mensagem).max(max, mensagem).nullable(),
+  );
 
 export const entidadeSchema = z.object({
   nome: z.string().trim().min(3, "O nome deve ter pelo menos 3 caracteres."),
@@ -24,6 +31,11 @@ export const entidadeSchema = z.object({
     .default(""),
   emailContato: z.union([z.literal(""), z.email("E-mail de contato inválido.")]).default(""),
   telefone: textoOpcional,
-});
+  endereco: textoOpcional,
+  latitude: numeroOpcional(-90, 90, "Latitude inválida."),
+  longitude: numeroOpcional(-180, 180, "Longitude inválida."),
+  anoFundacao: numeroOpcional(1800, new Date().getFullYear(), "Ano de fundação inválido.").refine((a) => a === null || Number.isInteger(a), "Ano de fundação inválido."),
+  site: z.union([z.literal(""), z.string().trim().regex(/^https?:\/\//, "O site deve começar com http:// ou https://.")]).default(""),
+}).refine((d) => (d.latitude === null) === (d.longitude === null), { message: "Informe latitude e longitude juntas.", path: ["longitude"] });
 
 export type DadosEntidade = z.infer<typeof entidadeSchema>;

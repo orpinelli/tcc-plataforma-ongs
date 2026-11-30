@@ -2,7 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { DadosEntidade } from "./schemas";
 import type { Entidade, EntidadeResumo, StatusEntidade } from "./modelo";
 
-type Linha = Record<string, string>;
+type Linha = Record<string, string> & { latitude: number | null; longitude: number | null; ano_fundacao: number | null };
 
 /** Converte a linha do banco (snake_case) para o modelo da aplicação. */
 const paraEntidade = (l: Linha): Entidade => ({
@@ -17,6 +17,11 @@ const paraEntidade = (l: Linha): Entidade => ({
   uf: l.uf,
   emailContato: l.email_contato,
   telefone: l.telefone,
+  endereco: l.endereco ?? "",
+  latitude: l.latitude,
+  longitude: l.longitude,
+  anoFundacao: l.ano_fundacao,
+  site: l.site ?? "",
   status: l.status as StatusEntidade,
 });
 
@@ -30,6 +35,11 @@ const paraLinha = (d: DadosEntidade) => ({
   uf: d.uf,
   email_contato: d.emailContato,
   telefone: d.telefone,
+  endereco: d.endereco,
+  latitude: d.latitude,
+  longitude: d.longitude,
+  ano_fundacao: d.anoFundacao,
+  site: d.site,
 });
 
 /**
