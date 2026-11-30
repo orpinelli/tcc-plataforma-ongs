@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { BotaoDoar } from "@/features/doacoes/components/BotaoDoar";
 import { ListaNecessidades } from "@/features/necessidades/components/ListaNecessidades";
 import { repositorioNecessidades } from "@/features/necessidades/repositorio";
+import { GraficosTransparencia } from "@/features/prestacao-contas/components/GraficosTransparencia";
 import { TabelaPrestacoes } from "@/features/prestacao-contas/components/TabelaPrestacoes";
 import { repositorioPrestacoes } from "@/features/prestacao-contas/repositorio";
 import { CabecalhoEntidade } from "../components/CabecalhoEntidade";
@@ -37,6 +38,7 @@ export async function PaginaEntidadeContainer({ slug }: { slug: string }) {
         <Titulo nivel={2} className="mb-1">
           Prestação de contas
         </Titulo>
+        <GraficosTransparencia prestacoes={prestacoes} />
         <TabelaPrestacoes prestacoes={prestacoes} mensagemVazia="Nenhum gasto registrado ainda." />
       </section>
     </ModeloConteudo>

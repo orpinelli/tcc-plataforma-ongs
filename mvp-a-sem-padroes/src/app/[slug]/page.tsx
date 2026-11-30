@@ -25,6 +25,20 @@ export default async function PaginaEntidade({ params }: PageProps<"/[slug]">) {
   let totalGasto = 0;
   for (const p of prestacoes ?? []) totalGasto += Number(p.valor);
 
+  const meses = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+  const porCategoria: Record<string, number> = {};
+  const porMes: Record<string, number> = {};
+  for (const p of prestacoes ?? []) {
+    porCategoria[p.categoria] = (porCategoria[p.categoria] ?? 0) + Number(p.valor);
+    const mes = p.data.slice(0, 7);
+    porMes[mes] = (porMes[mes] ?? 0) + Number(p.valor);
+  }
+  const categorias = Object.entries(porCategoria).sort((a, b) => b[1] - a[1]);
+  const maiorCategoria = categorias.length > 0 ? categorias[0][1] : 0;
+  const ultimosMeses = Object.entries(porMes).sort().slice(-6);
+  let maiorMes = 0;
+  for (const [, v] of ultimosMeses) if (v > maiorMes) maiorMes = v;
+
   return (
     <div className="mx-auto max-w-6xl space-y-10 px-6 pt-32 pb-20">
       <section className="rounded-2xl border border-borda bg-white p-6">
@@ -48,7 +62,7 @@ export default async function PaginaEntidade({ params }: PageProps<"/[slug]">) {
       </section>
 
       <section>
-        <h2 className="mb-4 text-xl font-semibold text-tinta">O que precisamos</h2>
+        <h2 className="mb-4 text-[clamp(22px,1.8vw,30px)] font-medium tracking-tight text-tinta">O que precisamos</h2>
         {!necessidades || necessidades.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-borda bg-white p-8 text-center text-suave">
             Nenhuma necessidade cadastrada no momento.
@@ -93,8 +107,43 @@ export default async function PaginaEntidade({ params }: PageProps<"/[slug]">) {
       </section>
 
       <section>
-        <h2 className="mb-1 text-xl font-semibold text-tinta">Prestação de contas</h2>
-        <p className="mb-4 text-sm text-apoio">
+        <h2 className="mb-1 text-[clamp(22px,1.8vw,30px)] font-medium tracking-tight text-tinta">Prestação de contas</h2>
+        {categorias.length > 0 && (
+          <div className="my-4 grid gap-4 md:grid-cols-2">
+            <div className="rounded-2xl border border-borda bg-white p-5">
+              <h3 className="text-sm font-medium text-tinta">Gastos por categoria</h3>
+              <div className="mt-4 space-y-3">
+                {categorias.map(([categoria, valor]) => (
+                  <div key={categoria} title={categoria + ": " + valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}>
+                    <div className="flex justify-between text-xs text-apoio">
+                      <span>{categoria}</span>
+                      <span>{valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}</span>
+                    </div>
+                    <div className="mt-1 h-2 rounded-full bg-fundo">
+                      <div className="h-full rounded-full bg-tinta" style={{ width: Math.max(2, Math.round((valor / maiorCategoria) * 100)) + "%" }} />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="rounded-2xl border border-borda bg-white p-5">
+              <h3 className="text-sm font-medium text-tinta">Gastos por mês</h3>
+              <div className="mt-4 flex h-40 items-end gap-2">
+                {ultimosMeses.map(([mes, valor]) => (
+                  <div
+                    key={mes}
+                    className="flex h-full flex-1 flex-col items-center justify-end gap-1"
+                    title={meses[Number(mes.slice(5, 7)) - 1] + "/" + mes.slice(2, 4) + ": " + valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}
+                  >
+                    <div className="w-full max-w-10 rounded-t-md bg-tinta" style={{ height: Math.max(2, Math.round((valor / maiorMes) * 85)) + "%" }} />
+                    <span className="text-[11px] text-suave">{meses[Number(mes.slice(5, 7)) - 1] + "/" + mes.slice(2, 4)}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+        <p className="mb-3 text-sm text-apoio">
           Total aplicado: <strong>{totalGasto.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}</strong>
         </p>
         {!prestacoes || prestacoes.length === 0 ? (
