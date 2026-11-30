@@ -5,3 +5,4 @@ export * from "./Selo";
 export * from "./BarraProgresso";
 export * from "./Alerta";
 export * from "./Titulo";
+export * from "./Avatar";

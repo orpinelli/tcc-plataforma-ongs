@@ -9,7 +9,7 @@ export default function Evolucao() {
       <section>
         <h1 className="text-2xl font-bold">Evolução do código</h1>
         <p className="mt-1 max-w-3xl text-sm" style={{ color: "var(--text-secondary)" }}>
-          As mesmas métricas, medidas no código ao fim de cada experimento (E3 a E10). Mostra como cada arquitetura se comporta à medida
+          As mesmas métricas, medidas no código ao fim de cada experimento (E3 a E12). Mostra como cada arquitetura se comporta à medida
           que a plataforma cresce, e não só a foto final.
         </p>
         <div className="mt-3">

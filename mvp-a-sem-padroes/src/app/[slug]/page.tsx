@@ -69,7 +69,17 @@ export default async function PaginaEntidade({ params }: PageProps<"/[slug]">) {
           <span className="inline-block rounded-full bg-tinta px-2.5 py-0.5 text-xs font-medium text-white">{entidade.causa}</span>
           <BotaoSeguir ong={{ slug: entidade.slug, nome: entidade.nome, causa: entidade.causa, cidade: entidade.cidade, uf: entidade.uf }} />
         </div>
-        <h1 className="mt-4 text-[clamp(32px,3vw,52px)] font-medium tracking-[-0.03em] text-tinta">{entidade.nome}</h1>
+        <div className="mt-4 flex items-center gap-4">
+          <span className="flex h-16 w-16 text-lg shrink-0 items-center justify-center overflow-hidden rounded-full bg-tinta font-semibold text-white">
+                {entidade.logo_url ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={entidade.logo_url} alt="" className="h-full w-full object-cover" />
+                ) : (
+                  <span aria-hidden>{String(entidade.nome).split(" ").filter((p) => p.length > 2).slice(0, 2).map((p) => p[0]).join("").toUpperCase()}</span>
+                )}
+              </span>
+          <h1 className="text-[clamp(32px,3vw,52px)] font-medium tracking-[-0.03em] text-tinta">{entidade.nome}</h1>
+        </div>
         <p className="mt-1 text-sm text-suave">
           {entidade.cidade}
           {entidade.uf ? " - " + entidade.uf : ""}

@@ -6,7 +6,7 @@ export default async function Home() {
   const supabase = await createClient();
   const { data: entidades } = await supabase
     .from("entidades")
-    .select("id, slug, nome, causa, descricao, cidade, uf, necessidades(status), prestacoes_contas(valor)")
+    .select("id, slug, nome, causa, descricao, cidade, uf, logo_url, necessidades(status), prestacoes_contas(valor)")
     .eq("status", "aprovada")
     .order("nome");
 
@@ -86,7 +86,17 @@ export default async function Home() {
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {lista.slice(0, 3).map((e) => (
             <Link key={e.id} href={"/" + e.slug} className="rounded-2xl border border-borda bg-white p-6 transition hover:border-tinta">
-              <span className="rounded-full border border-borda px-2.5 py-0.5 text-xs text-apoio">{e.causa}</span>
+              <div className="flex items-start justify-between gap-3">
+              <span className="flex h-12 w-12 text-sm shrink-0 items-center justify-center overflow-hidden rounded-full bg-tinta font-semibold text-white">
+                {e.logo_url ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={e.logo_url} alt="" className="h-full w-full object-cover" />
+                ) : (
+                  <span aria-hidden>{String(e.nome).split(" ").filter((p) => p.length > 2).slice(0, 2).map((p) => p[0]).join("").toUpperCase()}</span>
+                )}
+              </span>
+                <span className="rounded-full border border-borda px-2.5 py-0.5 text-xs text-apoio">{e.causa}</span>
+              </div>
               <h3 className="mt-4 text-lg font-medium">{e.nome}</h3>
               <p className="mt-1 text-sm text-suave">
                 {e.cidade}

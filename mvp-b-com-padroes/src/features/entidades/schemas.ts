@@ -35,6 +35,11 @@ export const entidadeSchema = z.object({
   latitude: numeroOpcional(-90, 90, "Latitude inválida."),
   longitude: numeroOpcional(-180, 180, "Longitude inválida."),
   anoFundacao: numeroOpcional(1800, new Date().getFullYear(), "Ano de fundação inválido.").refine((a) => a === null || Number.isInteger(a), "Ano de fundação inválido."),
+  logo: z
+    .instanceof(File)
+    .refine((f) => f.size === 0 || ["image/jpeg", "image/png", "image/webp"].includes(f.type), "O logo deve ser uma imagem JPG, PNG ou WebP.")
+    .refine((f) => f.size <= 1024 * 1024, "O logo deve ter no máximo 1 MB.")
+    .optional(),
   site: z.union([z.literal(""), z.string().trim().regex(/^https?:\/\//, "O site deve começar com http:// ou https://.")]).default(""),
 }).refine((d) => (d.latitude === null) === (d.longitude === null), { message: "Informe latitude e longitude juntas.", path: ["longitude"] });
 

@@ -1,14 +1,14 @@
 {
-  "geradoEm": "2026-11-30T12:06:33.855Z",
+  "geradoEm": "2026-11-30T12:58:28.245Z",
   "mvps": {
     "A": {
       "nome": "MVP A (sem padrões)",
       "arquivos": 36,
-      "linhasCodigo": 2708,
-      "mediaLinhasArquivo": 75.2,
-      "maiorArquivo": 328,
+      "linhasCodigo": 2877,
+      "mediaLinhasArquivo": 79.9,
+      "maiorArquivo": 337,
       "maiorArquivoNome": "app/[slug]/page.tsx",
-      "arquivosGrandes": 4,
+      "arquivosGrandes": 5,
       "listaArquivos": [
         {
           "caminho": "proxy.ts",
@@ -20,7 +20,7 @@
         },
         {
           "caminho": "app/ListaEntidades.tsx",
-          "linhas": 88
+          "linhas": 205
         },
         {
           "caminho": "app/error.tsx",
@@ -32,7 +32,7 @@
         },
         {
           "caminho": "app/page.tsx",
-          "linhas": 131
+          "linhas": 140
         },
         {
           "caminho": "app/[slug]/BotaoDoar.tsx",
@@ -48,7 +48,7 @@
         },
         {
           "caminho": "app/[slug]/page.tsx",
-          "linhas": 328
+          "linhas": 337
         },
         {
           "caminho": "app/admin/BotoesStatus.tsx",
@@ -64,7 +64,7 @@
         },
         {
           "caminho": "app/entidades/page.tsx",
-          "linhas": 34
+          "linhas": 37
         },
         {
           "caminho": "app/entrar/page.tsx",
@@ -76,7 +76,7 @@
         },
         {
           "caminho": "app/painel/FormEntidade.tsx",
-          "linhas": 235
+          "linhas": 266
         },
         {
           "caminho": "app/painel/layout.tsx",
@@ -155,14 +155,14 @@
           "linhas": 87
         }
       ],
-      "funcoes": 178,
-      "ciclomaticaMedia": 2.79,
-      "ciclomaticaMaxima": 38,
-      "cognitivaMaxima": 25,
+      "funcoes": 201,
+      "ciclomaticaMedia": 2.81,
+      "ciclomaticaMaxima": 42,
+      "cognitivaMaxima": 38,
       "funcoesCognitivaAlta": 2,
-      "percentualDuplicado": 13.04,
-      "blocosDuplicados": 38,
-      "linhasDuplicadas": 380,
+      "percentualDuplicado": 12.54,
+      "blocosDuplicados": 39,
+      "linhasDuplicadas": 388,
       "mediaDependencias": 1.14,
       "maiorDependencias": 4,
       "dependenciasCirculares": 0,
@@ -173,11 +173,11 @@
     },
     "B": {
       "nome": "MVP B (com padrões)",
-      "arquivos": 158,
-      "linhasCodigo": 3225,
-      "mediaLinhasArquivo": 20.4,
-      "maiorArquivo": 89,
-      "maiorArquivoNome": "features/entidades/containers/PaginaEntidadeContainer.tsx",
+      "arquivos": 162,
+      "linhasCodigo": 3418,
+      "mediaLinhasArquivo": 21.1,
+      "maiorArquivo": 93,
+      "maiorArquivoNome": "features/entidades/repositorio.ts",
       "arquivosGrandes": 0,
       "listaArquivos": [
         {
@@ -201,8 +201,16 @@
           "linhas": 29
         },
         {
+          "caminho": "hooks/useLocalizacaoUsuario.ts",
+          "linhas": 19
+        },
+        {
           "caminho": "lib/formatadores.ts",
           "linhas": 12
+        },
+        {
+          "caminho": "lib/geo.ts",
+          "linhas": 9
         },
         {
           "caminho": "lib/resultado.ts",
@@ -210,7 +218,7 @@
         },
         {
           "caminho": "lib/texto.ts",
-          "linhas": 8
+          "linhas": 17
         },
         {
           "caminho": "providers/NotificacaoProvider.tsx",
@@ -261,6 +269,10 @@
           "linhas": 4
         },
         {
+          "caminho": "components/atoms/Avatar.tsx",
+          "linhas": 13
+        },
+        {
           "caminho": "components/atoms/BarraProgresso.tsx",
           "linhas": 7
         },
@@ -290,7 +302,7 @@
         },
         {
           "caminho": "components/atoms/index.ts",
-          "linhas": 7
+          "linhas": 8
         },
         {
           "caminho": "components/molecules/BarraBusca.tsx",
@@ -438,7 +450,7 @@
         },
         {
           "caminho": "features/entidades/actions.ts",
-          "linhas": 22
+          "linhas": 26
         },
         {
           "caminho": "features/entidades/contato.ts",
@@ -446,15 +458,15 @@
         },
         {
           "caminho": "features/entidades/modelo.ts",
-          "linhas": 29
+          "linhas": 30
         },
         {
           "caminho": "features/entidades/repositorio.ts",
-          "linhas": 81
+          "linhas": 93
         },
         {
           "caminho": "features/entidades/schemas.ts",
-          "linhas": 35
+          "linhas": 40
         },
         {
           "caminho": "features/galeria/actions.ts",
@@ -478,7 +490,7 @@
         },
         {
           "caminho": "features/institucional/repositorio.ts",
-          "linhas": 46
+          "linhas": 52
         },
         {
           "caminho": "features/necessidades/actions.ts",
@@ -646,23 +658,27 @@
         },
         {
           "caminho": "features/entidades/components/CabecalhoEntidade.tsx",
-          "linhas": 17
+          "linhas": 20
         },
         {
           "caminho": "features/entidades/components/CartaoEntidade.tsx",
-          "linhas": 18
+          "linhas": 25
         },
         {
           "caminho": "features/entidades/components/ContatoEntidade.tsx",
           "linhas": 31
         },
         {
+          "caminho": "features/entidades/components/FiltroLocalidade.tsx",
+          "linhas": 50
+        },
+        {
           "caminho": "features/entidades/components/FormEntidade.tsx",
-          "linhas": 84
+          "linhas": 92
         },
         {
           "caminho": "features/entidades/components/ListaEntidades.tsx",
-          "linhas": 30
+          "linhas": 49
         },
         {
           "caminho": "features/entidades/components/MapaEntidade.tsx",
@@ -694,7 +710,7 @@
         },
         {
           "caminho": "features/entidades/hooks/useFiltroEntidades.ts",
-          "linhas": 16
+          "linhas": 39
         },
         {
           "caminho": "features/galeria/components/FormFoto.tsx",
@@ -722,7 +738,7 @@
         },
         {
           "caminho": "features/institucional/components/Destaques.tsx",
-          "linhas": 33
+          "linhas": 37
         },
         {
           "caminho": "features/institucional/components/Hero.tsx",
@@ -813,25 +829,25 @@
           "linhas": 12
         }
       ],
-      "funcoes": 387,
-      "ciclomaticaMedia": 1.69,
-      "ciclomaticaMaxima": 14,
-      "cognitivaMaxima": 5,
+      "funcoes": 420,
+      "ciclomaticaMedia": 1.74,
+      "ciclomaticaMaxima": 15,
+      "cognitivaMaxima": 9,
       "funcoesCognitivaAlta": 0,
-      "percentualDuplicado": 0.94,
+      "percentualDuplicado": 0.89,
       "blocosDuplicados": 5,
       "linhasDuplicadas": 34,
-      "mediaDependencias": 2.66,
+      "mediaDependencias": 2.68,
       "maiorDependencias": 21,
       "dependenciasCirculares": 0,
       "arquivosAcessamBanco": 12,
-      "componentesReutilizados": 21,
+      "componentesReutilizados": 22,
       "maiorReuso": 19,
-      "maiorReusoNome": "components/templates/ModeloPagina.tsx"
+      "maiorReusoNome": "lib/formatadores.ts"
     }
   },
   "escalabilidade": {
-    "geradoEm": "2026-11-30T12:05:34.185Z",
+    "geradoEm": "2026-11-30T12:58:15.201Z",
     "experimentos": [
       {
         "id": "voluntariado",
@@ -1355,6 +1371,98 @@
             "features/galeria/schemas.ts"
           ]
         }
+      },
+      {
+        "id": "logo",
+        "descricao": "E11 · Logo das ONGs",
+        "porte": "Pequeno",
+        "branch": "evolucao/v3",
+        "inicio": "a673610401194cc653945b88426d8cb03a044aea",
+        "fim": "1eace42644a976ab285de8dc71aabab661fb5d6c",
+        "A": {
+          "arquivosAlterados": 5,
+          "arquivosNovos": 0,
+          "linhasEmArquivosExistentes": 75,
+          "maiorMudancaEmUmArquivo": 33,
+          "maiorArquivoTocado": 355,
+          "trechosAlterados": 12,
+          "linhasAdicionadas": 70,
+          "linhasRemovidas": 5,
+          "arquivos": [
+            "app/ListaEntidades.tsx",
+            "app/[slug]/page.tsx",
+            "app/entidades/page.tsx",
+            "app/page.tsx",
+            "app/painel/FormEntidade.tsx"
+          ]
+        },
+        "B": {
+          "arquivosAlterados": 12,
+          "arquivosNovos": 1,
+          "linhasEmArquivosExistentes": 74,
+          "maiorMudancaEmUmArquivo": 17,
+          "maiorArquivoTocado": 107,
+          "trechosAlterados": 23,
+          "linhasAdicionadas": 81,
+          "linhasRemovidas": 10,
+          "arquivos": [
+            "components/atoms/Avatar.tsx",
+            "components/atoms/index.ts",
+            "features/entidades/actions.ts",
+            "features/entidades/components/CabecalhoEntidade.tsx",
+            "features/entidades/components/CartaoEntidade.tsx",
+            "features/entidades/components/FormEntidade.tsx",
+            "features/entidades/modelo.ts",
+            "features/entidades/repositorio.ts",
+            "features/entidades/schemas.ts",
+            "features/institucional/components/Destaques.tsx",
+            "features/institucional/repositorio.ts",
+            "lib/texto.ts"
+          ]
+        }
+      },
+      {
+        "id": "localidade",
+        "descricao": "E12 · Busca por localidade",
+        "porte": "Médio",
+        "branch": "evolucao/v3",
+        "inicio": "a29396f9ab10bb7f7794ea16166e25bc98f1e3aa",
+        "fim": "6a7a67946af80c7195a8951ef228a59d7d527bc1",
+        "A": {
+          "arquivosAlterados": 2,
+          "arquivosNovos": 0,
+          "linhasEmArquivosExistentes": 117,
+          "maiorMudancaEmUmArquivo": 113,
+          "maiorArquivoTocado": 219,
+          "trechosAlterados": 9,
+          "linhasAdicionadas": 116,
+          "linhasRemovidas": 1,
+          "arquivos": [
+            "app/ListaEntidades.tsx",
+            "app/entidades/page.tsx"
+          ]
+        },
+        "B": {
+          "arquivosAlterados": 9,
+          "arquivosNovos": 3,
+          "linhasEmArquivosExistentes": 99,
+          "maiorMudancaEmUmArquivo": 54,
+          "maiorArquivoTocado": 109,
+          "trechosAlterados": 24,
+          "linhasAdicionadas": 169,
+          "linhasRemovidas": 21,
+          "arquivos": [
+            "features/entidades/components/CartaoEntidade.tsx",
+            "features/entidades/components/FiltroLocalidade.tsx",
+            "features/entidades/components/ListaEntidades.tsx",
+            "features/entidades/hooks/useFiltroEntidades.ts",
+            "features/entidades/modelo.ts",
+            "features/entidades/repositorio.ts",
+            "features/institucional/repositorio.ts",
+            "hooks/useLocalizacaoUsuario.ts",
+            "lib/geo.ts"
+          ]
+        }
       }
     ]
   },
@@ -1592,18 +1700,70 @@
         "arquivosAcessamBanco": 12,
         "componentesReutilizados": 21
       }
+    },
+    {
+      "rotulo": "E11",
+      "sha": "1eace42644a976ab285de8dc71aabab661fb5d6c",
+      "A": {
+        "arquivos": 36,
+        "linhasCodigo": 2768,
+        "mediaLinhasArquivo": 76.9,
+        "maiorArquivo": 337,
+        "ciclomaticaMaxima": 42,
+        "cognitivaMaxima": 38,
+        "percentualDuplicado": 13.02,
+        "arquivosAcessamBanco": 26,
+        "componentesReutilizados": 0
+      },
+      "B": {
+        "arquivos": 159,
+        "linhasCodigo": 3288,
+        "mediaLinhasArquivo": 20.7,
+        "maiorArquivo": 92,
+        "ciclomaticaMaxima": 15,
+        "cognitivaMaxima": 9,
+        "percentualDuplicado": 0.92,
+        "arquivosAcessamBanco": 12,
+        "componentesReutilizados": 22
+      }
+    },
+    {
+      "rotulo": "E12",
+      "sha": "6a7a67946af80c7195a8951ef228a59d7d527bc1",
+      "A": {
+        "arquivos": 36,
+        "linhasCodigo": 2877,
+        "mediaLinhasArquivo": 79.9,
+        "maiorArquivo": 337,
+        "ciclomaticaMaxima": 42,
+        "cognitivaMaxima": 38,
+        "percentualDuplicado": 12.54,
+        "arquivosAcessamBanco": 26,
+        "componentesReutilizados": 0
+      },
+      "B": {
+        "arquivos": 162,
+        "linhasCodigo": 3418,
+        "mediaLinhasArquivo": 21.1,
+        "maiorArquivo": 93,
+        "ciclomaticaMaxima": 15,
+        "cognitivaMaxima": 9,
+        "percentualDuplicado": 0.89,
+        "arquivosAcessamBanco": 12,
+        "componentesReutilizados": 22
+      }
     }
   ],
   "bundle": {
     "A": {
       "arquivosJs": 23,
-      "kbJs": 898.1,
-      "kbJsGzip": 267.1
+      "kbJs": 903.2,
+      "kbJsGzip": 268.7
     },
     "B": {
       "arquivosJs": 21,
-      "kbJs": 682.1,
-      "kbJsGzip": 216.1
+      "kbJs": 694,
+      "kbJsGzip": 220.8
     }
   }
 }

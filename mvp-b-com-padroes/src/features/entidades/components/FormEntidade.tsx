@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Alerta, AreaTexto, Botao, Campo } from "@/components/atoms";
+import { Alerta, AreaTexto, Avatar, Botao, Campo } from "@/components/atoms";
 import { Cartao, CampoFormulario } from "@/components/molecules";
 import { useAcaoFormulario } from "@/hooks/useAcaoFormulario";
 import { gerarSlug } from "@/lib/texto";
@@ -40,6 +40,14 @@ export function FormEntidade({ entidade }: { entidade?: Entidade }) {
   return (
     <Cartao className="p-6">
       <form onSubmit={aoEnviar} className="space-y-4">
+        {entidade && (
+          <div className="flex items-center gap-4">
+            <Avatar imagem={entidade.logoUrl} nome={entidade.nome} tamanho="g" />
+            <CampoFormulario id="logo" rotulo="Logo (PNG, JPG ou WebP, até 1 MB)" erros={erros.logo} className="flex-1">
+              <Campo id="logo" name="logo" type="file" accept="image/jpeg,image/png,image/webp" />
+            </CampoFormulario>
+          </div>
+        )}
         <div className="grid gap-4 sm:grid-cols-2">
           <CampoFormulario id="nome" rotulo="Nome da entidade" erros={erros.nome}>
             <Campo id="nome" name="nome" defaultValue={entidade?.nome} onChange={(e) => !entidade && setSlug(gerarSlug(e.target.value))} />

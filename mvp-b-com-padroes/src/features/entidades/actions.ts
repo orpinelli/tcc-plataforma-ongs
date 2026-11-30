@@ -21,6 +21,10 @@ export async function salvarEntidade(_: ResultadoAcao, formData: FormData): Prom
   if (error) return falha(mensagemErroBanco(error));
 
   const salva = existente ?? (await repo.buscarDoDono(usuario.id));
+  if (salva && dados.logo && dados.logo.size > 0) {
+    const { error: erroLogo } = await repo.definirLogo(salva.id, dados.logo);
+    if (erroLogo) return falha("Erro ao enviar o logo: " + erroLogo.message);
+  }
   if (salva) await reindexarEntidade(db, salva.id);
 
   revalidatePath("/", "layout");
