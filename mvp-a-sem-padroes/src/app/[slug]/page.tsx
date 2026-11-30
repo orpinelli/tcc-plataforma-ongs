@@ -23,6 +23,12 @@ export default async function PaginaEntidade({ params }: PageProps<"/[slug]">) {
     .order("termina_em", { ascending: false });
   const hoje = new Date().toISOString().slice(0, 10);
 
+  const { data: novidades } = await supabase
+    .from("novidades")
+    .select("*")
+    .eq("entidade_id", entidade.id)
+    .order("criado_em", { ascending: false });
+
   const { data: prestacoes } = await supabase
     .from("prestacoes_contas")
     .select("*")
@@ -151,6 +157,21 @@ export default async function PaginaEntidade({ params }: PageProps<"/[slug]">) {
           </div>
         )}
       </section>
+
+      {novidades && novidades.length > 0 && (
+        <section>
+          <h2 className="mb-4 text-[clamp(22px,1.8vw,30px)] font-medium tracking-tight text-tinta">Novidades</h2>
+          <div className="space-y-4">
+            {novidades.map((n) => (
+              <article key={n.id} className="rounded-2xl border border-borda bg-white p-5">
+                <p className="text-xs text-suave">{new Date(n.criado_em).toLocaleDateString("pt-BR")}</p>
+                <h3 className="mt-2 font-semibold text-tinta">{n.titulo}</h3>
+                <p className="mt-2 whitespace-pre-line text-sm text-apoio">{n.texto}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section>
         <h2 className="mb-1 text-[clamp(22px,1.8vw,30px)] font-medium tracking-tight text-tinta">Prestação de contas</h2>

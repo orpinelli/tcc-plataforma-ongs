@@ -11,3 +11,4 @@ export const somar = (valores: number[]) => valores.reduce((total, v) => total +
 export const pluralizar = (qtd: number, singular: string, plural: string) => `${qtd} ${qtd === 1 ? singular : plural}`;
 const moedaInteira = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
 export const formatarMoedaInteira = (valor: number) => moedaInteira.format(valor);
+export const formatarDataDeRegistro = (timestamp: string) => new Date(timestamp).toLocaleDateString("pt-BR");

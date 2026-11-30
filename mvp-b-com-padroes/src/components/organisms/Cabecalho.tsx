@@ -8,6 +8,7 @@ const linkClasse = "text-[#3a3a3a] transition hover:text-black";
 const LINKS = [
   { href: "/", rotulo: "Início", somenteDesktop: true },
   { href: "/entidades", rotulo: "Encontrar ONGs" },
+  { href: "/novidades", rotulo: "Novidades", somenteDesktop: true },
   { href: "/#como-funciona", rotulo: "Como funciona", somenteDesktop: true },
   { href: "/#transparencia", rotulo: "Transparência", somenteDesktop: true },
 ];

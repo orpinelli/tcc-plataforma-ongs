@@ -47,6 +47,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             <Link href="/entidades" className="text-[#3a3a3a] transition hover:text-black">
               Encontrar ONGs
             </Link>
+            <Link href="/novidades" className="hidden text-[#3a3a3a] transition hover:text-black md:inline">
+              Novidades
+            </Link>
             <Link href="/#como-funciona" className="hidden text-[#3a3a3a] transition hover:text-black md:inline">
               Como funciona
             </Link>

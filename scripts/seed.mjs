@@ -58,6 +58,10 @@ const entidades = [
       { titulo: "Natal sem solidão", descricao: "Ceia e presentes para os 42 moradores.", meta: 6000, arrecadado: 2150, termina_em: emDias(24) },
       { titulo: "Inverno aquecido", descricao: "Cobertores e aquecedores para os quartos.", meta: 3000, arrecadado: 3000, termina_em: emDias(-30) },
     ],
+    novidades: [
+      { titulo: "Meta do leite atingida", texto: "Recebemos os 200 litros de leite. Obrigado a todos que ajudaram!", criado_em: emDias(-3) + "T12:00:00Z" },
+      { titulo: "Começou a reforma da cozinha", texto: "O fogão industrial já foi trocado. Agora falta a instalação de gás.", criado_em: emDias(-10) + "T12:00:00Z" },
+    ],
   },
   {
     email: "semear" + DOMINIO,
@@ -80,6 +84,7 @@ const entidades = [
       { data: "2026-08-10", descricao: "Compra de livros paradidáticos", categoria: "Educação", valor: 1200.0 },
       { data: "2026-09-25", descricao: "Lanches das atividades de sábado", categoria: "Alimentação", valor: 860.3 },
     ],
+    novidades: [{ titulo: "Novo turno de reforço", texto: "Abrimos uma turma no período da tarde para mais 20 crianças.", criado_em: emDias(-5) + "T12:00:00Z" }],
   },
   {
     email: "patas.unidas" + DOMINIO,
@@ -151,7 +156,7 @@ async function main() {
   }
 
   console.log("3/3 Criando entidades, necessidades e prestações de contas...");
-  for (const { email, necessidades, prestacoes, campanhas = [], ...dados } of entidades) {
+  for (const { email, necessidades, prestacoes, campanhas = [], novidades = [], ...dados } of entidades) {
     const { data: ent, error } = await supabase
       .from("entidades")
       .insert({ ...dados, dono_id: ids[email] })
@@ -168,6 +173,10 @@ async function main() {
     }
     if (campanhas.length) {
       const { error: e } = await supabase.from("campanhas").insert(campanhas.map((c) => ({ ...c, entidade_id: ent.id })));
+      if (e) throw e;
+    }
+    if (novidades.length) {
+      const { error: e } = await supabase.from("novidades").insert(novidades.map((n) => ({ ...n, entidade_id: ent.id })));
       if (e) throw e;
     }
   }
