@@ -1,0 +1,24 @@
+{
+  "descricao": "Novo tipo de necessidade \"Voluntariado\"",
+  "branch": "experimento/novo-tipo-voluntariado",
+  "geradoEm": "2026-11-30T03:33:52.744Z",
+  "A": {
+    "arquivosAlterados": 2,
+    "trechosAlterados": 6,
+    "linhasAdicionadas": 12,
+    "linhasRemovidas": 3,
+    "arquivos": [
+      "app/[slug]/page.tsx",
+      "app/painel/necessidades/GerenciarNecessidades.tsx"
+    ]
+  },
+  "B": {
+    "arquivosAlterados": 1,
+    "trechosAlterados": 1,
+    "linhasAdicionadas": 7,
+    "linhasRemovidas": 0,
+    "arquivos": [
+      "features/necessidades/tipos.ts"
+    ]
+  }
+}

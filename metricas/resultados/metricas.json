@@ -1,0 +1,77 @@
+{
+  "geradoEm": "2026-11-30T03:33:53.521Z",
+  "mvps": {
+    "A": {
+      "nome": "MVP A (sem padrões)",
+      "arquivos": 21,
+      "linhasCodigo": 1296,
+      "mediaLinhasArquivo": 61.7,
+      "maiorArquivo": 183,
+      "maiorArquivoNome": "app/painel/necessidades/GerenciarNecessidades.tsx",
+      "arquivosGrandes": 1,
+      "funcoes": 87,
+      "ciclomaticaMedia": 2.56,
+      "ciclomaticaMaxima": 14,
+      "cognitivaMaxima": 13,
+      "funcoesCognitivaAlta": 0,
+      "percentualDuplicado": 12.04,
+      "blocosDuplicados": 17,
+      "linhasDuplicadas": 168,
+      "mediaDependencias": 1,
+      "maiorDependencias": 2,
+      "dependenciasCirculares": 0,
+      "arquivosAcessamBanco": 15,
+      "componentesReutilizados": 0,
+      "maiorReuso": 9,
+      "maiorReusoNome": "lib/supabase/server.ts"
+    },
+    "B": {
+      "nome": "MVP B (com padrões)",
+      "arquivos": 85,
+      "linhasCodigo": 1598,
+      "mediaLinhasArquivo": 18.8,
+      "maiorArquivo": 67,
+      "maiorArquivoNome": "features/entidades/repositorio.ts",
+      "arquivosGrandes": 0,
+      "funcoes": 192,
+      "ciclomaticaMedia": 1.71,
+      "ciclomaticaMaxima": 13,
+      "cognitivaMaxima": 4,
+      "funcoesCognitivaAlta": 0,
+      "percentualDuplicado": 0.56,
+      "blocosDuplicados": 1,
+      "linhasDuplicadas": 10,
+      "mediaDependencias": 2.43,
+      "maiorDependencias": 10,
+      "dependenciasCirculares": 0,
+      "arquivosAcessamBanco": 6,
+      "componentesReutilizados": 17,
+      "maiorReuso": 10,
+      "maiorReusoNome": "features/entidades/modelo.ts"
+    }
+  },
+  "escalabilidade": {
+    "descricao": "Novo tipo de necessidade \"Voluntariado\"",
+    "branch": "experimento/novo-tipo-voluntariado",
+    "geradoEm": "2026-11-30T03:33:52.744Z",
+    "A": {
+      "arquivosAlterados": 2,
+      "trechosAlterados": 6,
+      "linhasAdicionadas": 12,
+      "linhasRemovidas": 3,
+      "arquivos": [
+        "app/[slug]/page.tsx",
+        "app/painel/necessidades/GerenciarNecessidades.tsx"
+      ]
+    },
+    "B": {
+      "arquivosAlterados": 1,
+      "trechosAlterados": 1,
+      "linhasAdicionadas": 7,
+      "linhasRemovidas": 0,
+      "arquivos": [
+        "features/necessidades/tipos.ts"
+      ]
+    }
+  }
+}
