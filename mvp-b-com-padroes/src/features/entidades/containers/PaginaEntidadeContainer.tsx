@@ -6,6 +6,7 @@ import { ListaCampanhas } from "@/features/campanhas/components/ListaCampanhas";
 import { repositorioCampanhas } from "@/features/campanhas/repositorio";
 import { ListaNovidades } from "@/features/novidades/components/ListaNovidades";
 import { repositorioNovidades } from "@/features/novidades/repositorio";
+import { BotaoSeguir } from "@/features/seguir/components/BotaoSeguir";
 import { BotaoDoar } from "@/features/doacoes/components/BotaoDoar";
 import { ListaNecessidades } from "@/features/necessidades/components/ListaNecessidades";
 import { repositorioNecessidades } from "@/features/necessidades/repositorio";
@@ -30,7 +31,10 @@ export async function PaginaEntidadeContainer({ slug }: { slug: string }) {
 
   return (
     <ModeloConteudo className="space-y-10">
-      <CabecalhoEntidade entidade={entidade} />
+      <CabecalhoEntidade
+        entidade={entidade}
+        acao={<BotaoSeguir ong={{ slug: entidade.slug, nome: entidade.nome, causa: entidade.causa, cidade: entidade.cidade, uf: entidade.uf }} />}
+      />
       {campanhas.length > 0 && (
         <section>
           <Titulo nivel={2} className="mb-4">
