@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-11-30T03:43:05.400Z",
+  "geradoEm": "2026-11-30T03:53:42.876Z",
   "experimentos": [
     {
       "id": "voluntariado",
@@ -27,6 +27,60 @@
         "linhasRemovidas": 0,
         "arquivos": [
           "features/necessidades/tipos.ts"
+        ]
+      }
+    },
+    {
+      "id": "rag",
+      "descricao": "Assistente com IA (RAG: busca semântica + Gemini)",
+      "porte": "Grande",
+      "branch": "main",
+      "inicio": "experimentos/rag-inicio",
+      "fim": "experimentos/rag-fim",
+      "A": {
+        "arquivosAlterados": 9,
+        "arquivosNovos": 3,
+        "trechosAlterados": 14,
+        "linhasAdicionadas": 260,
+        "linhasRemovidas": 0,
+        "arquivos": [
+          "package.json",
+          "app/Assistente.tsx",
+          "app/admin/BotoesStatus.tsx",
+          "app/api/assistente/indexar/route.ts",
+          "app/api/assistente/route.ts",
+          "app/page.tsx",
+          "app/painel/FormEntidade.tsx",
+          "app/painel/necessidades/GerenciarNecessidades.tsx",
+          "app/painel/prestacao-contas/GerenciarPrestacoes.tsx"
+        ]
+      },
+      "B": {
+        "arquivosAlterados": 19,
+        "arquivosNovos": 10,
+        "trechosAlterados": 44,
+        "linhasAdicionadas": 293,
+        "linhasRemovidas": 17,
+        "arquivos": [
+          "package.json",
+          "app/page.tsx",
+          "features/admin/actions.ts",
+          "features/assistente/actions.ts",
+          "features/assistente/components/Assistente.tsx",
+          "features/assistente/components/RespostaAssistente.tsx",
+          "features/assistente/documentos.ts",
+          "features/assistente/indexador.ts",
+          "features/assistente/modelo.ts",
+          "features/assistente/prompt.ts",
+          "features/assistente/repositorio.ts",
+          "features/assistente/schemas.ts",
+          "features/entidades/actions.ts",
+          "features/entidades/repositorio.ts",
+          "features/necessidades/actions.ts",
+          "features/necessidades/tipos.ts",
+          "features/prestacao-contas/actions.ts",
+          "hooks/useAcaoFormulario.ts",
+          "lib/ia/gemini.ts"
         ]
       }
     }
