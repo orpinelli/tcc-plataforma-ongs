@@ -62,7 +62,7 @@ export function repositorioEntidades(db: SupabaseClient) {
     async listarAprovadas(): Promise<EntidadeResumo[]> {
       const { data, error } = await db
         .from("entidades")
-        .select("id, slug, nome, causa, descricao, cidade, uf, logo_url, necessidades(status)")
+        .select("id, slug, nome, causa, descricao, cidade, uf, logo_url, latitude, longitude, necessidades(status)")
         .eq("status", "aprovada")
         .order("nome");
       if (error) throw error;
@@ -75,6 +75,8 @@ export function repositorioEntidades(db: SupabaseClient) {
         cidade: e.cidade,
         uf: e.uf,
         logoUrl: e.logo_url ?? "",
+        latitude: e.latitude ?? null,
+        longitude: e.longitude ?? null,
         necessidadesAbertas: e.necessidades.filter((n: { status: string }) => n.status === "aberta").length,
       }));
     },

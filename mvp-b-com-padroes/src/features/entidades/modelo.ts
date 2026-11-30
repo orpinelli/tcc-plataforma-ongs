@@ -23,7 +23,7 @@ export type Entidade = {
   status: StatusEntidade;
 };
 
-export type EntidadeResumo = Pick<Entidade, "id" | "slug" | "nome" | "causa" | "descricao" | "cidade" | "uf" | "logoUrl"> & {
+export type EntidadeResumo = Pick<Entidade, "id" | "slug" | "nome" | "causa" | "descricao" | "cidade" | "uf" | "logoUrl" | "latitude" | "longitude"> & {
   necessidadesAbertas: number;
 };
 
