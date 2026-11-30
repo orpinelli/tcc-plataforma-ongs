@@ -3,6 +3,7 @@
 // Requer no arquivo .env da raiz: SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY.
 import { createClient } from "@supabase/supabase-js";
 import { lerEnvRaiz } from "./util.mjs";
+import { ONGS_EXTRAS } from "./dados/ongs-extras.mjs";
 
 const env = lerEnvRaiz();
 const url = env.SUPABASE_URL;
@@ -25,6 +26,7 @@ const usuarios = [
   { email: "semear" + DOMINIO, nome: "Carlos Mendes" },
   { email: "patas.unidas" + DOMINIO, nome: "Juliana Prado" },
   { email: "cozinha.vilanova" + DOMINIO, nome: "Roberto Lima" },
+  ...ONGS_EXTRAS.map((o) => ({ email: o.email, nome: o.dono })),
 ];
 
 /** Data relativa a hoje (AAAA-MM-DD), para as campanhas não vencerem. */
@@ -34,6 +36,7 @@ const entidades = [
   {
     email: "lar.esperanca" + DOMINIO,
     slug: "lar-esperanca",
+    logo_url: "/logos/lar-esperanca.png",
     nome: "Lar Esperança",
     causa: "Idosos",
     descricao: "Casa de acolhimento para idosos em situação de vulnerabilidade.",
@@ -70,6 +73,7 @@ const entidades = [
   {
     email: "semear" + DOMINIO,
     slug: "instituto-semear",
+    logo_url: "/logos/instituto-semear.png",
     nome: "Instituto Semear",
     causa: "Educação",
     descricao: "Reforço escolar e atividades culturais para crianças de 6 a 14 anos.",
@@ -97,6 +101,7 @@ const entidades = [
   {
     email: "patas.unidas" + DOMINIO,
     slug: "patas-unidas",
+    logo_url: "/logos/patas-unidas.png",
     nome: "Patas Unidas",
     causa: "Proteção animal",
     descricao: "Resgate, tratamento e adoção responsável de cães e gatos.",
@@ -123,6 +128,7 @@ const entidades = [
   {
     email: "cozinha.vilanova" + DOMINIO,
     slug: "cozinha-solidaria-vila-nova",
+    logo_url: "/logos/cozinha-solidaria-vila-nova.png",
     nome: "Cozinha Solidária Vila Nova",
     causa: "Combate à fome",
     descricao: "Preparo e distribuição de refeições para famílias da comunidade.",
@@ -139,6 +145,7 @@ const entidades = [
     necessidades: [],
     prestacoes: [],
   },
+  ...ONGS_EXTRAS.map(({ dono, ...ong }) => ong), // eslint-disable-line no-unused-vars
 ];
 
 async function removerUsuariosDeExemplo() {
