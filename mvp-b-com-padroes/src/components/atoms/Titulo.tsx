@@ -1,7 +1,7 @@
 const niveis = {
-  1: "text-2xl font-bold text-gray-900",
-  2: "text-xl font-semibold text-gray-900",
-  3: "font-semibold text-gray-900",
+  1: "text-[clamp(28px,2.4vw,40px)] font-medium tracking-[-0.03em] text-tinta",
+  2: "text-[clamp(22px,1.8vw,30px)] font-medium tracking-tight text-tinta",
+  3: "font-semibold text-tinta",
 };
 
 export function Titulo({ nivel = 1, children, className = "" }: { nivel?: 1 | 2 | 3; children: React.ReactNode; className?: string }) {

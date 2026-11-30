@@ -90,14 +90,14 @@ export default function GerenciarNecessidades({ entidadeId, necessidades }: { en
   }
 
   const classeCampo =
-    "w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-200";
+    "w-full rounded-xl border border-borda bg-white px-3 py-2 text-sm focus:border-tinta focus:outline-none";
 
   return (
     <div className="grid gap-6 lg:grid-cols-3">
-      <form onSubmit={criar} className="space-y-4 rounded-lg border border-gray-200 bg-white p-6 shadow-sm lg:col-span-1">
-        <h2 className="font-semibold text-gray-900">Nova necessidade</h2>
+      <form onSubmit={criar} className="space-y-4 rounded-2xl border border-borda bg-white p-6 lg:col-span-1">
+        <h2 className="font-semibold text-tinta">Nova necessidade</h2>
         <div>
-          <label htmlFor="tipo" className="mb-1 block text-sm font-medium text-gray-700">
+          <label htmlFor="tipo" className="mb-1 block text-sm font-medium text-tinta/80">
             Tipo
           </label>
           <select id="tipo" value={tipo} onChange={(e) => setTipo(e.target.value)} className={classeCampo}>
@@ -106,36 +106,36 @@ export default function GerenciarNecessidades({ entidadeId, necessidades }: { en
           </select>
         </div>
         <div>
-          <label htmlFor="titulo" className="mb-1 block text-sm font-medium text-gray-700">
+          <label htmlFor="titulo" className="mb-1 block text-sm font-medium text-tinta/80">
             Título
           </label>
           <input id="titulo" value={titulo} onChange={(e) => setTitulo(e.target.value)} className={classeCampo} />
         </div>
         <div>
-          <label htmlFor="descricao" className="mb-1 block text-sm font-medium text-gray-700">
+          <label htmlFor="descricao" className="mb-1 block text-sm font-medium text-tinta/80">
             Descrição
           </label>
           <textarea id="descricao" rows={2} value={descricao} onChange={(e) => setDescricao(e.target.value)} className={classeCampo} />
         </div>
         <div>
-          <label htmlFor="meta" className="mb-1 block text-sm font-medium text-gray-700">
+          <label htmlFor="meta" className="mb-1 block text-sm font-medium text-tinta/80">
             {tipo === "dinheiro" ? "Meta (R$)" : "Quantidade necessária"}
           </label>
           <input id="meta" inputMode="decimal" value={meta} onChange={(e) => setMeta(e.target.value)} className={classeCampo} />
         </div>
         {tipo === "item" && (
           <div>
-            <label htmlFor="unidade" className="mb-1 block text-sm font-medium text-gray-700">
+            <label htmlFor="unidade" className="mb-1 block text-sm font-medium text-tinta/80">
               Unidade
             </label>
             <input id="unidade" value={unidade} onChange={(e) => setUnidade(e.target.value)} placeholder="kg, pacotes, kits" className={classeCampo} />
           </div>
         )}
-        {erro && <p className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">{erro}</p>}
+        {erro && <p className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700">{erro}</p>}
         <button
           type="submit"
           disabled={salvando}
-          className="w-full rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-60"
+          className="w-full rounded-full bg-tinta px-5 py-2.5 text-sm font-medium text-white transition hover:-translate-y-px disabled:opacity-60"
         >
           {salvando ? "Salvando..." : "Adicionar"}
         </button>
@@ -143,34 +143,34 @@ export default function GerenciarNecessidades({ entidadeId, necessidades }: { en
 
       <div className="space-y-3 lg:col-span-2">
         {necessidades.length === 0 && (
-          <div className="rounded-lg border border-dashed border-gray-300 bg-white p-8 text-center text-gray-500">
+          <div className="rounded-2xl border border-dashed border-borda bg-white p-8 text-center text-suave">
             Nenhuma necessidade cadastrada.
           </div>
         )}
         {necessidades.map((n) => (
-          <div key={n.id} className="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
+          <div key={n.id} className="rounded-2xl border border-borda bg-white p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <h3 className="font-semibold text-gray-900">{n.titulo}</h3>
+                <h3 className="font-semibold text-tinta">{n.titulo}</h3>
                 {n.tipo === "dinheiro" ? (
-                  <span className="rounded-full bg-sky-100 px-2.5 py-0.5 text-xs font-medium text-sky-800">Dinheiro</span>
+                  <span className="rounded-full border border-borda bg-white px-2.5 py-0.5 text-xs font-medium text-tinta">Dinheiro</span>
                 ) : (
-                  <span className="rounded-full bg-violet-100 px-2.5 py-0.5 text-xs font-medium text-violet-800">Item</span>
+                  <span className="rounded-full border border-borda bg-fundo px-2.5 py-0.5 text-xs font-medium text-apoio">Item</span>
                 )}
                 {n.status === "concluida" && (
-                  <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-medium text-emerald-800">Concluída</span>
+                  <span className="rounded-full bg-tinta px-2.5 py-0.5 text-xs font-medium text-white">Concluída</span>
                 )}
               </div>
               <div className="flex gap-2">
-                <button onClick={() => alternarStatus(n)} className="rounded-md border border-gray-300 px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-50">
+                <button onClick={() => alternarStatus(n)} className="rounded-full border border-borda bg-white px-3.5 py-1.5 text-sm font-medium text-tinta transition hover:-translate-y-px">
                   {n.status === "aberta" ? "Concluir" : "Reabrir"}
                 </button>
-                <button onClick={() => excluir(n)} className="rounded-md border border-red-200 px-3 py-1.5 text-sm text-red-700 hover:bg-red-50">
+                <button onClick={() => excluir(n)} className="rounded-full border border-red-200 px-3.5 py-1.5 text-sm text-red-700 hover:bg-red-50">
                   Excluir
                 </button>
               </div>
             </div>
-            <p className="mt-2 text-sm text-gray-700">
+            <p className="mt-2 text-sm text-tinta/80">
               {n.tipo === "dinheiro"
                 ? Number(n.arrecadado).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }) +
                   " de " +
@@ -184,9 +184,9 @@ export default function GerenciarNecessidades({ entidadeId, necessidades }: { en
                 placeholder="Novo total arrecadado"
                 value={valores[n.id] ?? ""}
                 onChange={(e) => setValores({ ...valores, [n.id]: e.target.value })}
-                className="w-48 rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-200"
+                className="w-48 rounded-full border border-borda bg-white px-3 py-1.5 text-sm focus:border-tinta focus:outline-none"
               />
-              <button onClick={() => atualizarArrecadado(n)} className="rounded-md bg-emerald-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-emerald-700">
+              <button onClick={() => atualizarArrecadado(n)} className="rounded-full bg-tinta px-3.5 py-1.5 text-sm font-medium text-white transition hover:-translate-y-px">
                 Atualizar
               </button>
             </div>

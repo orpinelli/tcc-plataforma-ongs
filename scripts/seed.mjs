@@ -27,6 +27,9 @@ const usuarios = [
   { email: "cozinha.vilanova" + DOMINIO, nome: "Roberto Lima" },
 ];
 
+/** Data relativa a hoje (AAAA-MM-DD), para as campanhas não vencerem. */
+const emDias = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+
 const entidades = [
   {
     email: "lar.esperanca" + DOMINIO,
@@ -40,6 +43,10 @@ const entidades = [
     uf: "SP",
     email_contato: "contato@laresperanca.org.br",
     telefone: "(19) 3422-1000",
+    endereco: "Rua Governador Pedro de Toledo, 1200 - Centro",
+    latitude: -22.7253,
+    longitude: -47.6492,
+    ano_fundacao: 1998,
     status: "aprovada",
     necessidades: [
       { tipo: "dinheiro", titulo: "Reforma da cozinha", descricao: "Troca do fogão industrial e da instalação de gás.", meta: 15000, arrecadado: 9200 },
@@ -50,6 +57,14 @@ const entidades = [
       { data: "2026-09-15", descricao: "Compra de medicamentos de uso contínuo", categoria: "Saúde", valor: 2350.4 },
       { data: "2026-10-02", descricao: "Conta de energia elétrica", categoria: "Manutenção", valor: 980.0 },
       { data: "2026-10-20", descricao: "Compra de alimentos (hortifrúti)", categoria: "Alimentação", valor: 1640.75 },
+    ],
+    campanhas: [
+      { titulo: "Natal sem solidão", descricao: "Ceia e presentes para os 42 moradores.", meta: 6000, arrecadado: 2150, termina_em: emDias(24) },
+      { titulo: "Inverno aquecido", descricao: "Cobertores e aquecedores para os quartos.", meta: 3000, arrecadado: 3000, termina_em: emDias(-30) },
+    ],
+    novidades: [
+      { titulo: "Meta do leite atingida", texto: "Recebemos os 200 litros de leite. Obrigado a todos que ajudaram!", criado_em: emDias(-3) + "T12:00:00Z" },
+      { titulo: "Começou a reforma da cozinha", texto: "O fogão industrial já foi trocado. Agora falta a instalação de gás.", criado_em: emDias(-10) + "T12:00:00Z" },
     ],
   },
   {
@@ -64,6 +79,10 @@ const entidades = [
     uf: "SP",
     email_contato: "ola@institutosemear.org.br",
     telefone: "(19) 3255-2000",
+    endereco: "Av. Francisco Glicério, 900 - Centro",
+    latitude: -22.9056,
+    longitude: -47.0608,
+    ano_fundacao: 2010,
     status: "aprovada",
     necessidades: [
       { tipo: "item", titulo: "Kits de material escolar", descricao: "Caderno, lápis, borracha e mochila.", meta: 150, arrecadado: 60, unidade: "kits" },
@@ -73,6 +92,7 @@ const entidades = [
       { data: "2026-08-10", descricao: "Compra de livros paradidáticos", categoria: "Educação", valor: 1200.0 },
       { data: "2026-09-25", descricao: "Lanches das atividades de sábado", categoria: "Alimentação", valor: 860.3 },
     ],
+    novidades: [{ titulo: "Novo turno de reforço", texto: "Abrimos uma turma no período da tarde para mais 20 crianças.", criado_em: emDias(-5) + "T12:00:00Z" }],
   },
   {
     email: "patas.unidas" + DOMINIO,
@@ -86,6 +106,10 @@ const entidades = [
     uf: "SP",
     email_contato: "adote@patasunidas.org.br",
     telefone: "(16) 3610-3000",
+    endereco: "Rua Álvares Cabral, 450 - Centro",
+    latitude: -21.1775,
+    longitude: -47.8103,
+    ano_fundacao: 2015,
     status: "aprovada",
     necessidades: [
       { tipo: "item", titulo: "Ração para cães adultos", meta: 500, arrecadado: 310, unidade: "kg" },
@@ -107,6 +131,10 @@ const entidades = [
     uf: "SP",
     email_contato: "cozinhavilanova@exemplo.org",
     telefone: "(11) 4000-4000",
+    endereco: "Rua Vergueiro, 3000 - Vila Mariana",
+    latitude: -23.588,
+    longitude: -46.634,
+    ano_fundacao: 2021,
     status: "pendente",
     necessidades: [],
     prestacoes: [],
@@ -144,7 +172,7 @@ async function main() {
   }
 
   console.log("3/3 Criando entidades, necessidades e prestações de contas...");
-  for (const { email, necessidades, prestacoes, ...dados } of entidades) {
+  for (const { email, necessidades, prestacoes, campanhas = [], novidades = [], ...dados } of entidades) {
     const { data: ent, error } = await supabase
       .from("entidades")
       .insert({ ...dados, dono_id: ids[email] })
@@ -157,6 +185,14 @@ async function main() {
     }
     if (prestacoes.length) {
       const { error: e } = await supabase.from("prestacoes_contas").insert(prestacoes.map((p) => ({ ...p, entidade_id: ent.id })));
+      if (e) throw e;
+    }
+    if (campanhas.length) {
+      const { error: e } = await supabase.from("campanhas").insert(campanhas.map((c) => ({ ...c, entidade_id: ent.id })));
+      if (e) throw e;
+    }
+    if (novidades.length) {
+      const { error: e } = await supabase.from("novidades").insert(novidades.map((n) => ({ ...n, entidade_id: ent.id })));
       if (e) throw e;
     }
   }

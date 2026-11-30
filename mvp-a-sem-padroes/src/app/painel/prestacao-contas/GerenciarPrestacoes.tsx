@@ -55,26 +55,26 @@ export default function GerenciarPrestacoes({ entidadeId, prestacoes }: { entida
   }
 
   const classeCampo =
-    "w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-200";
+    "w-full rounded-xl border border-borda bg-white px-3 py-2 text-sm focus:border-tinta focus:outline-none";
 
   return (
     <div className="grid gap-6 lg:grid-cols-3">
-      <form onSubmit={criar} className="space-y-4 rounded-lg border border-gray-200 bg-white p-6 shadow-sm lg:col-span-1">
-        <h2 className="font-semibold text-gray-900">Novo gasto</h2>
+      <form onSubmit={criar} className="space-y-4 rounded-2xl border border-borda bg-white p-6 lg:col-span-1">
+        <h2 className="font-semibold text-tinta">Novo gasto</h2>
         <div>
-          <label htmlFor="data" className="mb-1 block text-sm font-medium text-gray-700">
+          <label htmlFor="data" className="mb-1 block text-sm font-medium text-tinta/80">
             Data
           </label>
           <input id="data" type="date" value={data} onChange={(e) => setData(e.target.value)} className={classeCampo} />
         </div>
         <div>
-          <label htmlFor="descricao" className="mb-1 block text-sm font-medium text-gray-700">
+          <label htmlFor="descricao" className="mb-1 block text-sm font-medium text-tinta/80">
             Descrição
           </label>
           <input id="descricao" value={descricao} onChange={(e) => setDescricao(e.target.value)} className={classeCampo} />
         </div>
         <div>
-          <label htmlFor="categoria" className="mb-1 block text-sm font-medium text-gray-700">
+          <label htmlFor="categoria" className="mb-1 block text-sm font-medium text-tinta/80">
             Categoria
           </label>
           <select id="categoria" value={categoria} onChange={(e) => setCategoria(e.target.value)} className={classeCampo}>
@@ -86,31 +86,31 @@ export default function GerenciarPrestacoes({ entidadeId, prestacoes }: { entida
           </select>
         </div>
         <div>
-          <label htmlFor="valor" className="mb-1 block text-sm font-medium text-gray-700">
+          <label htmlFor="valor" className="mb-1 block text-sm font-medium text-tinta/80">
             Valor (R$)
           </label>
           <input id="valor" inputMode="decimal" value={valor} onChange={(e) => setValor(e.target.value)} className={classeCampo} />
         </div>
-        {erro && <p className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">{erro}</p>}
+        {erro && <p className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700">{erro}</p>}
         <button
           type="submit"
           disabled={salvando}
-          className="w-full rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-60"
+          className="w-full rounded-full bg-tinta px-5 py-2.5 text-sm font-medium text-white transition hover:-translate-y-px disabled:opacity-60"
         >
           {salvando ? "Salvando..." : "Registrar"}
         </button>
       </form>
 
       <div className="lg:col-span-2">
-        <p className="mb-3 text-sm text-gray-600">
+        <p className="mb-3 text-sm text-apoio">
           Total aplicado: <strong>{total.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}</strong>
         </p>
         {prestacoes.length === 0 ? (
-          <div className="rounded-lg border border-dashed border-gray-300 bg-white p-8 text-center text-gray-500">Nenhum gasto registrado.</div>
+          <div className="rounded-2xl border border-dashed border-borda bg-white p-8 text-center text-suave">Nenhum gasto registrado.</div>
         ) : (
-          <div className="overflow-x-auto rounded-lg border border-gray-200 bg-white shadow-sm">
+          <div className="overflow-x-auto rounded-2xl border border-borda bg-white">
             <table className="w-full text-left text-sm">
-              <thead className="bg-gray-50 text-gray-600">
+              <thead className="bg-fundo text-apoio">
                 <tr>
                   <th className="px-4 py-2 font-medium">Data</th>
                   <th className="px-4 py-2 font-medium">Descrição</th>
@@ -121,7 +121,7 @@ export default function GerenciarPrestacoes({ entidadeId, prestacoes }: { entida
               </thead>
               <tbody>
                 {prestacoes.map((p) => (
-                  <tr key={p.id} className="border-t border-gray-100">
+                  <tr key={p.id} className="border-t border-borda">
                     <td className="px-4 py-2">{new Date(p.data + "T00:00:00").toLocaleDateString("pt-BR")}</td>
                     <td className="px-4 py-2">{p.descricao}</td>
                     <td className="px-4 py-2">{p.categoria}</td>

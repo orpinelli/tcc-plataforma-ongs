@@ -23,11 +23,11 @@ const colunas: Coluna<Entidade>[] = [
     titulo: "Entidade",
     render: (e) =>
       e.status === "aprovada" ? (
-        <Link href={`/${e.slug}`} className="font-medium text-gray-900 hover:underline">
+        <Link href={`/${e.slug}`} className="font-medium text-tinta hover:underline">
           {e.nome}
         </Link>
       ) : (
-        <span className="font-medium text-gray-900">{e.nome}</span>
+        <span className="font-medium text-tinta">{e.nome}</span>
       ),
   },
   { titulo: "Causa", render: (e) => e.causa },

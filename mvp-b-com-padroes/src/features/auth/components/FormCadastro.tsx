@@ -10,9 +10,9 @@ export function FormCadastro() {
   const { aoEnviar, pendente, erros, mensagemErro } = useAcaoFormulario(cadastrar);
 
   return (
-    <Cartao className="mx-auto max-w-sm p-6">
-      <h1 className="text-2xl font-bold text-gray-900">Criar conta</h1>
-      <p className="mt-1 text-sm text-gray-600">Depois você cadastra os dados da sua entidade.</p>
+    <Cartao className="mx-auto mt-36 mb-20 max-w-sm p-8">
+      <h1 className="text-[clamp(28px,2.4vw,40px)] font-medium tracking-[-0.03em] text-tinta">Criar conta</h1>
+      <p className="mt-1 text-sm text-apoio">Depois você cadastra os dados da sua entidade.</p>
       <form onSubmit={aoEnviar} className="mt-6 space-y-4">
         <CampoFormulario id="nome" rotulo="Seu nome" erros={erros.nome}>
           <Campo id="nome" name="nome" />
@@ -28,9 +28,9 @@ export function FormCadastro() {
           {pendente ? "Criando..." : "Criar conta"}
         </Botao>
       </form>
-      <p className="mt-4 text-center text-sm text-gray-600">
+      <p className="mt-4 text-center text-sm text-apoio">
         Já tem conta?{" "}
-        <Link href="/entrar" className="font-medium text-emerald-700 hover:underline">
+        <Link href="/entrar" className="font-medium text-tinta hover:underline">
           Entrar
         </Link>
       </p>

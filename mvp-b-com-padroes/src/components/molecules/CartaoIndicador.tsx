@@ -3,8 +3,8 @@ import { Cartao } from "./Cartao";
 export function CartaoIndicador({ rotulo, valor }: { rotulo: string; valor: React.ReactNode }) {
   return (
     <Cartao>
-      <p className="text-sm text-gray-500">{rotulo}</p>
-      <p className="mt-1 text-2xl font-bold text-gray-900">{valor}</p>
+      <p className="text-sm text-suave">{rotulo}</p>
+      <p className="mt-1 text-2xl font-medium tracking-tight text-tinta">{valor}</p>
     </Cartao>
   );
 }

@@ -25,7 +25,7 @@ export function NotificacaoProvider({ children }: { children: React.ReactNode })
         {avisos.map((a) => (
           <div
             key={a.id}
-            className={`rounded-md px-4 py-2 text-sm text-white shadow-lg ${a.tipo === "sucesso" ? "bg-emerald-600" : "bg-red-600"}`}
+            className={`rounded-full px-4 py-2 text-sm text-white shadow-lg ${a.tipo === "sucesso" ? "bg-tinta" : "bg-red-600"}`}
           >
             {a.mensagem}
           </div>

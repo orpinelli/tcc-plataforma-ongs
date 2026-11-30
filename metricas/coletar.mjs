@@ -13,7 +13,8 @@ const PASTA_RESULTADOS = path.join(RAIZ, "metricas", "resultados");
 const LIMITE_ARQUIVO_GRANDE = 150; // linhas
 const LIMITE_COGNITIVA = 15; // padrão do SonarQube
 // Instrumentação do painel (idêntica nos dois MVPs) não entra nas métricas.
-const IGNORADOS = /[\\/]monitoramento[\\/]/;
+// Fora da medição: instrumentação do TCC e a animação da página inicial (código idêntico nos dois MVPs).
+const IGNORADOS = /([\\/]monitoramento[\\/])|MaosPontilhadas\.tsx$/;
 
 // ---------- utilidades ----------
 function listarArquivos(pasta) {
@@ -67,7 +68,7 @@ async function medirComplexidade(src) {
     cwd: RAIZ,
     overrideConfigFile: true,
     overrideConfig: [
-      { ignores: ["**/monitoramento/**"] },
+      { ignores: ["**/monitoramento/**", "**/MaosPontilhadas.tsx"] },
       {
         files: ["**/*.{ts,tsx}"],
         languageOptions: { parser: tseslint.parser, parserOptions: { ecmaFeatures: { jsx: true } } },
@@ -101,7 +102,7 @@ async function medirComplexidade(src) {
 function medirDuplicacao(src, id) {
   const saida = path.join(PASTA_RESULTADOS, "tmp", `jscpd-${id}`);
   fs.rmSync(saida, { recursive: true, force: true });
-  capturar(`npx jscpd "${src}" --reporters json --output "${saida}" --min-tokens 40 --format "typescript,tsx" --ignore "**/monitoramento/**" --silent`);
+  capturar(`npx jscpd "${src}" --reporters json --output "${saida}" --min-tokens 40 --format "typescript,tsx" --ignore "**/monitoramento/**,**/MaosPontilhadas.tsx" --silent`);
   const arquivo = path.join(saida, "jscpd-report.json");
   if (!fs.existsSync(arquivo)) throw new Error("jscpd não gerou o relatório em " + saida);
   const { total } = JSON.parse(fs.readFileSync(arquivo, "utf8")).statistics;
@@ -198,6 +199,56 @@ function medirAcoplamento(arquivos, src) {
   };
 }
 
+// ---------- 5. Evolução: as mesmas métricas medidas no fim de cada experimento ----------
+async function medirSrc(src, id) {
+  const arquivos = listarArquivos(src);
+  return { ...medirTamanho(arquivos, src), ...(await medirComplexidade(src)), ...medirDuplicacao(src, id), ...medirAcoplamento(arquivos, src) };
+}
+
+const CAMPOS_EVOLUCAO = ["arquivos", "linhasCodigo", "mediaLinhasArquivo", "maiorArquivo", "ciclomaticaMaxima", "cognitivaMaxima", "percentualDuplicado", "arquivosAcessamBanco", "componentesReutilizados"];
+
+/** Extrai cada commit (git archive) para uma pasta temporária e mede os dois MVPs. */
+async function medirEvolucao(experimentos) {
+  const sequencia = experimentos.filter((e) => e.branch === "evolucao/v2");
+  if (!sequencia.length) return undefined;
+  const pontos = [{ rotulo: "Antes", sha: sequencia[0].inicio }, ...sequencia.map((e) => ({ rotulo: e.descricao.split(" · ")[0], sha: e.fim }))];
+  const evolucao = [];
+  for (const ponto of pontos) {
+    console.log(`Evolução: ${ponto.rotulo} (${ponto.sha.slice(0, 7)})...`);
+    const destino = path.join(PASTA_RESULTADOS, "tmp", "evolucao", ponto.sha.slice(0, 7));
+    fs.mkdirSync(destino, { recursive: true });
+    const r = capturar(`git archive ${ponto.sha} ${MVPS.map((m) => `${m.pasta}/src`).join(" ")} | tar -x -C "${destino}"`);
+    if (r.codigo !== 0) {
+      console.warn(`  commit ${ponto.sha} não encontrado; ponto ignorado.`);
+      continue;
+    }
+    const item = { rotulo: ponto.rotulo, sha: ponto.sha };
+    for (const mvp of MVPS) {
+      const m = await medirSrc(path.join(destino, mvp.pasta, "src"), `evo-${mvp.id}`);
+      item[mvp.id] = Object.fromEntries(CAMPOS_EVOLUCAO.map((c) => [c, m[c]]));
+    }
+    evolucao.push(item);
+  }
+  return evolucao;
+}
+
+// ---------- 6. JavaScript enviado ao navegador (precisa de "npm run build" antes) ----------
+function medirBundle() {
+  const zlib = globalThis.process.getBuiltinModule("node:zlib");
+  const saida = {};
+  for (const mvp of MVPS) {
+    const pasta = path.join(RAIZ, mvp.pasta, ".next", "static", "chunks");
+    if (!fs.existsSync(pasta)) return null;
+    const js = fs.readdirSync(pasta, { recursive: true }).filter((a) => String(a).endsWith(".js")).map((a) => fs.readFileSync(path.join(pasta, String(a))));
+    saida[mvp.id] = {
+      arquivosJs: js.length,
+      kbJs: arred(js.reduce((t, b) => t + b.length, 0) / 1024, 1),
+      kbJsGzip: arred(js.reduce((t, b) => t + zlib.gzipSync(b).length, 0) / 1024, 1),
+    };
+  }
+  return saida;
+}
+
 // ---------- execução ----------
 async function main() {
   fs.mkdirSync(PASTA_RESULTADOS, { recursive: true });
@@ -205,19 +256,14 @@ async function main() {
 
   for (const mvp of MVPS) {
     console.log(`Medindo ${mvp.nome}...`);
-    const src = path.join(RAIZ, mvp.pasta, "src");
-    const arquivos = listarArquivos(src);
-    resultado.mvps[mvp.id] = {
-      nome: mvp.nome,
-      ...medirTamanho(arquivos, src),
-      ...(await medirComplexidade(src)),
-      ...medirDuplicacao(src, mvp.id),
-      ...medirAcoplamento(arquivos, src),
-    };
+    resultado.mvps[mvp.id] = { nome: mvp.nome, ...(await medirSrc(path.join(RAIZ, mvp.pasta, "src"), mvp.id)) };
   }
 
   const arquivoEscala = path.join(PASTA_RESULTADOS, "escalabilidade.json");
   if (fs.existsSync(arquivoEscala)) resultado.escalabilidade = JSON.parse(fs.readFileSync(arquivoEscala, "utf8"));
+  if (resultado.escalabilidade && !process.argv.includes("--sem-evolucao")) resultado.evolucao = await medirEvolucao(resultado.escalabilidade.experimentos);
+  const bundle = medirBundle();
+  if (bundle) resultado.bundle = bundle;
 
   fs.writeFileSync(path.join(PASTA_RESULTADOS, "metricas.json"), JSON.stringify(resultado, null, 2));
   fs.writeFileSync(path.join(PASTA_RESULTADOS, "resumo.md"), gerarMarkdown(resultado));

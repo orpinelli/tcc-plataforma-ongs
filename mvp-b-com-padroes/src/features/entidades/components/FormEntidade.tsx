@@ -14,6 +14,25 @@ const camposContato = [
   { nome: "telefone", rotulo: "Telefone" },
 ] as const;
 
+type Opcional = { nome: "latitude" | "longitude" | "anoFundacao" | "site"; rotulo: string; modo?: "decimal" | "numeric"; exemplo?: string };
+
+const coordenadas: Opcional[] = [
+  { nome: "latitude", rotulo: "Latitude", modo: "decimal" },
+  { nome: "longitude", rotulo: "Longitude", modo: "decimal" },
+];
+const complementos: Opcional[] = [
+  { nome: "anoFundacao", rotulo: "Ano de fundação", modo: "numeric" },
+  { nome: "site", rotulo: "Site", exemplo: "https://" },
+];
+
+function CampoLocalizacao({ nome, rotulo, modo, exemplo, erros, valor }: Opcional & { erros?: string[]; valor?: string | number | null }) {
+  return (
+    <CampoFormulario id={nome} rotulo={rotulo} erros={erros}>
+      <Campo id={nome} name={nome} inputMode={modo} defaultValue={valor ?? ""} placeholder={exemplo} />
+    </CampoFormulario>
+  );
+}
+
 export function FormEntidade({ entidade }: { entidade?: Entidade }) {
   const { aoEnviar, pendente, erros, mensagemErro } = useAcaoFormulario(salvarEntidade);
   const [slug, setSlug] = useState(entidade?.slug ?? "");
@@ -43,6 +62,18 @@ export function FormEntidade({ entidade }: { entidade?: Entidade }) {
             <CampoFormulario key={c.nome} id={c.nome} rotulo={c.rotulo} erros={erros[c.nome]}>
               <Campo id={c.nome} name={c.nome} defaultValue={entidade?.[c.nome]} />
             </CampoFormulario>
+          ))}
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <CampoFormulario id="endereco" rotulo="Endereço" erros={erros.endereco} className="sm:col-span-2">
+            <Campo id="endereco" name="endereco" defaultValue={entidade?.endereco} />
+          </CampoFormulario>
+          {coordenadas.map((c) => (
+            <CampoLocalizacao key={c.nome} {...c} erros={erros[c.nome]} valor={entidade?.[c.nome]} />
+          ))}
+          <p className="text-xs text-suave sm:col-span-2">Dica: no Google Maps, clique com o botão direito no local para copiar as coordenadas.</p>
+          {complementos.map((c) => (
+            <CampoLocalizacao key={c.nome} {...c} erros={erros[c.nome]} valor={entidade?.[c.nome]} />
           ))}
         </div>
         <CampoFormulario id="descricao" rotulo="Descrição curta" erros={erros.descricao}>

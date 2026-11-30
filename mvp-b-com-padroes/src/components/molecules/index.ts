@@ -5,3 +5,5 @@ export * from "./EstadoVazio";
 export * from "./BarraBusca";
 export * from "./BotaoConfirmar";
 export * from "./Tabela";
+export * from "./Modal";
+export * from "./Graficos";

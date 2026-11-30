@@ -1,6 +1,10 @@
+import { BarrasAgrupadas } from "@/componentes/BarrasAgrupadas";
 import { CartaoComparativo } from "@/componentes/CartaoComparativo";
 import { Legenda } from "@/componentes/Legenda";
-import { METRICAS_ESCALA, metricas } from "@/lib/dados";
+import { METRICAS_ESCALA, metricas, type Experimento } from "@/lib/dados";
+
+const total = (lista: Experimento[], mvp: "A" | "B", chave: string) => lista.reduce((t, e) => t + (e[mvp][chave] ?? 0), 0);
+const nome = (e: Experimento) => e.descricao.split(" · ")[0].replace(/^Novo tipo.*/, "Voluntariado").replace(/^Assistente.*/, "RAG");
 
 export default function Escalabilidade() {
   const experimentos = metricas.escalabilidade?.experimentos ?? [];
@@ -16,6 +20,34 @@ export default function Escalabilidade() {
         </div>
       </section>
       {experimentos.length === 0 && <p className="text-sm">Nenhum experimento medido. Rode npm run escalabilidade.</p>}
+      {experimentos.length > 0 && (
+        <section className="space-y-4">
+          <h2 className="text-lg font-semibold">Todos os experimentos</h2>
+          <div className="grid gap-3 sm:grid-cols-3">
+            {[
+              { chave: "arquivosAlterados", rotulo: "Arquivos alterados (soma)", melhor: "menor" as const },
+              { chave: "linhasEmArquivosExistentes", rotulo: "Linhas mudadas em arquivos que já existiam (soma)", melhor: "menor" as const },
+              { chave: "linhasAdicionadas", rotulo: "Linhas adicionadas (soma)", melhor: "menor" as const },
+            ].map((m) => (
+              <CartaoComparativo key={m.chave} metrica={{ grupo: "", ...m }} a={total(experimentos, "A", m.chave)} b={total(experimentos, "B", m.chave)} />
+            ))}
+          </div>
+          <div className="grid gap-4 md:grid-cols-2">
+            <BarrasAgrupadas
+              titulo="Linhas mudadas em arquivos que já existiam"
+              subtitulo="Quanto menor, menos risco de quebrar o que já funcionava."
+              categorias={experimentos.map(nome)}
+              valores={{ A: experimentos.map((e) => e.A.linhasEmArquivosExistentes ?? 0), B: experimentos.map((e) => e.B.linhasEmArquivosExistentes ?? 0) }}
+            />
+            <BarrasAgrupadas
+              titulo="Tamanho do maior arquivo alterado (linhas)"
+              subtitulo="No A, a mesma página cresce a cada funcionalidade."
+              categorias={experimentos.map(nome)}
+              valores={{ A: experimentos.map((e) => e.A.maiorArquivoTocado ?? 0), B: experimentos.map((e) => e.B.maiorArquivoTocado ?? 0) }}
+            />
+          </div>
+        </section>
+      )}
       {experimentos.map((e) => (
         <section key={e.id}>
           <h2 className="text-lg font-semibold">{e.descricao}</h2>

@@ -2,8 +2,9 @@
 
 ## Como gerar
 ```bash
-npm run escalabilidade   # compara o branch do experimento com o main
-npm run metricas         # mede o código e abre o relatório
+npm run escalabilidade   # mede cada experimento pelos commits de início e fim
+npm run verificar        # inclui o build, que permite medir o JavaScript enviado ao navegador
+npm run metricas         # mede o código, a evolução por experimento e abre o relatório
 ```
 Resultados em `metricas/resultados/`:
 
@@ -26,19 +27,33 @@ Resultados em `metricas/resultados/`:
 | Acoplamento | Arquivos que acessam o banco direto | Busca por `.from("tabela")` e `supabase.auth` | Menor |
 | Reuso | Componentes usados em 2+ arquivos | Grafo de imports | Maior |
 | Escalabilidade | Arquivos, trechos e linhas alterados | `git diff` | Menor |
+| Escalabilidade | Linhas mudadas em arquivos que já existiam; tamanho do maior arquivo alterado | `git diff` + `git show` | Menor |
+| Evolução | As métricas acima medidas no fim de cada experimento | `git archive` + `coletar.mjs` | Tendência |
+| Entrega | JavaScript enviado ao navegador (KB, gzip) | Leitura de `.next/static` após o build | Menor |
 
 ## Testes de escalabilidade
 
 A mesma funcionalidade nova é feita nos dois MVPs. Cada experimento é marcado por dois commits do Git (início e fim), registrados em `metricas/escalabilidade.mjs`:
 
-| Experimento | Porte | Commits | Arquivos (A / B) | Trechos (A / B) |
-| --- | --- | --- | ---: | ---: |
-| Novo tipo "Voluntariado" | Pequeno | `78ce92c` → `84e5e70` | 2 / 1 | 6 / 1 |
-| Assistente com IA (RAG) | Grande | `0115cd6` → `d70fbd9` | 9 / 19 | 14 / 44 |
+| Experimento | Porte | Commits | Arquivos (A / B) | Linhas em arquivos existentes (A / B) | Maior arquivo tocado (A / B) |
+| --- | --- | --- | ---: | ---: | ---: |
+| Novo tipo de necessidade "Voluntariado" | Pequeno | `78ce92c` → `84e5e70` | 2 / 1 | 15 / 7 | 199 / 50 |
+| Assistente com IA (RAG: busca semântica + Gemini) | Grande | `0115cd6` → `d70fbd9` | 9 / 19 | 15 / 61 | 198 / 85 |
+| E3 Nova identidade visual, página inicial e busca | Grande | `f1dfaef` → `7a93e53` | 21 / 49 | 602 / 318 | 198 / 177 |
+| E4 Simulação de doação (Pix ou cartão) | Médio | `7a93e53` → `0344cb7` | 2 / 17 | 6 / 19 | 177 / 44 |
+| E5 Transparência com gráficos | Pequeno | `0344cb7` → `49f4275` | 1 / 5 | 55 / 3 | 180 / 57 |
+| E6 Campanhas com prazo | Médio | `49f4275` → `4870bc5` | 4 / 11 | 49 / 14 | 226 / 57 |
+| E7 Mural de novidades | Médio | `4870bc5` → `3365f4d` | 6 / 15 | 27 / 16 | 247 / 68 |
+| E8 Seguir ONGs | Pequeno | `3365f4d` → `ddfc7bd` | 4 / 8 | 9 / 14 | 251 / 72 |
+| E9 Sobre, contato e mapa | Médio | `ddfc7bd` → `5e24236` | 2 / 10 | 190 / 84 | 330 / 95 |
+| E10 Galeria de fotos | Médio | `5e24236` → `4a4f253` | 5 / 12 | 18 / 16 | 345 / 93 |
 
-Leitura: os padrões reduzem o trabalho para **alterar** o que existe, mas aumentam o trabalho para **acrescentar** uma funcionalidade grande (o MVP B cria uma camada nova inteira).
+Leitura:
+- O MVP B cria **mais arquivos** por funcionalidade (cada camada no seu lugar), com número de linhas parecido.
+- O MVP A muda **mais linhas em arquivos que já existiam** e sempre volta aos mesmos arquivos: a página da ONG passou de 177 para 345 linhas entre E4 e E10. No B, o maior arquivo tocado não passou de 95 linhas.
+- Em resumo: no B, acrescentar é mais trabalho de organização; no A, cada acréscimo aumenta o risco de quebrar o que já funcionava.
 
-O "Voluntariado" fica no branch `experimento/novo-tipo-voluntariado` (o RAG já está no `main`).
+O "Voluntariado" fica no branch `experimento/novo-tipo-voluntariado`; o RAG está no `main`; E3 a E10 foram feitos no branch `evolucao/v2`. Para os commits continuarem válidos, integre esse branch com **merge commit** (não use "squash").
 
 Para ver funcionando:
 ```bash

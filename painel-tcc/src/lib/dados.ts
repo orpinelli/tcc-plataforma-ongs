@@ -16,11 +16,26 @@ export type Experimento = {
   B: Record<string, number> & { arquivos: string[] };
 };
 
+export type PontoEvolucao = { rotulo: string; sha: string } & Record<Mvp, Record<string, number>>;
+export type Bundle = Record<Mvp, { arquivosJs: number; kbJs: number; kbJsGzip: number }>;
+
 export const metricas = dados as unknown as {
   geradoEm: string;
   mvps: Record<Mvp, MetricasMvp>;
   escalabilidade?: { experimentos: Experimento[] };
+  evolucao?: PontoEvolucao[];
+  bundle?: Bundle;
 };
+
+/** Métricas acompanhadas ao longo dos experimentos (página Evolução). */
+export const METRICAS_EVOLUCAO: { chave: string; rotulo: string; unidade?: string; leitura: string }[] = [
+  { chave: "linhasCodigo", rotulo: "Linhas de código", leitura: "Cresce nos dois: as funcionalidades são as mesmas." },
+  { chave: "maiorArquivo", rotulo: "Maior arquivo (linhas)", leitura: "No A, a página da ONG concentra cada nova seção." },
+  { chave: "percentualDuplicado", rotulo: "Código duplicado", unidade: "%", leitura: "Telas parecidas viram cópias no A; no B, reutilizam componentes." },
+  { chave: "cognitivaMaxima", rotulo: "Complexidade cognitiva máxima", leitura: "Funções grandes ficam mais difíceis de ler." },
+  { chave: "arquivosAcessamBanco", rotulo: "Arquivos que acessam o banco", leitura: "No B, o acesso fica restrito aos repositórios." },
+  { chave: "componentesReutilizados", rotulo: "Componentes reutilizados", leitura: "No B, cada funcionalidade nova aproveita os átomos e moléculas." },
+];
 
 export type DefinicaoMetrica = { grupo: string; chave: string; rotulo: string; melhor: "menor" | "maior" | "info"; unidade?: string; ajuda?: string };
 
@@ -49,6 +64,15 @@ export const METRICAS_ESCALA: DefinicaoMetrica[] = [
   { grupo: "Escalabilidade", chave: "trechosAlterados", rotulo: "Trechos de código alterados", melhor: "menor" },
   { grupo: "Escalabilidade", chave: "linhasAdicionadas", rotulo: "Linhas adicionadas", melhor: "menor" },
   { grupo: "Escalabilidade", chave: "linhasRemovidas", rotulo: "Linhas removidas", melhor: "menor" },
+  {
+    grupo: "Escalabilidade",
+    chave: "linhasEmArquivosExistentes",
+    rotulo: "Linhas mudadas em arquivos que já existiam",
+    melhor: "menor",
+    ajuda: "Risco de quebrar o que já funcionava",
+  },
+  { grupo: "Escalabilidade", chave: "maiorMudancaEmUmArquivo", rotulo: "Maior mudança em um único arquivo", melhor: "menor" },
+  { grupo: "Escalabilidade", chave: "maiorArquivoTocado", rotulo: "Tamanho do maior arquivo alterado", melhor: "menor", ajuda: "Arquivos grandes que mudam sempre" },
 ];
 
 export function vencedor(m: DefinicaoMetrica, a: number, b: number): Mvp | null {

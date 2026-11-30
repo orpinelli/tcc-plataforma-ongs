@@ -16,7 +16,7 @@ export function TabelaPrestacoes({ prestacoes, acoes, mensagemVazia }: Props) {
   const colunas = acoes ? [...colunasBase, { titulo: "", render: acoes, alinhar: "direita" as const }] : colunasBase;
   return (
     <div>
-      <p className="mb-3 text-sm text-gray-600">
+      <p className="mb-3 text-sm text-apoio">
         Total aplicado: <strong>{formatarMoeda(somar(prestacoes.map((p) => p.valor)))}</strong>
       </p>
       {prestacoes.length === 0 ? <EstadoVazio mensagem={mensagemVazia} /> : <Tabela colunas={colunas} itens={prestacoes} chave={(p) => p.id} />}

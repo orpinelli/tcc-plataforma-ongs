@@ -1,3 +1,3 @@
 export function EstadoVazio({ mensagem }: { mensagem: string }) {
-  return <div className="rounded-lg border border-dashed border-gray-300 bg-white p-8 text-center text-gray-500">{mensagem}</div>;
+  return <div className="rounded-2xl border border-dashed border-borda bg-white p-8 text-center text-suave">{mensagem}</div>;
 }

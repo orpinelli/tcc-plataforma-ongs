@@ -14,7 +14,7 @@ export default async function PerfilEntidade() {
 
   return (
     <div className="max-w-2xl">
-      <h1 className="mb-6 text-2xl font-bold text-gray-900">Dados da entidade</h1>
+      <h1 className="mb-6 text-[clamp(28px,2.4vw,40px)] font-medium tracking-[-0.03em] text-tinta">Dados da entidade</h1>
       <FormEntidade entidade={entidade} />
     </div>
   );

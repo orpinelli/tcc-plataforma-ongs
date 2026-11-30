@@ -1,9 +1,9 @@
 export const coresSelo = {
-  verde: "bg-emerald-100 text-emerald-800",
-  amarelo: "bg-amber-100 text-amber-800",
-  vermelho: "bg-red-100 text-red-800",
-  azul: "bg-sky-100 text-sky-800",
-  roxo: "bg-violet-100 text-violet-800",
+  verde: "bg-tinta text-white",
+  amarelo: "border border-dashed border-suave bg-white text-apoio",
+  vermelho: "border border-red-200 bg-white text-red-700",
+  azul: "border border-borda bg-white text-tinta",
+  roxo: "border border-borda bg-fundo text-apoio",
 };
 
 export type CorSelo = keyof typeof coresSelo;

@@ -15,7 +15,7 @@ export function FormNecessidade() {
   return (
     <Cartao className="p-6">
       <form ref={formRef} onSubmit={aoEnviar} className="space-y-4">
-        <h2 className="font-semibold text-gray-900">Nova necessidade</h2>
+        <h2 className="font-semibold text-tinta">Nova necessidade</h2>
         <CampoFormulario id="tipo" rotulo="Tipo" erros={erros.tipo}>
           <Selecao id="tipo" name="tipo" value={tipo} onChange={(e) => setTipo(e.target.value as TipoNecessidade)}>
             {CHAVES_TIPOS.map((chave) => (

@@ -1,14 +1,14 @@
 {
-  "geradoEm": "2026-11-30T10:58:17.784Z",
+  "geradoEm": "2026-11-30T12:06:33.855Z",
   "mvps": {
     "A": {
       "nome": "MVP A (sem padrões)",
-      "arquivos": 24,
-      "linhasCodigo": 1538,
-      "mediaLinhasArquivo": 64.1,
-      "maiorArquivo": 187,
-      "maiorArquivoNome": "app/painel/necessidades/GerenciarNecessidades.tsx",
-      "arquivosGrandes": 2,
+      "arquivos": 36,
+      "linhasCodigo": 2708,
+      "mediaLinhasArquivo": 75.2,
+      "maiorArquivo": 328,
+      "maiorArquivoNome": "app/[slug]/page.tsx",
+      "arquivosGrandes": 4,
       "listaArquivos": [
         {
           "caminho": "proxy.ts",
@@ -28,15 +28,27 @@
         },
         {
           "caminho": "app/layout.tsx",
-          "linhas": 62
+          "linhas": 86
         },
         {
           "caminho": "app/page.tsx",
-          "linhas": 34
+          "linhas": 131
+        },
+        {
+          "caminho": "app/[slug]/BotaoDoar.tsx",
+          "linhas": 166
+        },
+        {
+          "caminho": "app/[slug]/BotaoSeguir.tsx",
+          "linhas": 26
+        },
+        {
+          "caminho": "app/[slug]/Galeria.tsx",
+          "linhas": 32
         },
         {
           "caminho": "app/[slug]/page.tsx",
-          "linhas": 117
+          "linhas": 328
         },
         {
           "caminho": "app/admin/BotoesStatus.tsx",
@@ -51,16 +63,24 @@
           "linhas": 100
         },
         {
+          "caminho": "app/entidades/page.tsx",
+          "linhas": 34
+        },
+        {
           "caminho": "app/entrar/page.tsx",
           "linhas": 80
         },
         {
+          "caminho": "app/novidades/page.tsx",
+          "linhas": 44
+        },
+        {
           "caminho": "app/painel/FormEntidade.tsx",
-          "linhas": 151
+          "linhas": 235
         },
         {
           "caminho": "app/painel/layout.tsx",
-          "linhas": 22
+          "linhas": 31
         },
         {
           "caminho": "app/painel/page.tsx",
@@ -69,6 +89,10 @@
         {
           "caminho": "app/sair/route.ts",
           "linhas": 7
+        },
+        {
+          "caminho": "app/seguindo/page.tsx",
+          "linhas": 49
         },
         {
           "caminho": "lib/supabase/client.ts",
@@ -83,11 +107,35 @@
           "linhas": 59
         },
         {
+          "caminho": "app/painel/campanhas/GerenciarCampanhas.tsx",
+          "linhas": 137
+        },
+        {
+          "caminho": "app/painel/campanhas/page.tsx",
+          "linhas": 23
+        },
+        {
+          "caminho": "app/painel/galeria/GerenciarGaleria.tsx",
+          "linhas": 104
+        },
+        {
+          "caminho": "app/painel/galeria/page.tsx",
+          "linhas": 25
+        },
+        {
           "caminho": "app/painel/necessidades/GerenciarNecessidades.tsx",
           "linhas": 187
         },
         {
           "caminho": "app/painel/necessidades/page.tsx",
+          "linhas": 23
+        },
+        {
+          "caminho": "app/painel/novidades/GerenciarNovidades.tsx",
+          "linhas": 82
+        },
+        {
+          "caminho": "app/painel/novidades/page.tsx",
           "linhas": 23
         },
         {
@@ -107,29 +155,29 @@
           "linhas": 87
         }
       ],
-      "funcoes": 102,
-      "ciclomaticaMedia": 2.83,
-      "ciclomaticaMaxima": 20,
-      "cognitivaMaxima": 21,
-      "funcoesCognitivaAlta": 1,
-      "percentualDuplicado": 10.21,
-      "blocosDuplicados": 17,
-      "linhasDuplicadas": 169,
-      "mediaDependencias": 1.04,
-      "maiorDependencias": 3,
+      "funcoes": 178,
+      "ciclomaticaMedia": 2.79,
+      "ciclomaticaMaxima": 38,
+      "cognitivaMaxima": 25,
+      "funcoesCognitivaAlta": 2,
+      "percentualDuplicado": 13.04,
+      "blocosDuplicados": 38,
+      "linhasDuplicadas": 380,
+      "mediaDependencias": 1.14,
+      "maiorDependencias": 4,
       "dependenciasCirculares": 0,
-      "arquivosAcessamBanco": 17,
+      "arquivosAcessamBanco": 26,
       "componentesReutilizados": 0,
-      "maiorReuso": 11,
+      "maiorReuso": 16,
       "maiorReusoNome": "lib/supabase/server.ts"
     },
     "B": {
       "nome": "MVP B (com padrões)",
-      "arquivos": 95,
-      "linhasCodigo": 1835,
-      "mediaLinhasArquivo": 19.3,
-      "maiorArquivo": 71,
-      "maiorArquivoNome": "features/entidades/repositorio.ts",
+      "arquivos": 158,
+      "linhasCodigo": 3225,
+      "mediaLinhasArquivo": 20.4,
+      "maiorArquivo": 89,
+      "maiorArquivoNome": "features/entidades/containers/PaginaEntidadeContainer.tsx",
       "arquivosGrandes": 0,
       "listaArquivos": [
         {
@@ -142,11 +190,11 @@
         },
         {
           "caminho": "app/layout.tsx",
-          "linhas": 25
+          "linhas": 31
         },
         {
           "caminho": "app/page.tsx",
-          "linhas": 14
+          "linhas": 4
         },
         {
           "caminho": "hooks/useAcaoFormulario.ts",
@@ -154,7 +202,7 @@
         },
         {
           "caminho": "lib/formatadores.ts",
-          "linhas": 9
+          "linhas": 12
         },
         {
           "caminho": "lib/resultado.ts",
@@ -174,19 +222,27 @@
         },
         {
           "caminho": "app/admin/page.tsx",
-          "linhas": 4
+          "linhas": 9
         },
         {
           "caminho": "app/cadastrar/page.tsx",
           "linhas": 4
         },
         {
+          "caminho": "app/entidades/page.tsx",
+          "linhas": 15
+        },
+        {
           "caminho": "app/entrar/page.tsx",
           "linhas": 4
         },
         {
+          "caminho": "app/novidades/page.tsx",
+          "linhas": 13
+        },
+        {
           "caminho": "app/painel/layout.tsx",
-          "linhas": 9
+          "linhas": 10
         },
         {
           "caminho": "app/painel/page.tsx",
@@ -195,6 +251,10 @@
         {
           "caminho": "app/sair/route.ts",
           "linhas": 7
+        },
+        {
+          "caminho": "app/seguindo/page.tsx",
+          "linhas": 13
         },
         {
           "caminho": "components/atoms/Alerta.tsx",
@@ -257,20 +317,28 @@
           "linhas": 3
         },
         {
+          "caminho": "components/molecules/Graficos.tsx",
+          "linhas": 49
+        },
+        {
+          "caminho": "components/molecules/Modal.tsx",
+          "linhas": 20
+        },
+        {
           "caminho": "components/molecules/Tabela.tsx",
           "linhas": 35
         },
         {
           "caminho": "components/molecules/index.ts",
-          "linhas": 7
+          "linhas": 9
         },
         {
           "caminho": "components/organisms/Cabecalho.tsx",
-          "linhas": 41
+          "linhas": 59
         },
         {
           "caminho": "components/organisms/MenuPainel.tsx",
-          "linhas": 18
+          "linhas": 21
         },
         {
           "caminho": "components/organisms/Rodape.tsx",
@@ -278,11 +346,11 @@
         },
         {
           "caminho": "components/organisms/index.ts",
-          "linhas": 3
+          "linhas": 4
         },
         {
           "caminho": "components/templates/ModeloPagina.tsx",
-          "linhas": 24
+          "linhas": 27
         },
         {
           "caminho": "components/templates/index.ts",
@@ -333,6 +401,38 @@
           "linhas": 24
         },
         {
+          "caminho": "features/campanhas/actions.ts",
+          "linhas": 24
+        },
+        {
+          "caminho": "features/campanhas/modelo.ts",
+          "linhas": 18
+        },
+        {
+          "caminho": "features/campanhas/repositorio.ts",
+          "linhas": 25
+        },
+        {
+          "caminho": "features/campanhas/schemas.ts",
+          "linhas": 9
+        },
+        {
+          "caminho": "features/doacoes/actions.ts",
+          "linhas": 10
+        },
+        {
+          "caminho": "features/doacoes/modelo.ts",
+          "linhas": 10
+        },
+        {
+          "caminho": "features/doacoes/repositorio.ts",
+          "linhas": 10
+        },
+        {
+          "caminho": "features/doacoes/schemas.ts",
+          "linhas": 7
+        },
+        {
           "caminho": "features/entidades/acesso.ts",
           "linhas": 11
         },
@@ -341,16 +441,44 @@
           "linhas": 22
         },
         {
+          "caminho": "features/entidades/contato.ts",
+          "linhas": 19
+        },
+        {
           "caminho": "features/entidades/modelo.ts",
-          "linhas": 24
+          "linhas": 29
         },
         {
           "caminho": "features/entidades/repositorio.ts",
-          "linhas": 71
+          "linhas": 81
         },
         {
           "caminho": "features/entidades/schemas.ts",
-          "linhas": 25
+          "linhas": 35
+        },
+        {
+          "caminho": "features/galeria/actions.ts",
+          "linhas": 24
+        },
+        {
+          "caminho": "features/galeria/modelo.ts",
+          "linhas": 5
+        },
+        {
+          "caminho": "features/galeria/repositorio.ts",
+          "linhas": 27
+        },
+        {
+          "caminho": "features/galeria/schemas.ts",
+          "linhas": 12
+        },
+        {
+          "caminho": "features/institucional/modelo.ts",
+          "linhas": 8
+        },
+        {
+          "caminho": "features/institucional/repositorio.ts",
+          "linhas": 46
         },
         {
           "caminho": "features/necessidades/actions.ts",
@@ -373,8 +501,28 @@
           "linhas": 34
         },
         {
+          "caminho": "features/novidades/actions.ts",
+          "linhas": 27
+        },
+        {
+          "caminho": "features/novidades/modelo.ts",
+          "linhas": 8
+        },
+        {
+          "caminho": "features/novidades/repositorio.ts",
+          "linhas": 31
+        },
+        {
+          "caminho": "features/novidades/schemas.ts",
+          "linhas": 6
+        },
+        {
           "caminho": "features/prestacao-contas/actions.ts",
           "linhas": 27
+        },
+        {
+          "caminho": "features/prestacao-contas/graficos.ts",
+          "linhas": 18
         },
         {
           "caminho": "features/prestacao-contas/modelo.ts",
@@ -389,6 +537,10 @@
           "linhas": 9
         },
         {
+          "caminho": "features/seguir/armazenamento.ts",
+          "linhas": 25
+        },
+        {
           "caminho": "lib/ia/gemini.ts",
           "linhas": 32
         },
@@ -401,7 +553,19 @@
           "linhas": 18
         },
         {
+          "caminho": "app/painel/campanhas/page.tsx",
+          "linhas": 9
+        },
+        {
+          "caminho": "app/painel/galeria/page.tsx",
+          "linhas": 9
+        },
+        {
           "caminho": "app/painel/necessidades/page.tsx",
+          "linhas": 9
+        },
+        {
+          "caminho": "app/painel/novidades/page.tsx",
           "linhas": 9
         },
         {
@@ -437,24 +601,80 @@
           "linhas": 33
         },
         {
+          "caminho": "features/campanhas/components/CartaoCampanha.tsx",
+          "linhas": 28
+        },
+        {
+          "caminho": "features/campanhas/components/FormCampanha.tsx",
+          "linhas": 31
+        },
+        {
+          "caminho": "features/campanhas/components/ListaCampanhas.tsx",
+          "linhas": 14
+        },
+        {
+          "caminho": "features/campanhas/containers/GestaoCampanhasContainer.tsx",
+          "linhas": 27
+        },
+        {
+          "caminho": "features/doacoes/components/BotaoDoar.tsx",
+          "linhas": 25
+        },
+        {
+          "caminho": "features/doacoes/components/EtapaCartao.tsx",
+          "linhas": 33
+        },
+        {
+          "caminho": "features/doacoes/components/EtapaConcluida.tsx",
+          "linhas": 16
+        },
+        {
+          "caminho": "features/doacoes/components/EtapaEscolha.tsx",
+          "linhas": 29
+        },
+        {
+          "caminho": "features/doacoes/components/EtapaPix.tsx",
+          "linhas": 11
+        },
+        {
+          "caminho": "features/doacoes/components/RodapeEtapa.tsx",
+          "linhas": 18
+        },
+        {
+          "caminho": "features/doacoes/hooks/useFluxoDoacao.ts",
+          "linhas": 35
+        },
+        {
           "caminho": "features/entidades/components/CabecalhoEntidade.tsx",
-          "linhas": 24
+          "linhas": 17
         },
         {
           "caminho": "features/entidades/components/CartaoEntidade.tsx",
           "linhas": 18
         },
         {
+          "caminho": "features/entidades/components/ContatoEntidade.tsx",
+          "linhas": 31
+        },
+        {
           "caminho": "features/entidades/components/FormEntidade.tsx",
-          "linhas": 56
+          "linhas": 84
         },
         {
           "caminho": "features/entidades/components/ListaEntidades.tsx",
           "linhas": 30
         },
         {
+          "caminho": "features/entidades/components/MapaEntidade.tsx",
+          "linhas": 18
+        },
+        {
           "caminho": "features/entidades/components/SeloStatusEntidade.tsx",
           "linhas": 6
+        },
+        {
+          "caminho": "features/entidades/components/SobreEntidade.tsx",
+          "linhas": 20
         },
         {
           "caminho": "features/entidades/containers/ListaEntidadesContainer.tsx",
@@ -462,7 +682,7 @@
         },
         {
           "caminho": "features/entidades/containers/PaginaEntidadeContainer.tsx",
-          "linhas": 35
+          "linhas": 89
         },
         {
           "caminho": "features/entidades/containers/PerfilEntidadeContainer.tsx",
@@ -477,8 +697,52 @@
           "linhas": 16
         },
         {
-          "caminho": "features/necessidades/components/CartaoNecessidade.tsx",
+          "caminho": "features/galeria/components/FormFoto.tsx",
           "linhas": 26
+        },
+        {
+          "caminho": "features/galeria/components/Galeria.tsx",
+          "linhas": 35
+        },
+        {
+          "caminho": "features/galeria/components/GradeFotosGestao.tsx",
+          "linhas": 24
+        },
+        {
+          "caminho": "features/galeria/containers/GestaoGaleriaContainer.tsx",
+          "linhas": 10
+        },
+        {
+          "caminho": "features/institucional/components/ChamadaOng.tsx",
+          "linhas": 13
+        },
+        {
+          "caminho": "features/institucional/components/ComoFunciona.tsx",
+          "linhas": 23
+        },
+        {
+          "caminho": "features/institucional/components/Destaques.tsx",
+          "linhas": 33
+        },
+        {
+          "caminho": "features/institucional/components/Hero.tsx",
+          "linhas": 39
+        },
+        {
+          "caminho": "features/institucional/components/Transparencia.tsx",
+          "linhas": 28
+        },
+        {
+          "caminho": "features/institucional/components/estilos.ts",
+          "linhas": 3
+        },
+        {
+          "caminho": "features/institucional/containers/PaginaInicialContainer.tsx",
+          "linhas": 19
+        },
+        {
+          "caminho": "features/necessidades/components/CartaoNecessidade.tsx",
+          "linhas": 27
         },
         {
           "caminho": "features/necessidades/components/FormNecessidade.tsx",
@@ -490,7 +754,7 @@
         },
         {
           "caminho": "features/necessidades/components/ListaNecessidades.tsx",
-          "linhas": 13
+          "linhas": 14
         },
         {
           "caminho": "features/necessidades/components/SeloTipoNecessidade.tsx",
@@ -501,8 +765,32 @@
           "linhas": 23
         },
         {
+          "caminho": "features/novidades/components/CartaoNovidade.tsx",
+          "linhas": 23
+        },
+        {
+          "caminho": "features/novidades/components/FormNovidade.tsx",
+          "linhas": 25
+        },
+        {
+          "caminho": "features/novidades/components/ListaNovidades.tsx",
+          "linhas": 14
+        },
+        {
+          "caminho": "features/novidades/containers/GestaoNovidadesContainer.tsx",
+          "linhas": 27
+        },
+        {
+          "caminho": "features/novidades/containers/MuralContainer.tsx",
+          "linhas": 7
+        },
+        {
           "caminho": "features/prestacao-contas/components/FormPrestacao.tsx",
           "linhas": 36
+        },
+        {
+          "caminho": "features/prestacao-contas/components/GraficosTransparencia.tsx",
+          "linhas": 12
         },
         {
           "caminho": "features/prestacao-contas/components/TabelaPrestacoes.tsx",
@@ -511,27 +799,39 @@
         {
           "caminho": "features/prestacao-contas/containers/GestaoPrestacoesContainer.tsx",
           "linhas": 27
+        },
+        {
+          "caminho": "features/seguir/components/BotaoSeguir.tsx",
+          "linhas": 13
+        },
+        {
+          "caminho": "features/seguir/components/ListaSeguindo.tsx",
+          "linhas": 28
+        },
+        {
+          "caminho": "features/seguir/hooks/useSeguindo.ts",
+          "linhas": 12
         }
       ],
-      "funcoes": 224,
-      "ciclomaticaMedia": 1.77,
-      "ciclomaticaMaxima": 13,
+      "funcoes": 387,
+      "ciclomaticaMedia": 1.69,
+      "ciclomaticaMaxima": 14,
       "cognitivaMaxima": 5,
       "funcoesCognitivaAlta": 0,
-      "percentualDuplicado": 0.78,
-      "blocosDuplicados": 2,
-      "linhasDuplicadas": 16,
-      "mediaDependencias": 2.55,
-      "maiorDependencias": 10,
+      "percentualDuplicado": 0.94,
+      "blocosDuplicados": 5,
+      "linhasDuplicadas": 34,
+      "mediaDependencias": 2.66,
+      "maiorDependencias": 21,
       "dependenciasCirculares": 0,
-      "arquivosAcessamBanco": 7,
-      "componentesReutilizados": 17,
-      "maiorReuso": 12,
-      "maiorReusoNome": "features/entidades/modelo.ts"
+      "arquivosAcessamBanco": 12,
+      "componentesReutilizados": 21,
+      "maiorReuso": 19,
+      "maiorReusoNome": "components/templates/ModeloPagina.tsx"
     }
   },
   "escalabilidade": {
-    "geradoEm": "2026-11-30T10:58:10.247Z",
+    "geradoEm": "2026-11-30T12:05:34.185Z",
     "experimentos": [
       {
         "id": "voluntariado",
@@ -543,6 +843,9 @@
         "A": {
           "arquivosAlterados": 2,
           "arquivosNovos": 0,
+          "linhasEmArquivosExistentes": 15,
+          "maiorMudancaEmUmArquivo": 9,
+          "maiorArquivoTocado": 199,
           "trechosAlterados": 6,
           "linhasAdicionadas": 12,
           "linhasRemovidas": 3,
@@ -554,6 +857,9 @@
         "B": {
           "arquivosAlterados": 1,
           "arquivosNovos": 0,
+          "linhasEmArquivosExistentes": 7,
+          "maiorMudancaEmUmArquivo": 7,
+          "maiorArquivoTocado": 50,
           "trechosAlterados": 1,
           "linhasAdicionadas": 7,
           "linhasRemovidas": 0,
@@ -572,6 +878,9 @@
         "A": {
           "arquivosAlterados": 9,
           "arquivosNovos": 3,
+          "linhasEmArquivosExistentes": 15,
+          "maiorMudancaEmUmArquivo": 94,
+          "maiorArquivoTocado": 198,
           "trechosAlterados": 14,
           "linhasAdicionadas": 260,
           "linhasRemovidas": 0,
@@ -590,6 +899,9 @@
         "B": {
           "arquivosAlterados": 19,
           "arquivosNovos": 10,
+          "linhasEmArquivosExistentes": 61,
+          "maiorMudancaEmUmArquivo": 44,
+          "maiorArquivoTocado": 85,
           "trechosAlterados": 44,
           "linhasAdicionadas": 293,
           "linhasRemovidas": 17,
@@ -615,7 +927,683 @@
             "lib/ia/gemini.ts"
           ]
         }
+      },
+      {
+        "id": "identidade-visual",
+        "descricao": "E3 · Nova identidade visual, página inicial e busca",
+        "porte": "Grande",
+        "branch": "evolucao/v2",
+        "inicio": "f1dfaef7f28f1aad8589ba0de9b0ed4640d60997",
+        "fim": "7a93e536ab3b64311322f532ea6463b014e9bd93",
+        "A": {
+          "arquivosAlterados": 21,
+          "arquivosNovos": 2,
+          "linhasEmArquivosExistentes": 602,
+          "maiorMudancaEmUmArquivo": 177,
+          "maiorArquivoTocado": 198,
+          "trechosAlterados": 147,
+          "linhasAdicionadas": 594,
+          "linhasRemovidas": 223,
+          "arquivos": [
+            "app/Assistente.tsx",
+            "app/ListaEntidades.tsx",
+            "app/MaosPontilhadas.tsx",
+            "app/[slug]/page.tsx",
+            "app/admin/BotoesStatus.tsx",
+            "app/admin/page.tsx",
+            "app/cadastrar/page.tsx",
+            "app/entidades/page.tsx",
+            "app/entrar/page.tsx",
+            "app/error.tsx",
+            "app/globals.css",
+            "app/layout.tsx",
+            "app/page.tsx",
+            "app/painel/FormEntidade.tsx",
+            "app/painel/layout.tsx",
+            "app/painel/necessidades/GerenciarNecessidades.tsx",
+            "app/painel/necessidades/page.tsx",
+            "app/painel/page.tsx",
+            "app/painel/perfil/page.tsx",
+            "app/painel/prestacao-contas/GerenciarPrestacoes.tsx",
+            "app/painel/prestacao-contas/page.tsx"
+          ]
+        },
+        "B": {
+          "arquivosAlterados": 49,
+          "arquivosNovos": 11,
+          "linhasEmArquivosExistentes": 318,
+          "maiorMudancaEmUmArquivo": 177,
+          "maiorArquivoTocado": 177,
+          "trechosAlterados": 82,
+          "linhasAdicionadas": 616,
+          "linhasRemovidas": 125,
+          "arquivos": [
+            "app/admin/page.tsx",
+            "app/entidades/page.tsx",
+            "app/error.tsx",
+            "app/globals.css",
+            "app/layout.tsx",
+            "app/page.tsx",
+            "app/painel/layout.tsx",
+            "components/atoms/Alerta.tsx",
+            "components/atoms/BarraProgresso.tsx",
+            "components/atoms/Botao.tsx",
+            "components/atoms/Rotulo.tsx",
+            "components/atoms/Selo.tsx",
+            "components/atoms/Titulo.tsx",
+            "components/atoms/estilos.ts",
+            "components/molecules/Cartao.tsx",
+            "components/molecules/CartaoIndicador.tsx",
+            "components/molecules/EstadoVazio.tsx",
+            "components/molecules/Tabela.tsx",
+            "components/organisms/Cabecalho.tsx",
+            "components/organisms/MaosPontilhadas.tsx",
+            "components/organisms/MenuPainel.tsx",
+            "components/organisms/Rodape.tsx",
+            "components/organisms/index.ts",
+            "components/templates/ModeloPagina.tsx",
+            "features/admin/components/TabelaEntidadesAdmin.tsx",
+            "features/assistente/components/Assistente.tsx",
+            "features/assistente/components/RespostaAssistente.tsx",
+            "features/auth/components/FormCadastro.tsx",
+            "features/auth/components/FormLogin.tsx",
+            "features/entidades/components/CabecalhoEntidade.tsx",
+            "features/entidades/components/CartaoEntidade.tsx",
+            "features/entidades/containers/PaginaEntidadeContainer.tsx",
+            "features/entidades/containers/ResumoPainelContainer.tsx",
+            "features/institucional/components/ChamadaOng.tsx",
+            "features/institucional/components/ComoFunciona.tsx",
+            "features/institucional/components/Destaques.tsx",
+            "features/institucional/components/Hero.tsx",
+            "features/institucional/components/Transparencia.tsx",
+            "features/institucional/components/estilos.ts",
+            "features/institucional/containers/PaginaInicialContainer.tsx",
+            "features/institucional/modelo.ts",
+            "features/institucional/repositorio.ts",
+            "features/necessidades/components/CartaoNecessidade.tsx",
+            "features/necessidades/components/FormNecessidade.tsx",
+            "features/necessidades/components/ItemGestaoNecessidade.tsx",
+            "features/prestacao-contas/components/FormPrestacao.tsx",
+            "features/prestacao-contas/components/TabelaPrestacoes.tsx",
+            "lib/formatadores.ts",
+            "providers/NotificacaoProvider.tsx"
+          ]
+        }
+      },
+      {
+        "id": "doacao",
+        "descricao": "E4 · Simulação de doação (Pix ou cartão)",
+        "porte": "Médio",
+        "branch": "evolucao/v2",
+        "inicio": "7a93e536ab3b64311322f532ea6463b014e9bd93",
+        "fim": "0344cb71ce974a81c7f81cd92e3bd4d7168379ed",
+        "A": {
+          "arquivosAlterados": 2,
+          "arquivosNovos": 1,
+          "linhasEmArquivosExistentes": 6,
+          "maiorMudancaEmUmArquivo": 177,
+          "maiorArquivoTocado": 177,
+          "trechosAlterados": 3,
+          "linhasAdicionadas": 183,
+          "linhasRemovidas": 0,
+          "arquivos": [
+            "app/[slug]/BotaoDoar.tsx",
+            "app/[slug]/page.tsx"
+          ]
+        },
+        "B": {
+          "arquivosAlterados": 17,
+          "arquivosNovos": 12,
+          "linhasEmArquivosExistentes": 19,
+          "maiorMudancaEmUmArquivo": 40,
+          "maiorArquivoTocado": 44,
+          "trechosAlterados": 20,
+          "linhasAdicionadas": 273,
+          "linhasRemovidas": 5,
+          "arquivos": [
+            "components/atoms/estilos.ts",
+            "components/molecules/Modal.tsx",
+            "components/molecules/index.ts",
+            "features/doacoes/actions.ts",
+            "features/doacoes/components/BotaoDoar.tsx",
+            "features/doacoes/components/EtapaCartao.tsx",
+            "features/doacoes/components/EtapaConcluida.tsx",
+            "features/doacoes/components/EtapaEscolha.tsx",
+            "features/doacoes/components/EtapaPix.tsx",
+            "features/doacoes/components/RodapeEtapa.tsx",
+            "features/doacoes/hooks/useFluxoDoacao.ts",
+            "features/doacoes/modelo.ts",
+            "features/doacoes/repositorio.ts",
+            "features/doacoes/schemas.ts",
+            "features/entidades/containers/PaginaEntidadeContainer.tsx",
+            "features/necessidades/components/CartaoNecessidade.tsx",
+            "features/necessidades/components/ListaNecessidades.tsx"
+          ]
+        }
+      },
+      {
+        "id": "graficos",
+        "descricao": "E5 · Transparência com gráficos",
+        "porte": "Pequeno",
+        "branch": "evolucao/v2",
+        "inicio": "0344cb71ce974a81c7f81cd92e3bd4d7168379ed",
+        "fim": "49f4275655223ddc899f8b0d8f5186db0316e295",
+        "A": {
+          "arquivosAlterados": 1,
+          "arquivosNovos": 0,
+          "linhasEmArquivosExistentes": 55,
+          "maiorMudancaEmUmArquivo": 55,
+          "maiorArquivoTocado": 180,
+          "trechosAlterados": 3,
+          "linhasAdicionadas": 52,
+          "linhasRemovidas": 3,
+          "arquivos": [
+            "app/[slug]/page.tsx"
+          ]
+        },
+        "B": {
+          "arquivosAlterados": 5,
+          "arquivosNovos": 3,
+          "linhasEmArquivosExistentes": 3,
+          "maiorMudancaEmUmArquivo": 57,
+          "maiorArquivoTocado": 57,
+          "trechosAlterados": 6,
+          "linhasAdicionadas": 98,
+          "linhasRemovidas": 0,
+          "arquivos": [
+            "components/molecules/Graficos.tsx",
+            "components/molecules/index.ts",
+            "features/entidades/containers/PaginaEntidadeContainer.tsx",
+            "features/prestacao-contas/components/GraficosTransparencia.tsx",
+            "features/prestacao-contas/graficos.ts"
+          ]
+        }
+      },
+      {
+        "id": "campanhas",
+        "descricao": "E6 · Campanhas com prazo",
+        "porte": "Médio",
+        "branch": "evolucao/v2",
+        "inicio": "49f4275655223ddc899f8b0d8f5186db0316e295",
+        "fim": "4870bc51b76d3d0b6f2545bbabab9d66ea330fa8",
+        "A": {
+          "arquivosAlterados": 4,
+          "arquivosNovos": 2,
+          "linhasEmArquivosExistentes": 49,
+          "maiorMudancaEmUmArquivo": 146,
+          "maiorArquivoTocado": 226,
+          "trechosAlterados": 5,
+          "linhasAdicionadas": 222,
+          "linhasRemovidas": 0,
+          "arquivos": [
+            "app/[slug]/page.tsx",
+            "app/painel/campanhas/GerenciarCampanhas.tsx",
+            "app/painel/campanhas/page.tsx",
+            "app/painel/layout.tsx"
+          ]
+        },
+        "B": {
+          "arquivosAlterados": 11,
+          "arquivosNovos": 9,
+          "linhasEmArquivosExistentes": 14,
+          "maiorMudancaEmUmArquivo": 34,
+          "maiorArquivoTocado": 57,
+          "trechosAlterados": 14,
+          "linhasAdicionadas": 224,
+          "linhasRemovidas": 1,
+          "arquivos": [
+            "app/painel/campanhas/page.tsx",
+            "components/organisms/MenuPainel.tsx",
+            "features/campanhas/actions.ts",
+            "features/campanhas/components/CartaoCampanha.tsx",
+            "features/campanhas/components/FormCampanha.tsx",
+            "features/campanhas/components/ListaCampanhas.tsx",
+            "features/campanhas/containers/GestaoCampanhasContainer.tsx",
+            "features/campanhas/modelo.ts",
+            "features/campanhas/repositorio.ts",
+            "features/campanhas/schemas.ts",
+            "features/entidades/containers/PaginaEntidadeContainer.tsx"
+          ]
+        }
+      },
+      {
+        "id": "novidades",
+        "descricao": "E7 · Mural de novidades",
+        "porte": "Médio",
+        "branch": "evolucao/v2",
+        "inicio": "4870bc51b76d3d0b6f2545bbabab9d66ea330fa8",
+        "fim": "3365f4da420fe44f8edd999ed7ff383dfcd64de6",
+        "A": {
+          "arquivosAlterados": 6,
+          "arquivosNovos": 3,
+          "linhasEmArquivosExistentes": 27,
+          "maiorMudancaEmUmArquivo": 91,
+          "maiorArquivoTocado": 247,
+          "trechosAlterados": 7,
+          "linhasAdicionadas": 191,
+          "linhasRemovidas": 0,
+          "arquivos": [
+            "app/[slug]/page.tsx",
+            "app/layout.tsx",
+            "app/novidades/page.tsx",
+            "app/painel/layout.tsx",
+            "app/painel/novidades/GerenciarNovidades.tsx",
+            "app/painel/novidades/page.tsx"
+          ]
+        },
+        "B": {
+          "arquivosAlterados": 15,
+          "arquivosNovos": 11,
+          "linhasEmArquivosExistentes": 16,
+          "maiorMudancaEmUmArquivo": 38,
+          "maiorArquivoTocado": 68,
+          "trechosAlterados": 18,
+          "linhasAdicionadas": 230,
+          "linhasRemovidas": 1,
+          "arquivos": [
+            "app/novidades/page.tsx",
+            "app/painel/novidades/page.tsx",
+            "components/organisms/Cabecalho.tsx",
+            "components/organisms/MenuPainel.tsx",
+            "features/entidades/containers/PaginaEntidadeContainer.tsx",
+            "features/novidades/actions.ts",
+            "features/novidades/components/CartaoNovidade.tsx",
+            "features/novidades/components/FormNovidade.tsx",
+            "features/novidades/components/ListaNovidades.tsx",
+            "features/novidades/containers/GestaoNovidadesContainer.tsx",
+            "features/novidades/containers/MuralContainer.tsx",
+            "features/novidades/modelo.ts",
+            "features/novidades/repositorio.ts",
+            "features/novidades/schemas.ts",
+            "lib/formatadores.ts"
+          ]
+        }
+      },
+      {
+        "id": "seguir",
+        "descricao": "E8 · Seguir ONGs",
+        "porte": "Pequeno",
+        "branch": "evolucao/v2",
+        "inicio": "3365f4da420fe44f8edd999ed7ff383dfcd64de6",
+        "fim": "ddfc7bda9212f59a775ff2ad729537967d59a27b",
+        "A": {
+          "arquivosAlterados": 4,
+          "arquivosNovos": 2,
+          "linhasEmArquivosExistentes": 9,
+          "maiorMudancaEmUmArquivo": 56,
+          "maiorArquivoTocado": 251,
+          "trechosAlterados": 5,
+          "linhasAdicionadas": 97,
+          "linhasRemovidas": 1,
+          "arquivos": [
+            "app/[slug]/BotaoSeguir.tsx",
+            "app/[slug]/page.tsx",
+            "app/layout.tsx",
+            "app/seguindo/page.tsx"
+          ]
+        },
+        "B": {
+          "arquivosAlterados": 8,
+          "arquivosNovos": 5,
+          "linhasEmArquivosExistentes": 14,
+          "maiorMudancaEmUmArquivo": 35,
+          "maiorArquivoTocado": 72,
+          "trechosAlterados": 10,
+          "linhasAdicionadas": 120,
+          "linhasRemovidas": 3,
+          "arquivos": [
+            "app/seguindo/page.tsx",
+            "components/organisms/Cabecalho.tsx",
+            "features/entidades/components/CabecalhoEntidade.tsx",
+            "features/entidades/containers/PaginaEntidadeContainer.tsx",
+            "features/seguir/armazenamento.ts",
+            "features/seguir/components/BotaoSeguir.tsx",
+            "features/seguir/components/ListaSeguindo.tsx",
+            "features/seguir/hooks/useSeguindo.ts"
+          ]
+        }
+      },
+      {
+        "id": "sobre-contato-mapa",
+        "descricao": "E9 · Sobre, contato e mapa",
+        "porte": "Médio",
+        "branch": "evolucao/v2",
+        "inicio": "ddfc7bda9212f59a775ff2ad729537967d59a27b",
+        "fim": "5e24236c7cff517996100bcea33906f36c40e676",
+        "A": {
+          "arquivosAlterados": 2,
+          "arquivosNovos": 0,
+          "linhasEmArquivosExistentes": 190,
+          "maiorMudancaEmUmArquivo": 97,
+          "maiorArquivoTocado": 330,
+          "trechosAlterados": 11,
+          "linhasAdicionadas": 177,
+          "linhasRemovidas": 13,
+          "arquivos": [
+            "app/[slug]/page.tsx",
+            "app/painel/FormEntidade.tsx"
+          ]
+        },
+        "B": {
+          "arquivosAlterados": 10,
+          "arquivosNovos": 4,
+          "linhasEmArquivosExistentes": 84,
+          "maiorMudancaEmUmArquivo": 32,
+          "maiorArquivoTocado": 95,
+          "trechosAlterados": 16,
+          "linhasAdicionadas": 167,
+          "linhasRemovidas": 13,
+          "arquivos": [
+            "features/entidades/components/CabecalhoEntidade.tsx",
+            "features/entidades/components/ContatoEntidade.tsx",
+            "features/entidades/components/FormEntidade.tsx",
+            "features/entidades/components/MapaEntidade.tsx",
+            "features/entidades/components/SobreEntidade.tsx",
+            "features/entidades/containers/PaginaEntidadeContainer.tsx",
+            "features/entidades/contato.ts",
+            "features/entidades/modelo.ts",
+            "features/entidades/repositorio.ts",
+            "features/entidades/schemas.ts"
+          ]
+        }
+      },
+      {
+        "id": "galeria",
+        "descricao": "E10 · Galeria de fotos",
+        "porte": "Médio",
+        "branch": "evolucao/v2",
+        "inicio": "5e24236c7cff517996100bcea33906f36c40e676",
+        "fim": "4a4f2538b9e833d741d2b0a9bc0e204e2839cff5",
+        "A": {
+          "arquivosAlterados": 5,
+          "arquivosNovos": 3,
+          "linhasEmArquivosExistentes": 18,
+          "maiorMudancaEmUmArquivo": 113,
+          "maiorArquivoTocado": 345,
+          "trechosAlterados": 7,
+          "linhasAdicionadas": 197,
+          "linhasRemovidas": 0,
+          "arquivos": [
+            "app/[slug]/Galeria.tsx",
+            "app/[slug]/page.tsx",
+            "app/painel/galeria/GerenciarGaleria.tsx",
+            "app/painel/galeria/page.tsx",
+            "app/painel/layout.tsx"
+          ]
+        },
+        "B": {
+          "arquivosAlterados": 12,
+          "arquivosNovos": 9,
+          "linhasEmArquivosExistentes": 16,
+          "maiorMudancaEmUmArquivo": 39,
+          "maiorArquivoTocado": 93,
+          "trechosAlterados": 15,
+          "linhasAdicionadas": 209,
+          "linhasRemovidas": 1,
+          "arquivos": [
+            "next.config.ts",
+            "app/painel/galeria/page.tsx",
+            "components/organisms/MenuPainel.tsx",
+            "features/entidades/containers/PaginaEntidadeContainer.tsx",
+            "features/galeria/actions.ts",
+            "features/galeria/components/FormFoto.tsx",
+            "features/galeria/components/Galeria.tsx",
+            "features/galeria/components/GradeFotosGestao.tsx",
+            "features/galeria/containers/GestaoGaleriaContainer.tsx",
+            "features/galeria/modelo.ts",
+            "features/galeria/repositorio.ts",
+            "features/galeria/schemas.ts"
+          ]
+        }
       }
     ]
+  },
+  "evolucao": [
+    {
+      "rotulo": "Antes",
+      "sha": "f1dfaef7f28f1aad8589ba0de9b0ed4640d60997",
+      "A": {
+        "arquivos": 24,
+        "linhasCodigo": 1538,
+        "mediaLinhasArquivo": 64.1,
+        "maiorArquivo": 187,
+        "ciclomaticaMaxima": 20,
+        "cognitivaMaxima": 21,
+        "percentualDuplicado": 10.21,
+        "arquivosAcessamBanco": 17,
+        "componentesReutilizados": 0
+      },
+      "B": {
+        "arquivos": 95,
+        "linhasCodigo": 1835,
+        "mediaLinhasArquivo": 19.3,
+        "maiorArquivo": 71,
+        "ciclomaticaMaxima": 13,
+        "cognitivaMaxima": 5,
+        "percentualDuplicado": 0.78,
+        "arquivosAcessamBanco": 7,
+        "componentesReutilizados": 17
+      }
+    },
+    {
+      "rotulo": "E3",
+      "sha": "7a93e536ab3b64311322f532ea6463b014e9bd93",
+      "A": {
+        "arquivos": 25,
+        "linhasCodigo": 1687,
+        "mediaLinhasArquivo": 67.5,
+        "maiorArquivo": 187,
+        "ciclomaticaMaxima": 20,
+        "cognitivaMaxima": 21,
+        "percentualDuplicado": 9.33,
+        "arquivosAcessamBanco": 18,
+        "componentesReutilizados": 0
+      },
+      "B": {
+        "arquivos": 105,
+        "linhasCodigo": 2087,
+        "mediaLinhasArquivo": 19.9,
+        "maiorArquivo": 71,
+        "ciclomaticaMaxima": 13,
+        "cognitivaMaxima": 5,
+        "percentualDuplicado": 0.69,
+        "arquivosAcessamBanco": 8,
+        "componentesReutilizados": 17
+      }
+    },
+    {
+      "rotulo": "E4",
+      "sha": "0344cb71ce974a81c7f81cd92e3bd4d7168379ed",
+      "A": {
+        "arquivos": 26,
+        "linhasCodigo": 1859,
+        "mediaLinhasArquivo": 71.5,
+        "maiorArquivo": 187,
+        "ciclomaticaMaxima": 20,
+        "cognitivaMaxima": 21,
+        "percentualDuplicado": 9.22,
+        "arquivosAcessamBanco": 19,
+        "componentesReutilizados": 0
+      },
+      "B": {
+        "arquivos": 117,
+        "linhasCodigo": 2318,
+        "mediaLinhasArquivo": 19.8,
+        "maiorArquivo": 71,
+        "ciclomaticaMaxima": 13,
+        "cognitivaMaxima": 5,
+        "percentualDuplicado": 0.62,
+        "arquivosAcessamBanco": 9,
+        "componentesReutilizados": 18
+      }
+    },
+    {
+      "rotulo": "E5",
+      "sha": "49f4275655223ddc899f8b0d8f5186db0316e295",
+      "A": {
+        "arquivos": 26,
+        "linhasCodigo": 1907,
+        "mediaLinhasArquivo": 73.3,
+        "maiorArquivo": 187,
+        "ciclomaticaMaxima": 20,
+        "cognitivaMaxima": 21,
+        "percentualDuplicado": 9,
+        "arquivosAcessamBanco": 19,
+        "componentesReutilizados": 0
+      },
+      "B": {
+        "arquivos": 120,
+        "linhasCodigo": 2400,
+        "mediaLinhasArquivo": 20,
+        "maiorArquivo": 71,
+        "ciclomaticaMaxima": 13,
+        "cognitivaMaxima": 5,
+        "percentualDuplicado": 0.6,
+        "arquivosAcessamBanco": 9,
+        "componentesReutilizados": 18
+      }
+    },
+    {
+      "rotulo": "E6",
+      "sha": "4870bc51b76d3d0b6f2545bbabab9d66ea330fa8",
+      "A": {
+        "arquivos": 28,
+        "linhasCodigo": 2114,
+        "mediaLinhasArquivo": 75.5,
+        "maiorArquivo": 215,
+        "ciclomaticaMaxima": 22,
+        "cognitivaMaxima": 21,
+        "percentualDuplicado": 12.93,
+        "arquivosAcessamBanco": 21,
+        "componentesReutilizados": 0
+      },
+      "B": {
+        "arquivos": 129,
+        "linhasCodigo": 2597,
+        "mediaLinhasArquivo": 20.1,
+        "maiorArquivo": 71,
+        "ciclomaticaMaxima": 13,
+        "cognitivaMaxima": 5,
+        "percentualDuplicado": 0.76,
+        "arquivosAcessamBanco": 10,
+        "componentesReutilizados": 20
+      }
+    },
+    {
+      "rotulo": "E7",
+      "sha": "3365f4da420fe44f8edd999ed7ff383dfcd64de6",
+      "A": {
+        "arquivos": 31,
+        "linhasCodigo": 2288,
+        "mediaLinhasArquivo": 73.8,
+        "maiorArquivo": 234,
+        "ciclomaticaMaxima": 24,
+        "cognitivaMaxima": 21,
+        "percentualDuplicado": 14.37,
+        "arquivosAcessamBanco": 24,
+        "componentesReutilizados": 0
+      },
+      "B": {
+        "arquivos": 140,
+        "linhasCodigo": 2801,
+        "mediaLinhasArquivo": 20,
+        "maiorArquivo": 71,
+        "ciclomaticaMaxima": 13,
+        "cognitivaMaxima": 5,
+        "percentualDuplicado": 0.89,
+        "arquivosAcessamBanco": 11,
+        "componentesReutilizados": 21
+      }
+    },
+    {
+      "rotulo": "E8",
+      "sha": "ddfc7bda9212f59a775ff2ad729537967d59a27b",
+      "A": {
+        "arquivos": 33,
+        "linhasCodigo": 2370,
+        "mediaLinhasArquivo": 71.8,
+        "maiorArquivo": 238,
+        "ciclomaticaMaxima": 24,
+        "cognitivaMaxima": 21,
+        "percentualDuplicado": 13.83,
+        "arquivosAcessamBanco": 24,
+        "componentesReutilizados": 0
+      },
+      "B": {
+        "arquivos": 145,
+        "linhasCodigo": 2900,
+        "mediaLinhasArquivo": 20,
+        "maiorArquivo": 71,
+        "ciclomaticaMaxima": 13,
+        "cognitivaMaxima": 5,
+        "percentualDuplicado": 0.86,
+        "arquivosAcessamBanco": 11,
+        "componentesReutilizados": 21
+      }
+    },
+    {
+      "rotulo": "E9",
+      "sha": "5e24236c7cff517996100bcea33906f36c40e676",
+      "A": {
+        "arquivos": 33,
+        "linhasCodigo": 2531,
+        "mediaLinhasArquivo": 76.7,
+        "maiorArquivo": 315,
+        "ciclomaticaMaxima": 36,
+        "cognitivaMaxima": 25,
+        "percentualDuplicado": 12.99,
+        "arquivosAcessamBanco": 24,
+        "componentesReutilizados": 0
+      },
+      "B": {
+        "arquivos": 149,
+        "linhasCodigo": 3041,
+        "mediaLinhasArquivo": 20.4,
+        "maiorArquivo": 84,
+        "ciclomaticaMaxima": 14,
+        "cognitivaMaxima": 5,
+        "percentualDuplicado": 0.82,
+        "arquivosAcessamBanco": 11,
+        "componentesReutilizados": 21
+      }
+    },
+    {
+      "rotulo": "E10",
+      "sha": "4a4f2538b9e833d741d2b0a9bc0e204e2839cff5",
+      "A": {
+        "arquivos": 36,
+        "linhasCodigo": 2708,
+        "mediaLinhasArquivo": 75.2,
+        "maiorArquivo": 328,
+        "ciclomaticaMaxima": 38,
+        "cognitivaMaxima": 25,
+        "percentualDuplicado": 13.04,
+        "arquivosAcessamBanco": 26,
+        "componentesReutilizados": 0
+      },
+      "B": {
+        "arquivos": 158,
+        "linhasCodigo": 3225,
+        "mediaLinhasArquivo": 20.4,
+        "maiorArquivo": 89,
+        "ciclomaticaMaxima": 14,
+        "cognitivaMaxima": 5,
+        "percentualDuplicado": 0.94,
+        "arquivosAcessamBanco": 12,
+        "componentesReutilizados": 21
+      }
+    }
+  ],
+  "bundle": {
+    "A": {
+      "arquivosJs": 23,
+      "kbJs": 898.1,
+      "kbJsGzip": 267.1
+    },
+    "B": {
+      "arquivosJs": 21,
+      "kbJs": 682.1,
+      "kbJsGzip": 216.1
+    }
   }
 }

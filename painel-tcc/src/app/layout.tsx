@@ -11,8 +11,10 @@ const MENU = [
   { href: "/", rotulo: "Visão geral" },
   { href: "/metricas", rotulo: "Métricas de código" },
   { href: "/escalabilidade", rotulo: "Escalabilidade" },
+  { href: "/evolucao", rotulo: "Evolução" },
   { href: "/arquitetura", rotulo: "Arquitetura" },
   { href: "/uso", rotulo: "Uso real" },
+  { href: "/entrega", rotulo: "Entrega" },
 ];
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
