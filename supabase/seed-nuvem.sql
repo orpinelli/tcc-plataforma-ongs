@@ -61,3 +61,32 @@ select id, '2026-11-01', 'Aluguel do abrigo', 'Manutenção', 2200 from public.e
 
 insert into public.entidades (dono_id, slug, nome, causa, descricao, historia, cidade, uf, email_contato, telefone, status)
 select id, 'cozinha-solidaria-vila-nova', 'Cozinha Solidária Vila Nova', 'Combate à fome', 'Preparo e distribuição de refeições para famílias da comunidade.', 'Iniciativa comunitária criada em 2021, que distribui cerca de 300 marmitas por semana.', 'São Paulo', 'SP', 'cozinhavilanova@exemplo.org', '(11) 4000-4000', 'pendente' from auth.users where email = 'cozinha.vilanova@exemplo.org';
+-- Dados de exemplo da versão 2 (endereço, mapa, campanhas e novidades).
+update public.entidades e set endereco = d.endereco, latitude = d.lat, longitude = d.lng, ano_fundacao = d.ano
+from (values
+  ('lar-esperanca', 'Rua Governador Pedro de Toledo, 1200 - Centro', -22.7253, -47.6492, 1998),
+  ('instituto-semear', 'Av. Francisco Glicério, 900 - Centro', -22.9056, -47.0608, 2010),
+  ('patas-unidas', 'Rua Álvares Cabral, 450 - Centro', -21.1775, -47.8103, 2015),
+  ('cozinha-solidaria-vila-nova', 'Rua Vergueiro, 3000 - Vila Mariana', -23.5880, -46.6340, 2021)
+) as d(slug, endereco, lat, lng, ano)
+where e.slug = d.slug;
+
+insert into public.campanhas (entidade_id, titulo, descricao, meta, arrecadado, termina_em)
+select e.id, c.titulo, c.descricao, c.meta, c.arrecadado, current_date + c.dias
+from public.entidades e
+join (values
+  ('Natal sem solidão', 'Ceia e presentes para os 42 moradores.', 6000, 2150, 24),
+  ('Inverno aquecido', 'Cobertores e aquecedores para os quartos.', 3000, 3000, -30)
+) as c(titulo, descricao, meta, arrecadado, dias) on true
+where e.slug = 'lar-esperanca'
+  and not exists (select 1 from public.campanhas x where x.entidade_id = e.id and x.titulo = c.titulo);
+
+insert into public.novidades (entidade_id, titulo, texto, criado_em)
+select e.id, n.titulo, n.texto, now() - make_interval(days => n.dias)
+from public.entidades e
+join (values
+  ('lar-esperanca', 'Meta do leite atingida', 'Recebemos os 200 litros de leite. Obrigado a todos que ajudaram!', 3),
+  ('lar-esperanca', 'Começou a reforma da cozinha', 'O fogão industrial já foi trocado. Agora falta a instalação de gás.', 10),
+  ('instituto-semear', 'Novo turno de reforço', 'Abrimos uma turma no período da tarde para mais 20 crianças.', 5)
+) as n(slug, titulo, texto, dias) on n.slug = e.slug
+where not exists (select 1 from public.novidades x where x.entidade_id = e.id and x.titulo = n.titulo);

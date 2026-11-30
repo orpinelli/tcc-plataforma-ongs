@@ -31,6 +31,12 @@ Para recriar os dados: rode `supabase/seed-nuvem.sql` no **SQL Editor**.
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | ✓ | ✓ | ✓ | Sim (chave pública) |
 | `GEMINI_API_KEY` | ✓ | ✓ | | **Não. Você cadastra.** |
 | `NEXT_PUBLIC_URL_MVP_A` / `_B` | | | ✓ | Sim |
+| `VERCEL_TOKEN` | | | ✓ | **Não. Você cadastra** (página "Entrega" do painel) |
+
+### Token da Vercel para o painel
+1. Em https://vercel.com/account/settings/tokens, crie um token com escopo no time `gabriel-orpinellis-projects` e validade curta.
+2. No projeto `painel-tcc`: *Settings › Environment Variables*, adicione `VERCEL_TOKEN` (marque **Sensitive**, ambiente Production).
+3. Clique em **Redeploy**. A página **Entrega** passa a mostrar último deploy, duração do build e taxa de sucesso.
 
 ## Atualizar o painel com novas métricas
 ```bash
