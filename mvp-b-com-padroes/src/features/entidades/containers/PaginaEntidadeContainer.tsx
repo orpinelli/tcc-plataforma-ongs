@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { Titulo } from "@/components/atoms";
 import { ModeloConteudo } from "@/components/templates";
 import { createClient } from "@/lib/supabase/server";
+import { BotaoDoar } from "@/features/doacoes/components/BotaoDoar";
 import { ListaNecessidades } from "@/features/necessidades/components/ListaNecessidades";
 import { repositorioNecessidades } from "@/features/necessidades/repositorio";
 import { TabelaPrestacoes } from "@/features/prestacao-contas/components/TabelaPrestacoes";
@@ -27,7 +28,10 @@ export async function PaginaEntidadeContainer({ slug }: { slug: string }) {
         <Titulo nivel={2} className="mb-4">
           O que precisamos
         </Titulo>
-        <ListaNecessidades necessidades={necessidades} />
+        <ListaNecessidades
+          necessidades={necessidades}
+          acao={(n) => n.status === "aberta" && <BotaoDoar necessidadeId={n.id} titulo={n.titulo} />}
+        />
       </section>
       <section>
         <Titulo nivel={2} className="mb-1">

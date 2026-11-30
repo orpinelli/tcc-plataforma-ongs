@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import BotaoDoar from "./BotaoDoar";
 
 export default async function PaginaEntidade({ params }: PageProps<"/[slug]">) {
   const { slug } = await params;
@@ -79,6 +80,11 @@ export default async function PaginaEntidade({ params }: PageProps<"/[slug]">) {
                     <span className="ml-2 text-suave">({percentual}%)</span>
                   </p>
                   {n.status === "concluida" && <p className="mt-2 text-sm font-medium text-tinta">Meta atingida. Obrigado!</p>}
+                  {n.status === "aberta" && (
+                    <div className="mt-4">
+                      <BotaoDoar necessidadeId={n.id} titulo={n.titulo} />
+                    </div>
+                  )}
                 </div>
               );
             })}
