@@ -1,0 +1,53 @@
+# Métricas
+
+## Como gerar
+```bash
+npm run escalabilidade   # compara o branch do experimento com o main
+npm run metricas         # mede o código e abre o relatório
+```
+Resultados em `metricas/resultados/`:
+
+| Arquivo | Uso |
+| --- | --- |
+| `relatorio.html` | Relatório visual (abre no navegador) |
+| `resumo.md` | Tabela pronta para colar no TCC |
+| `metricas.json` | Dados brutos |
+| `escalabilidade.json` | Dados do teste de escalabilidade |
+
+## O que cada métrica mede
+
+| Grupo | Métrica | Ferramenta | Melhor |
+| --- | --- | --- | --- |
+| Tamanho | Arquivos, linhas, média por arquivo, maior arquivo | Script próprio (`coletar.mjs`) | Arquivos menores |
+| Complexidade | Ciclomática (caminhos por função) | ESLint, regra `complexity` | Menor |
+| Complexidade | Cognitiva (dificuldade de leitura) | `eslint-plugin-sonarjs` | Menor |
+| Duplicação | % de linhas duplicadas e blocos | `jscpd` (mín. 40 tokens) | Menor |
+| Acoplamento | Dependências por arquivo, ciclos | Grafo de imports (script próprio) | Sem ciclos |
+| Acoplamento | Arquivos que acessam o banco direto | Busca por `.from("tabela")` e `supabase.auth` | Menor |
+| Reuso | Componentes usados em 2+ arquivos | Grafo de imports | Maior |
+| Escalabilidade | Arquivos, trechos e linhas alterados | `git diff` | Menor |
+
+## Teste de escalabilidade
+
+Mesma mudança nos dois MVPs: novo tipo de necessidade **"Voluntariado"**.
+Está pronta no branch `experimento/novo-tipo-voluntariado`.
+
+Para ver funcionando:
+```bash
+git checkout experimento/novo-tipo-voluntariado
+npm run supabase:resetar   # aplica a migração nova e recria os dados
+npm run dev
+git checkout main          # volta ao normal
+```
+
+## Como ler (sem exagerar)
+
+- O MVP B tem **mais arquivos e mais linhas**. É o custo dos padrões: o código fica dividido em partes pequenas.
+- Os ganhos aparecem em **duplicação, complexidade, acesso ao banco, reuso e escalabilidade**.
+- A aplicação é pequena; em sistemas maiores a diferença tende a crescer, mas isso é hipótese, não resultado.
+
+## SonarQube (opcional, confirmação externa)
+1. `npm run sonar:iniciar` e abra http://localhost:9000 (login `admin` / `admin`).
+2. Crie um token em **My Account › Security**.
+3. Adicione `SONAR_TOKEN=seu-token` no `.env` da raiz.
+4. `npm run sonar:analisar` e compare os projetos `tcc-mvp-a-sem-padroes` e `tcc-mvp-b-com-padroes`.

@@ -29,8 +29,10 @@ const resultado = { descricao: DESCRICAO, branch: BRANCH, geradoEm: new Date().t
 for (const mvp of MVPS) {
   const { saida } = capturar(`git diff --numstat ${base}...${experimento} -- ${mvp.pasta}`);
   const linhas = saida.trim().split("\n").filter(Boolean).map((l) => l.split("\t"));
+  const trechos = capturar(`git diff -U0 ${base}...${experimento} -- ${mvp.pasta}`).saida.split("\n").filter((l) => l.startsWith("@@")).length;
   resultado[mvp.id] = {
     arquivosAlterados: linhas.length,
+    trechosAlterados: trechos,
     linhasAdicionadas: linhas.reduce((t, [a]) => t + Number(a), 0),
     linhasRemovidas: linhas.reduce((t, [, r]) => t + Number(r), 0),
     arquivos: linhas.map(([, , arquivo]) => arquivo.replace(`${mvp.pasta}/src/`, "")),
@@ -44,7 +46,7 @@ fs.writeFileSync(path.join(pasta, "escalabilidade.json"), JSON.stringify(resulta
 console.log(`\n${DESCRICAO}\n`);
 console.table(
   Object.fromEntries(
-    MVPS.map((m) => [m.nome, { arquivos: resultado[m.id].arquivosAlterados, "+linhas": resultado[m.id].linhasAdicionadas, "-linhas": resultado[m.id].linhasRemovidas }]),
+    MVPS.map((m) => [m.nome, { arquivos: resultado[m.id].arquivosAlterados, trechos: resultado[m.id].trechosAlterados, "+linhas": resultado[m.id].linhasAdicionadas, "-linhas": resultado[m.id].linhasRemovidas }]),
   ),
 );
 for (const m of MVPS) console.log(`${m.nome}: ${resultado[m.id].arquivos.join(", ")}`);

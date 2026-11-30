@@ -22,6 +22,7 @@ export const METRICAS = [
 
 const METRICAS_ESCALA = [
   { chave: "arquivosAlterados", rotulo: "Arquivos alterados", melhor: "menor" },
+  { chave: "trechosAlterados", rotulo: "Trechos de código alterados", melhor: "menor" },
   { chave: "linhasAdicionadas", rotulo: "Linhas adicionadas", melhor: "menor" },
   { chave: "linhasRemovidas", rotulo: "Linhas removidas", melhor: "menor" },
 ];
