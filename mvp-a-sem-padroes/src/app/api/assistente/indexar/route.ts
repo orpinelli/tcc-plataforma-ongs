@@ -40,6 +40,9 @@ export async function POST(request: NextRequest) {
     if (n.tipo === "dinheiro") {
       meta = Number(n.meta).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
       arrecadado = Number(n.arrecadado).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    } else if (n.tipo === "voluntariado") {
+      meta = Number(n.meta).toLocaleString("pt-BR") + " voluntários";
+      arrecadado = Number(n.arrecadado).toLocaleString("pt-BR") + " voluntários";
     } else {
       meta = Number(n.meta).toLocaleString("pt-BR") + " " + n.unidade;
       arrecadado = Number(n.arrecadado).toLocaleString("pt-BR") + " " + n.unidade;

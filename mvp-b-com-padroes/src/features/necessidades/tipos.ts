@@ -37,6 +37,7 @@ export const TIPOS_NECESSIDADE = {
     cor: "amarelo",
     rotuloMeta: "Pessoas necessárias",
     exigeUnidade: false,
+    formatar: (valor) => `${formatarNumero(valor)} voluntários`,
     descrever: (arrecadado, meta) => `${formatarNumero(arrecadado)} de ${formatarNumero(meta)} voluntários`,
   },
 } satisfies Record<string, DefinicaoTipo>;
