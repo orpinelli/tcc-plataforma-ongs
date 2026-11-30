@@ -16,6 +16,13 @@ export default async function PaginaEntidade({ params }: PageProps<"/[slug]">) {
     .order("status")
     .order("criado_em", { ascending: false });
 
+  const { data: campanhas } = await supabase
+    .from("campanhas")
+    .select("*")
+    .eq("entidade_id", entidade.id)
+    .order("termina_em", { ascending: false });
+  const hoje = new Date().toISOString().slice(0, 10);
+
   const { data: prestacoes } = await supabase
     .from("prestacoes_contas")
     .select("*")
@@ -60,6 +67,45 @@ export default async function PaginaEntidade({ params }: PageProps<"/[slug]">) {
           {entidade.telefone && <span>Telefone: {entidade.telefone}</span>}
         </div>
       </section>
+
+      {campanhas && campanhas.length > 0 && (
+        <section>
+          <h2 className="mb-4 text-[clamp(22px,1.8vw,30px)] font-medium tracking-tight text-tinta">Campanhas</h2>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {campanhas.map((c) => {
+              const percentual = Math.min(100, Math.round((Number(c.arrecadado) / Number(c.meta)) * 100));
+              const dias = Math.round((Date.parse(c.termina_em) - Date.parse(hoje)) / 86400000);
+              let prazo = "Faltam " + dias + " dias";
+              if (dias < 0) prazo = "Encerrada";
+              else if (dias === 0) prazo = "Termina hoje";
+              else if (dias === 1) prazo = "Falta 1 dia";
+              return (
+                <div key={c.id} className="rounded-2xl border border-borda bg-white p-5">
+                  <div className="flex items-start justify-between gap-2">
+                    <h3 className="font-semibold text-tinta">{c.titulo}</h3>
+                    {dias < 0 ? (
+                      <span className="shrink-0 rounded-full border border-borda bg-fundo px-2.5 py-0.5 text-xs font-medium text-apoio">{prazo}</span>
+                    ) : (
+                      <span className="shrink-0 rounded-full bg-tinta px-2.5 py-0.5 text-xs font-medium text-white">{prazo}</span>
+                    )}
+                  </div>
+                  {c.descricao && <p className="mt-2 text-sm text-apoio">{c.descricao}</p>}
+                  <div className="mt-4 h-2 w-full overflow-hidden rounded-full bg-borda">
+                    <div className="h-full rounded-full bg-tinta" style={{ width: percentual + "%" }} />
+                  </div>
+                  <p className="mt-2 text-sm text-tinta/80">
+                    {Number(c.arrecadado).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }) +
+                      " de " +
+                      Number(c.meta).toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}
+                    <span className="ml-2 text-suave">({percentual}%)</span>
+                  </p>
+                  <p className="mt-1 text-xs text-suave">Termina em {new Date(c.termina_em + "T00:00:00").toLocaleDateString("pt-BR")}</p>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       <section>
         <h2 className="mb-4 text-[clamp(22px,1.8vw,30px)] font-medium tracking-tight text-tinta">O que precisamos</h2>

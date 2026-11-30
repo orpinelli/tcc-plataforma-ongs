@@ -13,6 +13,9 @@ export default function LayoutPainel({ children }: LayoutProps<"/painel">) {
         <Link href="/painel/necessidades" className="rounded-full border border-borda bg-white px-3 py-1.5 text-tinta/80 hover:border-tinta">
           Necessidades
         </Link>
+        <Link href="/painel/campanhas" className="rounded-full border border-borda bg-white px-3 py-1.5 text-tinta/80 hover:border-tinta">
+          Campanhas
+        </Link>
         <Link href="/painel/prestacao-contas" className="rounded-full border border-borda bg-white px-3 py-1.5 text-tinta/80 hover:border-tinta">
           Prestação de contas
         </Link>

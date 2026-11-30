@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import { Titulo } from "@/components/atoms";
 import { ModeloConteudo } from "@/components/templates";
 import { createClient } from "@/lib/supabase/server";
+import { ListaCampanhas } from "@/features/campanhas/components/ListaCampanhas";
+import { repositorioCampanhas } from "@/features/campanhas/repositorio";
 import { BotaoDoar } from "@/features/doacoes/components/BotaoDoar";
 import { ListaNecessidades } from "@/features/necessidades/components/ListaNecessidades";
 import { repositorioNecessidades } from "@/features/necessidades/repositorio";
@@ -17,14 +19,23 @@ export async function PaginaEntidadeContainer({ slug }: { slug: string }) {
   const entidade = await repositorioEntidades(db).buscarPublica(slug);
   if (!entidade) notFound();
 
-  const [necessidades, prestacoes] = await Promise.all([
+  const [necessidades, prestacoes, campanhas] = await Promise.all([
     repositorioNecessidades(db).listarDaEntidade(entidade.id),
     repositorioPrestacoes(db).listarDaEntidade(entidade.id),
+    repositorioCampanhas(db).listarDaEntidade(entidade.id),
   ]);
 
   return (
     <ModeloConteudo className="space-y-10">
       <CabecalhoEntidade entidade={entidade} />
+      {campanhas.length > 0 && (
+        <section>
+          <Titulo nivel={2} className="mb-4">
+            Campanhas
+          </Titulo>
+          <ListaCampanhas campanhas={campanhas} />
+        </section>
+      )}
       <section>
         <Titulo nivel={2} className="mb-4">
           O que precisamos

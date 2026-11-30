@@ -27,6 +27,9 @@ const usuarios = [
   { email: "cozinha.vilanova" + DOMINIO, nome: "Roberto Lima" },
 ];
 
+/** Data relativa a hoje (AAAA-MM-DD), para as campanhas não vencerem. */
+const emDias = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+
 const entidades = [
   {
     email: "lar.esperanca" + DOMINIO,
@@ -50,6 +53,10 @@ const entidades = [
       { data: "2026-09-15", descricao: "Compra de medicamentos de uso contínuo", categoria: "Saúde", valor: 2350.4 },
       { data: "2026-10-02", descricao: "Conta de energia elétrica", categoria: "Manutenção", valor: 980.0 },
       { data: "2026-10-20", descricao: "Compra de alimentos (hortifrúti)", categoria: "Alimentação", valor: 1640.75 },
+    ],
+    campanhas: [
+      { titulo: "Natal sem solidão", descricao: "Ceia e presentes para os 42 moradores.", meta: 6000, arrecadado: 2150, termina_em: emDias(24) },
+      { titulo: "Inverno aquecido", descricao: "Cobertores e aquecedores para os quartos.", meta: 3000, arrecadado: 3000, termina_em: emDias(-30) },
     ],
   },
   {
@@ -144,7 +151,7 @@ async function main() {
   }
 
   console.log("3/3 Criando entidades, necessidades e prestações de contas...");
-  for (const { email, necessidades, prestacoes, ...dados } of entidades) {
+  for (const { email, necessidades, prestacoes, campanhas = [], ...dados } of entidades) {
     const { data: ent, error } = await supabase
       .from("entidades")
       .insert({ ...dados, dono_id: ids[email] })
@@ -157,6 +164,10 @@ async function main() {
     }
     if (prestacoes.length) {
       const { error: e } = await supabase.from("prestacoes_contas").insert(prestacoes.map((p) => ({ ...p, entidade_id: ent.id })));
+      if (e) throw e;
+    }
+    if (campanhas.length) {
+      const { error: e } = await supabase.from("campanhas").insert(campanhas.map((c) => ({ ...c, entidade_id: ent.id })));
       if (e) throw e;
     }
   }
