@@ -41,6 +41,7 @@ export default function GerenciarPrestacoes({ entidadeId, prestacoes }: { entida
     if (error) return setErro("Erro ao salvar: " + error.message);
     setDescricao("");
     setValor("");
+    await fetch("/api/assistente/indexar", { method: "POST" });
     router.refresh();
   }
 
@@ -49,6 +50,7 @@ export default function GerenciarPrestacoes({ entidadeId, prestacoes }: { entida
     const supabase = createClient();
     const { error } = await supabase.from("prestacoes_contas").delete().eq("id", p.id);
     if (error) return setErro("Erro ao excluir: " + error.message);
+    await fetch("/api/assistente/indexar", { method: "POST" });
     router.refresh();
   }
 

@@ -50,6 +50,7 @@ export default function GerenciarNecessidades({ entidadeId, necessidades }: { en
     setDescricao("");
     setMeta("");
     setUnidade("");
+    await fetch("/api/assistente/indexar", { method: "POST" });
     router.refresh();
   }
 
@@ -64,6 +65,7 @@ export default function GerenciarNecessidades({ entidadeId, necessidades }: { en
       .eq("id", n.id);
     if (error) return setErro("Erro ao atualizar: " + error.message);
     setValores({ ...valores, [n.id]: "" });
+    await fetch("/api/assistente/indexar", { method: "POST" });
     router.refresh();
   }
 
@@ -74,6 +76,7 @@ export default function GerenciarNecessidades({ entidadeId, necessidades }: { en
       .update({ status: n.status === "aberta" ? "concluida" : "aberta" })
       .eq("id", n.id);
     if (error) return setErro("Erro ao atualizar: " + error.message);
+    await fetch("/api/assistente/indexar", { method: "POST" });
     router.refresh();
   }
 
@@ -82,6 +85,7 @@ export default function GerenciarNecessidades({ entidadeId, necessidades }: { en
     const supabase = createClient();
     const { error } = await supabase.from("necessidades").delete().eq("id", n.id);
     if (error) return setErro("Erro ao excluir: " + error.message);
+    await fetch("/api/assistente/indexar", { method: "POST" });
     router.refresh();
   }
 

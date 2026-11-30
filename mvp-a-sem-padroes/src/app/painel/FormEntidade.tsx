@@ -81,6 +81,7 @@ export default function FormEntidade({ entidade }: { entidade?: Dados }) {
       return setErro("Erro ao salvar: " + error.message);
     }
     setSucesso("Dados salvos com sucesso.");
+    await fetch("/api/assistente/indexar", { method: "POST" });
     router.refresh();
   }
 

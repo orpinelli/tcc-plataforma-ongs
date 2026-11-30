@@ -1,77 +1,621 @@
 {
-  "geradoEm": "2026-11-30T03:33:53.521Z",
+  "geradoEm": "2026-11-30T03:53:51.999Z",
   "mvps": {
     "A": {
       "nome": "MVP A (sem padrões)",
-      "arquivos": 21,
-      "linhasCodigo": 1296,
-      "mediaLinhasArquivo": 61.7,
-      "maiorArquivo": 183,
+      "arquivos": 24,
+      "linhasCodigo": 1538,
+      "mediaLinhasArquivo": 64.1,
+      "maiorArquivo": 187,
       "maiorArquivoNome": "app/painel/necessidades/GerenciarNecessidades.tsx",
-      "arquivosGrandes": 1,
-      "funcoes": 87,
-      "ciclomaticaMedia": 2.56,
-      "ciclomaticaMaxima": 14,
-      "cognitivaMaxima": 13,
-      "funcoesCognitivaAlta": 0,
-      "percentualDuplicado": 12.04,
+      "arquivosGrandes": 2,
+      "listaArquivos": [
+        {
+          "caminho": "proxy.ts",
+          "linhas": 31
+        },
+        {
+          "caminho": "app/Assistente.tsx",
+          "linhas": 80
+        },
+        {
+          "caminho": "app/ListaEntidades.tsx",
+          "linhas": 88
+        },
+        {
+          "caminho": "app/error.tsx",
+          "linhas": 12
+        },
+        {
+          "caminho": "app/layout.tsx",
+          "linhas": 62
+        },
+        {
+          "caminho": "app/page.tsx",
+          "linhas": 34
+        },
+        {
+          "caminho": "app/[slug]/page.tsx",
+          "linhas": 117
+        },
+        {
+          "caminho": "app/admin/BotoesStatus.tsx",
+          "linhas": 46
+        },
+        {
+          "caminho": "app/admin/page.tsx",
+          "linhas": 88
+        },
+        {
+          "caminho": "app/cadastrar/page.tsx",
+          "linhas": 100
+        },
+        {
+          "caminho": "app/entrar/page.tsx",
+          "linhas": 80
+        },
+        {
+          "caminho": "app/painel/FormEntidade.tsx",
+          "linhas": 151
+        },
+        {
+          "caminho": "app/painel/layout.tsx",
+          "linhas": 22
+        },
+        {
+          "caminho": "app/painel/page.tsx",
+          "linhas": 68
+        },
+        {
+          "caminho": "app/sair/route.ts",
+          "linhas": 7
+        },
+        {
+          "caminho": "lib/supabase/client.ts",
+          "linhas": 4
+        },
+        {
+          "caminho": "lib/supabase/server.ts",
+          "linhas": 18
+        },
+        {
+          "caminho": "app/api/assistente/route.ts",
+          "linhas": 59
+        },
+        {
+          "caminho": "app/painel/necessidades/GerenciarNecessidades.tsx",
+          "linhas": 187
+        },
+        {
+          "caminho": "app/painel/necessidades/page.tsx",
+          "linhas": 23
+        },
+        {
+          "caminho": "app/painel/perfil/page.tsx",
+          "linhas": 18
+        },
+        {
+          "caminho": "app/painel/prestacao-contas/GerenciarPrestacoes.tsx",
+          "linhas": 133
+        },
+        {
+          "caminho": "app/painel/prestacao-contas/page.tsx",
+          "linhas": 23
+        },
+        {
+          "caminho": "app/api/assistente/indexar/route.ts",
+          "linhas": 87
+        }
+      ],
+      "funcoes": 102,
+      "ciclomaticaMedia": 2.83,
+      "ciclomaticaMaxima": 20,
+      "cognitivaMaxima": 21,
+      "funcoesCognitivaAlta": 1,
+      "percentualDuplicado": 10.21,
       "blocosDuplicados": 17,
-      "linhasDuplicadas": 168,
-      "mediaDependencias": 1,
-      "maiorDependencias": 2,
+      "linhasDuplicadas": 169,
+      "mediaDependencias": 1.04,
+      "maiorDependencias": 3,
       "dependenciasCirculares": 0,
-      "arquivosAcessamBanco": 15,
+      "arquivosAcessamBanco": 17,
       "componentesReutilizados": 0,
-      "maiorReuso": 9,
+      "maiorReuso": 11,
       "maiorReusoNome": "lib/supabase/server.ts"
     },
     "B": {
       "nome": "MVP B (com padrões)",
-      "arquivos": 85,
-      "linhasCodigo": 1598,
-      "mediaLinhasArquivo": 18.8,
-      "maiorArquivo": 67,
+      "arquivos": 95,
+      "linhasCodigo": 1835,
+      "mediaLinhasArquivo": 19.3,
+      "maiorArquivo": 71,
       "maiorArquivoNome": "features/entidades/repositorio.ts",
       "arquivosGrandes": 0,
-      "funcoes": 192,
-      "ciclomaticaMedia": 1.71,
+      "listaArquivos": [
+        {
+          "caminho": "proxy.ts",
+          "linhas": 31
+        },
+        {
+          "caminho": "app/error.tsx",
+          "linhas": 12
+        },
+        {
+          "caminho": "app/layout.tsx",
+          "linhas": 25
+        },
+        {
+          "caminho": "app/page.tsx",
+          "linhas": 14
+        },
+        {
+          "caminho": "hooks/useAcaoFormulario.ts",
+          "linhas": 29
+        },
+        {
+          "caminho": "lib/formatadores.ts",
+          "linhas": 9
+        },
+        {
+          "caminho": "lib/resultado.ts",
+          "linhas": 24
+        },
+        {
+          "caminho": "lib/texto.ts",
+          "linhas": 8
+        },
+        {
+          "caminho": "providers/NotificacaoProvider.tsx",
+          "linhas": 34
+        },
+        {
+          "caminho": "app/[slug]/page.tsx",
+          "linhas": 5
+        },
+        {
+          "caminho": "app/admin/page.tsx",
+          "linhas": 4
+        },
+        {
+          "caminho": "app/cadastrar/page.tsx",
+          "linhas": 4
+        },
+        {
+          "caminho": "app/entrar/page.tsx",
+          "linhas": 4
+        },
+        {
+          "caminho": "app/painel/layout.tsx",
+          "linhas": 9
+        },
+        {
+          "caminho": "app/painel/page.tsx",
+          "linhas": 4
+        },
+        {
+          "caminho": "app/sair/route.ts",
+          "linhas": 7
+        },
+        {
+          "caminho": "components/atoms/Alerta.tsx",
+          "linhas": 4
+        },
+        {
+          "caminho": "components/atoms/BarraProgresso.tsx",
+          "linhas": 7
+        },
+        {
+          "caminho": "components/atoms/Botao.tsx",
+          "linhas": 17
+        },
+        {
+          "caminho": "components/atoms/Campo.tsx",
+          "linhas": 13
+        },
+        {
+          "caminho": "components/atoms/Rotulo.tsx",
+          "linhas": 4
+        },
+        {
+          "caminho": "components/atoms/Selo.tsx",
+          "linhas": 11
+        },
+        {
+          "caminho": "components/atoms/Titulo.tsx",
+          "linhas": 9
+        },
+        {
+          "caminho": "components/atoms/estilos.ts",
+          "linhas": 2
+        },
+        {
+          "caminho": "components/atoms/index.ts",
+          "linhas": 7
+        },
+        {
+          "caminho": "components/molecules/BarraBusca.tsx",
+          "linhas": 25
+        },
+        {
+          "caminho": "components/molecules/BotaoConfirmar.tsx",
+          "linhas": 27
+        },
+        {
+          "caminho": "components/molecules/CampoFormulario.tsx",
+          "linhas": 15
+        },
+        {
+          "caminho": "components/molecules/Cartao.tsx",
+          "linhas": 3
+        },
+        {
+          "caminho": "components/molecules/CartaoIndicador.tsx",
+          "linhas": 12
+        },
+        {
+          "caminho": "components/molecules/EstadoVazio.tsx",
+          "linhas": 3
+        },
+        {
+          "caminho": "components/molecules/Tabela.tsx",
+          "linhas": 35
+        },
+        {
+          "caminho": "components/molecules/index.ts",
+          "linhas": 7
+        },
+        {
+          "caminho": "components/organisms/Cabecalho.tsx",
+          "linhas": 41
+        },
+        {
+          "caminho": "components/organisms/MenuPainel.tsx",
+          "linhas": 18
+        },
+        {
+          "caminho": "components/organisms/Rodape.tsx",
+          "linhas": 7
+        },
+        {
+          "caminho": "components/organisms/index.ts",
+          "linhas": 3
+        },
+        {
+          "caminho": "components/templates/ModeloPagina.tsx",
+          "linhas": 24
+        },
+        {
+          "caminho": "components/templates/index.ts",
+          "linhas": 1
+        },
+        {
+          "caminho": "features/admin/actions.ts",
+          "linhas": 17
+        },
+        {
+          "caminho": "features/assistente/actions.ts",
+          "linhas": 28
+        },
+        {
+          "caminho": "features/assistente/documentos.ts",
+          "linhas": 31
+        },
+        {
+          "caminho": "features/assistente/indexador.ts",
+          "linhas": 23
+        },
+        {
+          "caminho": "features/assistente/modelo.ts",
+          "linhas": 4
+        },
+        {
+          "caminho": "features/assistente/prompt.ts",
+          "linhas": 10
+        },
+        {
+          "caminho": "features/assistente/repositorio.ts",
+          "linhas": 30
+        },
+        {
+          "caminho": "features/assistente/schemas.ts",
+          "linhas": 4
+        },
+        {
+          "caminho": "features/auth/actions.ts",
+          "linhas": 26
+        },
+        {
+          "caminho": "features/auth/schemas.ts",
+          "linhas": 9
+        },
+        {
+          "caminho": "features/auth/sessao.ts",
+          "linhas": 24
+        },
+        {
+          "caminho": "features/entidades/acesso.ts",
+          "linhas": 11
+        },
+        {
+          "caminho": "features/entidades/actions.ts",
+          "linhas": 22
+        },
+        {
+          "caminho": "features/entidades/modelo.ts",
+          "linhas": 24
+        },
+        {
+          "caminho": "features/entidades/repositorio.ts",
+          "linhas": 71
+        },
+        {
+          "caminho": "features/entidades/schemas.ts",
+          "linhas": 25
+        },
+        {
+          "caminho": "features/necessidades/actions.ts",
+          "linhas": 46
+        },
+        {
+          "caminho": "features/necessidades/modelo.ts",
+          "linhas": 13
+        },
+        {
+          "caminho": "features/necessidades/repositorio.ts",
+          "linhas": 33
+        },
+        {
+          "caminho": "features/necessidades/schemas.ts",
+          "linhas": 21
+        },
+        {
+          "caminho": "features/necessidades/tipos.ts",
+          "linhas": 34
+        },
+        {
+          "caminho": "features/prestacao-contas/actions.ts",
+          "linhas": 27
+        },
+        {
+          "caminho": "features/prestacao-contas/modelo.ts",
+          "linhas": 8
+        },
+        {
+          "caminho": "features/prestacao-contas/repositorio.ts",
+          "linhas": 14
+        },
+        {
+          "caminho": "features/prestacao-contas/schemas.ts",
+          "linhas": 9
+        },
+        {
+          "caminho": "lib/ia/gemini.ts",
+          "linhas": 32
+        },
+        {
+          "caminho": "lib/supabase/client.ts",
+          "linhas": 4
+        },
+        {
+          "caminho": "lib/supabase/server.ts",
+          "linhas": 18
+        },
+        {
+          "caminho": "app/painel/necessidades/page.tsx",
+          "linhas": 9
+        },
+        {
+          "caminho": "app/painel/perfil/page.tsx",
+          "linhas": 4
+        },
+        {
+          "caminho": "app/painel/prestacao-contas/page.tsx",
+          "linhas": 9
+        },
+        {
+          "caminho": "features/admin/components/TabelaEntidadesAdmin.tsx",
+          "linhas": 38
+        },
+        {
+          "caminho": "features/admin/containers/PainelAdminContainer.tsx",
+          "linhas": 24
+        },
+        {
+          "caminho": "features/assistente/components/Assistente.tsx",
+          "linhas": 27
+        },
+        {
+          "caminho": "features/assistente/components/RespostaAssistente.tsx",
+          "linhas": 22
+        },
+        {
+          "caminho": "features/auth/components/FormCadastro.tsx",
+          "linhas": 36
+        },
+        {
+          "caminho": "features/auth/components/FormLogin.tsx",
+          "linhas": 33
+        },
+        {
+          "caminho": "features/entidades/components/CabecalhoEntidade.tsx",
+          "linhas": 24
+        },
+        {
+          "caminho": "features/entidades/components/CartaoEntidade.tsx",
+          "linhas": 18
+        },
+        {
+          "caminho": "features/entidades/components/FormEntidade.tsx",
+          "linhas": 56
+        },
+        {
+          "caminho": "features/entidades/components/ListaEntidades.tsx",
+          "linhas": 30
+        },
+        {
+          "caminho": "features/entidades/components/SeloStatusEntidade.tsx",
+          "linhas": 6
+        },
+        {
+          "caminho": "features/entidades/containers/ListaEntidadesContainer.tsx",
+          "linhas": 7
+        },
+        {
+          "caminho": "features/entidades/containers/PaginaEntidadeContainer.tsx",
+          "linhas": 35
+        },
+        {
+          "caminho": "features/entidades/containers/PerfilEntidadeContainer.tsx",
+          "linhas": 11
+        },
+        {
+          "caminho": "features/entidades/containers/ResumoPainelContainer.tsx",
+          "linhas": 54
+        },
+        {
+          "caminho": "features/entidades/hooks/useFiltroEntidades.ts",
+          "linhas": 16
+        },
+        {
+          "caminho": "features/necessidades/components/CartaoNecessidade.tsx",
+          "linhas": 26
+        },
+        {
+          "caminho": "features/necessidades/components/FormNecessidade.tsx",
+          "linhas": 46
+        },
+        {
+          "caminho": "features/necessidades/components/ItemGestaoNecessidade.tsx",
+          "linhas": 42
+        },
+        {
+          "caminho": "features/necessidades/components/ListaNecessidades.tsx",
+          "linhas": 13
+        },
+        {
+          "caminho": "features/necessidades/components/SeloTipoNecessidade.tsx",
+          "linhas": 6
+        },
+        {
+          "caminho": "features/necessidades/containers/GestaoNecessidadesContainer.tsx",
+          "linhas": 23
+        },
+        {
+          "caminho": "features/prestacao-contas/components/FormPrestacao.tsx",
+          "linhas": 36
+        },
+        {
+          "caminho": "features/prestacao-contas/components/TabelaPrestacoes.tsx",
+          "linhas": 21
+        },
+        {
+          "caminho": "features/prestacao-contas/containers/GestaoPrestacoesContainer.tsx",
+          "linhas": 27
+        }
+      ],
+      "funcoes": 224,
+      "ciclomaticaMedia": 1.77,
       "ciclomaticaMaxima": 13,
-      "cognitivaMaxima": 4,
+      "cognitivaMaxima": 5,
       "funcoesCognitivaAlta": 0,
-      "percentualDuplicado": 0.56,
-      "blocosDuplicados": 1,
-      "linhasDuplicadas": 10,
-      "mediaDependencias": 2.43,
+      "percentualDuplicado": 0.78,
+      "blocosDuplicados": 2,
+      "linhasDuplicadas": 16,
+      "mediaDependencias": 2.55,
       "maiorDependencias": 10,
       "dependenciasCirculares": 0,
-      "arquivosAcessamBanco": 6,
+      "arquivosAcessamBanco": 7,
       "componentesReutilizados": 17,
-      "maiorReuso": 10,
+      "maiorReuso": 12,
       "maiorReusoNome": "features/entidades/modelo.ts"
     }
   },
   "escalabilidade": {
-    "descricao": "Novo tipo de necessidade \"Voluntariado\"",
-    "branch": "experimento/novo-tipo-voluntariado",
-    "geradoEm": "2026-11-30T03:33:52.744Z",
-    "A": {
-      "arquivosAlterados": 2,
-      "trechosAlterados": 6,
-      "linhasAdicionadas": 12,
-      "linhasRemovidas": 3,
-      "arquivos": [
-        "app/[slug]/page.tsx",
-        "app/painel/necessidades/GerenciarNecessidades.tsx"
-      ]
-    },
-    "B": {
-      "arquivosAlterados": 1,
-      "trechosAlterados": 1,
-      "linhasAdicionadas": 7,
-      "linhasRemovidas": 0,
-      "arquivos": [
-        "features/necessidades/tipos.ts"
-      ]
-    }
+    "geradoEm": "2026-11-30T03:53:42.876Z",
+    "experimentos": [
+      {
+        "id": "voluntariado",
+        "descricao": "Novo tipo de necessidade \"Voluntariado\"",
+        "porte": "Pequeno",
+        "branch": "experimento/novo-tipo-voluntariado",
+        "inicio": "experimentos/voluntariado-inicio",
+        "fim": "experimentos/voluntariado-fim",
+        "A": {
+          "arquivosAlterados": 2,
+          "arquivosNovos": 0,
+          "trechosAlterados": 6,
+          "linhasAdicionadas": 12,
+          "linhasRemovidas": 3,
+          "arquivos": [
+            "app/[slug]/page.tsx",
+            "app/painel/necessidades/GerenciarNecessidades.tsx"
+          ]
+        },
+        "B": {
+          "arquivosAlterados": 1,
+          "arquivosNovos": 0,
+          "trechosAlterados": 1,
+          "linhasAdicionadas": 7,
+          "linhasRemovidas": 0,
+          "arquivos": [
+            "features/necessidades/tipos.ts"
+          ]
+        }
+      },
+      {
+        "id": "rag",
+        "descricao": "Assistente com IA (RAG: busca semântica + Gemini)",
+        "porte": "Grande",
+        "branch": "main",
+        "inicio": "experimentos/rag-inicio",
+        "fim": "experimentos/rag-fim",
+        "A": {
+          "arquivosAlterados": 9,
+          "arquivosNovos": 3,
+          "trechosAlterados": 14,
+          "linhasAdicionadas": 260,
+          "linhasRemovidas": 0,
+          "arquivos": [
+            "package.json",
+            "app/Assistente.tsx",
+            "app/admin/BotoesStatus.tsx",
+            "app/api/assistente/indexar/route.ts",
+            "app/api/assistente/route.ts",
+            "app/page.tsx",
+            "app/painel/FormEntidade.tsx",
+            "app/painel/necessidades/GerenciarNecessidades.tsx",
+            "app/painel/prestacao-contas/GerenciarPrestacoes.tsx"
+          ]
+        },
+        "B": {
+          "arquivosAlterados": 19,
+          "arquivosNovos": 10,
+          "trechosAlterados": 44,
+          "linhasAdicionadas": 293,
+          "linhasRemovidas": 17,
+          "arquivos": [
+            "package.json",
+            "app/page.tsx",
+            "features/admin/actions.ts",
+            "features/assistente/actions.ts",
+            "features/assistente/components/Assistente.tsx",
+            "features/assistente/components/RespostaAssistente.tsx",
+            "features/assistente/documentos.ts",
+            "features/assistente/indexador.ts",
+            "features/assistente/modelo.ts",
+            "features/assistente/prompt.ts",
+            "features/assistente/repositorio.ts",
+            "features/assistente/schemas.ts",
+            "features/entidades/actions.ts",
+            "features/entidades/repositorio.ts",
+            "features/necessidades/actions.ts",
+            "features/necessidades/tipos.ts",
+            "features/prestacao-contas/actions.ts",
+            "hooks/useAcaoFormulario.ts",
+            "lib/ia/gemini.ts"
+          ]
+        }
+      }
+    ]
   }
 }

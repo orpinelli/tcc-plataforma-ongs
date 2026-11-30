@@ -12,12 +12,15 @@ import { gerarHtml, gerarMarkdown } from "./relatorio.mjs";
 const PASTA_RESULTADOS = path.join(RAIZ, "metricas", "resultados");
 const LIMITE_ARQUIVO_GRANDE = 150; // linhas
 const LIMITE_COGNITIVA = 15; // padrão do SonarQube
+// Instrumentação do painel (idêntica nos dois MVPs) não entra nas métricas.
+const IGNORADOS = /[\\/]monitoramento[\\/]/;
 
 // ---------- utilidades ----------
 function listarArquivos(pasta) {
   return fs.readdirSync(pasta, { withFileTypes: true, recursive: true })
     .filter((e) => e.isFile() && /\.(ts|tsx)$/.test(e.name) && !e.name.endsWith(".d.ts"))
-    .map((e) => path.join(e.parentPath, e.name));
+    .map((e) => path.join(e.parentPath, e.name))
+    .filter((a) => !IGNORADOS.test(a));
 }
 
 /** Linhas de código: ignora linhas em branco e comentários. */
@@ -54,6 +57,7 @@ function medirTamanho(arquivos, src) {
     maiorArquivo: maior.linhas,
     maiorArquivoNome: maior.arquivo,
     arquivosGrandes: linhas.filter((l) => l.linhas > LIMITE_ARQUIVO_GRANDE).length,
+    listaArquivos: linhas.map((l) => ({ caminho: l.arquivo.split(path.sep).join("/"), linhas: l.linhas })),
   };
 }
 
@@ -63,6 +67,7 @@ async function medirComplexidade(src) {
     cwd: RAIZ,
     overrideConfigFile: true,
     overrideConfig: [
+      { ignores: ["**/monitoramento/**"] },
       {
         files: ["**/*.{ts,tsx}"],
         languageOptions: { parser: tseslint.parser, parserOptions: { ecmaFeatures: { jsx: true } } },
@@ -96,7 +101,7 @@ async function medirComplexidade(src) {
 function medirDuplicacao(src, id) {
   const saida = path.join(PASTA_RESULTADOS, "tmp", `jscpd-${id}`);
   fs.rmSync(saida, { recursive: true, force: true });
-  capturar(`npx jscpd "${src}" --reporters json --output "${saida}" --min-tokens 40 --format "typescript,tsx" --silent`);
+  capturar(`npx jscpd "${src}" --reporters json --output "${saida}" --min-tokens 40 --format "typescript,tsx" --ignore "**/monitoramento/**" --silent`);
   const arquivo = path.join(saida, "jscpd-report.json");
   if (!fs.existsSync(arquivo)) throw new Error("jscpd não gerou o relatório em " + saida);
   const { total } = JSON.parse(fs.readFileSync(arquivo, "utf8")).statistics;
@@ -219,6 +224,13 @@ async function main() {
   const html = path.join(PASTA_RESULTADOS, "relatorio.html");
   fs.writeFileSync(html, gerarHtml(resultado));
   fs.rmSync(path.join(PASTA_RESULTADOS, "tmp"), { recursive: true, force: true });
+
+  // O painel do TCC (site) lê uma cópia destes dados.
+  const pastaPainel = path.join(RAIZ, "painel-tcc", "src", "dados");
+  if (fs.existsSync(path.dirname(pastaPainel))) {
+    fs.mkdirSync(pastaPainel, { recursive: true });
+    fs.writeFileSync(path.join(pastaPainel, "metricas.json"), JSON.stringify(resultado, null, 2));
+  }
 
   console.table(
     Object.fromEntries(

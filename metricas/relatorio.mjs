@@ -22,6 +22,7 @@ export const METRICAS = [
 
 const METRICAS_ESCALA = [
   { chave: "arquivosAlterados", rotulo: "Arquivos alterados", melhor: "menor" },
+  { chave: "arquivosNovos", rotulo: "Arquivos novos", melhor: "info" },
   { chave: "trechosAlterados", rotulo: "Trechos de código alterados", melhor: "menor" },
   { chave: "linhasAdicionadas", rotulo: "Linhas adicionadas", melhor: "menor" },
   { chave: "linhasRemovidas", rotulo: "Linhas removidas", melhor: "menor" },
@@ -49,11 +50,11 @@ export function gerarMarkdown(r) {
     "| --- | --- | ---: | ---: | :---: |",
     ...METRICAS.map((m) => `| ${m.grupo} | ${m.rotulo} | ${fmt(A[m.chave], m.unidade)} | ${fmt(B[m.chave], m.unidade)} | ${vencedor(m, A[m.chave], B[m.chave]) || "—"} |`),
   ];
-  if (r.escalabilidade) {
-    const e = r.escalabilidade;
+  const experimentos = r.escalabilidade?.experimentos ?? [];
+  for (const e of experimentos) {
     linhas.push(
       "",
-      `## Teste de escalabilidade: ${e.descricao}`,
+      `## Escalabilidade: ${e.descricao} (porte ${e.porte.toLowerCase()})`,
       "",
       "| Métrica | MVP A | MVP B | Melhor |",
       "| --- | ---: | ---: | :---: |",
@@ -63,9 +64,8 @@ export function gerarMarkdown(r) {
       "",
       `Arquivos alterados no MVP B: ${e.B.arquivos.map((a) => "`" + a + "`").join(", ")}`,
     );
-  } else {
-    linhas.push("", "_Teste de escalabilidade ainda não executado: rode `npm run escalabilidade`._");
   }
+  if (!experimentos.length) linhas.push("", "_Testes de escalabilidade ainda não executados: rode `npm run escalabilidade`._");
   return linhas.join("\n") + "\n";
 }
 
@@ -107,14 +107,18 @@ export function gerarHtml(r) {
     )
     .join("");
 
-  const e = r.escalabilidade;
-  const escala = e
-    ? `
+  const experimentos = r.escalabilidade?.experimentos ?? [];
+  const escala = experimentos.length
+    ? experimentos
+        .map(
+          (e) => `
     <section>
-      <h2>Escalabilidade: ${esc(e.descricao)}</h2>
+      <h2>Escalabilidade: ${esc(e.descricao)} <span class="sub">· porte ${esc(e.porte.toLowerCase())}</span></h2>
       <div class="grade">${METRICAS_ESCALA.map((m) => cartao(m, e.A[m.chave], e.B[m.chave])).join("")}</div>
       <p class="nota">MVP A: ${e.A.arquivos.map(esc).join(", ")}<br>MVP B: ${e.B.arquivos.map(esc).join(", ")}</p>
-    </section>`
+    </section>`,
+        )
+        .join("")
     : `<section><h2>Escalabilidade</h2><p class="nota">Ainda não executado. Rode <code>npm run escalabilidade</code> e depois <code>npm run metricas</code>.</p></section>`;
 
   const placar = METRICAS.reduce((p, m) => ((p[vencedor(m, A[m.chave], B[m.chave])] = (p[vencedor(m, A[m.chave], B[m.chave])] ?? 0) + 1), p), {});

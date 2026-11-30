@@ -62,6 +62,11 @@ export function repositorioEntidades(db: SupabaseClient) {
       return data ? paraEntidade(data) : null;
     },
 
+    async buscarPorId(id: string) {
+      const { data } = await db.from("entidades").select("*").eq("id", id).maybeSingle();
+      return data ? paraEntidade(data) : null;
+    },
+
     async buscarDoDono(donoId: string) {
       const { data } = await db.from("entidades").select("*").eq("dono_id", donoId).maybeSingle();
       return data ? paraEntidade(data) : null;

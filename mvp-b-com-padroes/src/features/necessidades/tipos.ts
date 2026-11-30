@@ -11,6 +11,7 @@ export type DefinicaoTipo = {
   cor: CorSelo;
   rotuloMeta: string;
   exigeUnidade: boolean;
+  formatar: (valor: number, unidade: string) => string;
   descrever: (arrecadado: number, meta: number, unidade: string) => string;
 };
 
@@ -20,6 +21,7 @@ export const TIPOS_NECESSIDADE = {
     cor: "azul",
     rotuloMeta: "Meta (R$)",
     exigeUnidade: false,
+    formatar: (valor) => formatarMoeda(valor),
     descrever: (arrecadado, meta) => `${formatarMoeda(arrecadado)} de ${formatarMoeda(meta)}`,
   },
   item: {
@@ -27,6 +29,7 @@ export const TIPOS_NECESSIDADE = {
     cor: "roxo",
     rotuloMeta: "Quantidade necessária",
     exigeUnidade: true,
+    formatar: (valor, unidade) => `${formatarNumero(valor)} ${unidade}`,
     descrever: (arrecadado, meta, unidade) => `${formatarNumero(arrecadado)} de ${formatarNumero(meta)} ${unidade}`,
   },
   voluntariado: {

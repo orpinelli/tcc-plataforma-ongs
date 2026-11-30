@@ -1,54 +1,71 @@
-// Teste de escalabilidade: quanto código foi preciso mudar em cada MVP
-// para adicionar a mesma funcionalidade nova (tipo de necessidade "Voluntariado").
-// A mudança está pronta no branch "experimento/novo-tipo-voluntariado".
+// Testes de escalabilidade: quanto código foi preciso mudar em cada MVP
+// para adicionar a MESMA funcionalidade nova. Cada experimento é marcado por
+// duas tags do Git (início e fim), então o resultado pode ser repetido por qualquer pessoa.
 // Uso: npm run escalabilidade
 import fs from "node:fs";
 import path from "node:path";
 import { RAIZ, MVPS, capturar } from "../scripts/util.mjs";
 
-const BRANCH = "experimento/novo-tipo-voluntariado";
-const DESCRICAO = 'Novo tipo de necessidade "Voluntariado"';
+const EXPERIMENTOS = [
+  {
+    id: "voluntariado",
+    descricao: 'Novo tipo de necessidade "Voluntariado"',
+    porte: "Pequeno",
+    branch: "experimento/novo-tipo-voluntariado",
+  },
+  {
+    id: "rag",
+    descricao: "Assistente com IA (RAG: busca semântica + Gemini)",
+    porte: "Grande",
+    branch: "main",
+  },
+];
 
-/** Usa o branch local; se não existir, tenta o do GitHub (origin). */
-function referencia(nome) {
-  for (const ref of [nome, `origin/${nome}`]) {
-    if (capturar(`git rev-parse --verify --quiet ${ref}`).codigo === 0) return ref;
-  }
-  return null;
-}
+capturar("git fetch --quiet --tags origin"); // ignora erro se não houver GitHub configurado
 
-capturar(`git fetch --quiet origin ${BRANCH}:${BRANCH}`); // ignora erro se não houver GitHub configurado
-const base = referencia("main");
-const experimento = referencia(BRANCH);
-if (!base || !experimento) {
-  console.error(`Branch "${BRANCH}" ou "main" não encontrado. Rode este comando dentro do repositório clonado.`);
-  process.exit(1);
-}
+const existe = (ref) => capturar(`git rev-parse --verify --quiet ${ref}`).codigo === 0;
 
-const resultado = { descricao: DESCRICAO, branch: BRANCH, geradoEm: new Date().toISOString() };
-for (const mvp of MVPS) {
-  const { saida } = capturar(`git diff --numstat ${base}...${experimento} -- ${mvp.pasta}`);
-  const linhas = saida.trim().split("\n").filter(Boolean).map((l) => l.split("\t"));
-  const trechos = capturar(`git diff -U0 ${base}...${experimento} -- ${mvp.pasta}`).saida.split("\n").filter((l) => l.startsWith("@@")).length;
-  resultado[mvp.id] = {
-    arquivosAlterados: linhas.length,
+function medir(inicio, fim, pasta) {
+  const numstat = capturar(`git diff --numstat ${inicio} ${fim} -- ${pasta}`).saida.trim().split("\n").filter(Boolean).map((l) => l.split("\t"));
+  const trechos = capturar(`git diff -U0 ${inicio} ${fim} -- ${pasta}`).saida.split("\n").filter((l) => l.startsWith("@@")).length;
+  const arquivos = numstat.map(([, , a]) => a.replace(`${pasta}/src/`, "").replace(`${pasta}/`, ""));
+  return {
+    arquivosAlterados: numstat.length,
+    arquivosNovos: capturar(`git diff --diff-filter=A --name-only ${inicio} ${fim} -- ${pasta}`).saida.trim().split("\n").filter(Boolean).length,
     trechosAlterados: trechos,
-    linhasAdicionadas: linhas.reduce((t, [a]) => t + Number(a), 0),
-    linhasRemovidas: linhas.reduce((t, [, r]) => t + Number(r), 0),
-    arquivos: linhas.map(([, , arquivo]) => arquivo.replace(`${mvp.pasta}/src/`, "")),
+    linhasAdicionadas: numstat.reduce((t, [a]) => t + Number(a), 0),
+    linhasRemovidas: numstat.reduce((t, [, r]) => t + Number(r), 0),
+    arquivos,
   };
+}
+
+const resultado = { geradoEm: new Date().toISOString(), experimentos: [] };
+for (const exp of EXPERIMENTOS) {
+  const inicio = `experimentos/${exp.id}-inicio`;
+  const fim = `experimentos/${exp.id}-fim`;
+  if (!existe(inicio) || !existe(fim)) {
+    console.warn(`Tags do experimento "${exp.id}" não encontradas (${inicio}, ${fim}). Pulando.`);
+    continue;
+  }
+  const item = { ...exp, inicio, fim };
+  for (const mvp of MVPS) item[mvp.id] = medir(inicio, fim, mvp.pasta);
+  resultado.experimentos.push(item);
 }
 
 const pasta = path.join(RAIZ, "metricas", "resultados");
 fs.mkdirSync(pasta, { recursive: true });
 fs.writeFileSync(path.join(pasta, "escalabilidade.json"), JSON.stringify(resultado, null, 2));
 
-console.log(`\n${DESCRICAO}\n`);
-console.table(
-  Object.fromEntries(
-    MVPS.map((m) => [m.nome, { arquivos: resultado[m.id].arquivosAlterados, trechos: resultado[m.id].trechosAlterados, "+linhas": resultado[m.id].linhasAdicionadas, "-linhas": resultado[m.id].linhasRemovidas }]),
-  ),
-);
-for (const m of MVPS) console.log(`${m.nome}: ${resultado[m.id].arquivos.join(", ")}`);
-console.log("\nVer as mudanças linha a linha: git diff main..." + BRANCH);
-console.log("Para incluir no relatório: npm run metricas");
+for (const e of resultado.experimentos) {
+  console.log(`\n${e.descricao} (porte ${e.porte.toLowerCase()})`);
+  console.table(
+    Object.fromEntries(
+      MVPS.map((m) => [
+        m.nome,
+        { arquivos: e[m.id].arquivosAlterados, novos: e[m.id].arquivosNovos, trechos: e[m.id].trechosAlterados, "+linhas": e[m.id].linhasAdicionadas, "-linhas": e[m.id].linhasRemovidas },
+      ]),
+    ),
+  );
+  console.log(`Ver linha a linha: git diff ${e.inicio} ${e.fim}`);
+}
+console.log("\nPara incluir no relatório: npm run metricas");

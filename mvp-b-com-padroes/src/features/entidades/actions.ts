@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
+import { reindexarEntidade } from "@/features/assistente/indexador";
 import { exigirUsuario } from "@/features/auth/sessao";
 import { falha, mensagemErroBanco, sucesso, validar, type ResultadoAcao } from "@/lib/resultado";
 import { entidadeSchema } from "./schemas";
@@ -13,10 +14,14 @@ export async function salvarEntidade(_: ResultadoAcao, formData: FormData): Prom
   const { dados, erro } = validar(entidadeSchema, formData);
   if (erro) return erro;
 
-  const repo = repositorioEntidades(await createClient());
+  const db = await createClient();
+  const repo = repositorioEntidades(db);
   const existente = await repo.buscarDoDono(usuario.id);
   const { error } = existente ? await repo.atualizar(existente.id, dados) : await repo.criar(usuario.id, dados);
   if (error) return falha(mensagemErroBanco(error));
+
+  const salva = existente ?? (await repo.buscarDoDono(usuario.id));
+  if (salva) await reindexarEntidade(db, salva.id);
 
   revalidatePath("/", "layout");
   return sucesso(existente ? "Dados salvos com sucesso." : "Cadastro enviado para aprovação.");

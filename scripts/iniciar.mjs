@@ -24,8 +24,9 @@ if (nuvem) {
   if (executar("node scripts/gerar-env.mjs local") !== 0) parar("Falha ao gerar o .env.");
 }
 
-passo(3, "Populando o banco com dados de exemplo");
+passo(3, "Populando o banco com dados de exemplo e preparando o assistente (RAG)");
 if (executar("node scripts/seed.mjs") !== 0) parar("Falha ao popular o banco.");
+if (executar("node scripts/indexar-rag.mjs") !== 0) console.warn("Aviso: o assistente não foi indexado. Confira a GEMINI_API_KEY no .env.");
 
 passo(4, "Abrindo os dois MVPs");
 for (const m of MVPS) console.log(`${m.nome}: http://localhost:${m.porta}`);
