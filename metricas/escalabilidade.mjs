@@ -1,6 +1,6 @@
 // Testes de escalabilidade: quanto código foi preciso mudar em cada MVP
 // para adicionar a MESMA funcionalidade nova. Cada experimento é marcado por
-// duas tags do Git (início e fim), então o resultado pode ser repetido por qualquer pessoa.
+// dois commits do Git (início e fim), então o resultado pode ser repetido por qualquer pessoa.
 // Uso: npm run escalabilidade
 import fs from "node:fs";
 import path from "node:path";
@@ -12,16 +12,20 @@ const EXPERIMENTOS = [
     descricao: 'Novo tipo de necessidade "Voluntariado"',
     porte: "Pequeno",
     branch: "experimento/novo-tipo-voluntariado",
+    inicio: "78ce92cde52b7e65f93e483891c893ca24d95ba1",
+    fim: "84e5e705c75f561a57c03cd5f88b2cbeead85fcc",
   },
   {
     id: "rag",
     descricao: "Assistente com IA (RAG: busca semântica + Gemini)",
     porte: "Grande",
     branch: "main",
+    inicio: "0115cd674ff8642eadd4e567d409c7084e39bd7b",
+    fim: "d70fbd9f3656f6ff6e164b438fa4df61ba74cd33",
   },
 ];
 
-capturar("git fetch --quiet --tags origin"); // ignora erro se não houver GitHub configurado
+capturar(`git fetch --quiet origin ${EXPERIMENTOS[0].branch}:${EXPERIMENTOS[0].branch}`); // traz o branch do experimento, se faltar
 
 const existe = (ref) => capturar(`git rev-parse --verify --quiet ${ref}`).codigo === 0;
 
@@ -41,10 +45,9 @@ function medir(inicio, fim, pasta) {
 
 const resultado = { geradoEm: new Date().toISOString(), experimentos: [] };
 for (const exp of EXPERIMENTOS) {
-  const inicio = `experimentos/${exp.id}-inicio`;
-  const fim = `experimentos/${exp.id}-fim`;
+  const { inicio, fim } = exp;
   if (!existe(inicio) || !existe(fim)) {
-    console.warn(`Tags do experimento "${exp.id}" não encontradas (${inicio}, ${fim}). Pulando.`);
+    console.warn(`Commits do experimento "${exp.id}" não encontrados. Clone o repositório completo (sem --depth). Pulando.`);
     continue;
   }
   const item = { ...exp, inicio, fim };
