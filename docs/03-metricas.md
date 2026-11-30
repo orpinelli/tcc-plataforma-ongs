@@ -27,10 +27,18 @@ Resultados em `metricas/resultados/`:
 | Reuso | Componentes usados em 2+ arquivos | Grafo de imports | Maior |
 | Escalabilidade | Arquivos, trechos e linhas alterados | `git diff` | Menor |
 
-## Teste de escalabilidade
+## Testes de escalabilidade
 
-Mesma mudança nos dois MVPs: novo tipo de necessidade **"Voluntariado"**.
-Está pronta no branch `experimento/novo-tipo-voluntariado`.
+A mesma funcionalidade nova é feita nos dois MVPs. Cada experimento é marcado por duas tags do Git (início e fim):
+
+| Experimento | Porte | Tags | Arquivos (A / B) | Trechos (A / B) |
+| --- | --- | --- | ---: | ---: |
+| Novo tipo "Voluntariado" | Pequeno | `experimentos/voluntariado-inicio` → `-fim` | 2 / 1 | 6 / 1 |
+| Assistente com IA (RAG) | Grande | `experimentos/rag-inicio` → `-fim` | 9 / 19 | 14 / 44 |
+
+Leitura: os padrões reduzem o trabalho para **alterar** o que existe, mas aumentam o trabalho para **acrescentar** uma funcionalidade grande (o MVP B cria uma camada nova inteira).
+
+O "Voluntariado" fica no branch `experimento/novo-tipo-voluntariado` (o RAG já está no `main`).
 
 Para ver funcionando:
 ```bash

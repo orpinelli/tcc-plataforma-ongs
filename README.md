@@ -8,6 +8,9 @@ Dois MVPs com **as mesmas telas e o mesmo banco**. Muda só a organização do c
 | --- | --- | --- |
 | `mvp-a-sem-padroes/` | Implementação direta, sem padrões de projeto | http://localhost:3001 |
 | `mvp-b-com-padroes/` | Mesma plataforma, aplicando padrões de projeto | http://localhost:3002 |
+| `painel-tcc/` | Painel: métricas, arquitetura animada e uso real | http://localhost:3003 |
+
+Os dois MVPs têm um **assistente com IA (RAG)** que responde perguntas sobre as ONGs com base no banco.
 
 **Pergunta do estudo:** os padrões de projeto deixam o front-end mais organizado, escalável e fácil de manter?
 
@@ -49,14 +52,17 @@ Senha de todas: **`Tcc@2026`**
 
 Roteiro de teste das telas: [docs/02-como-testar.md](docs/02-como-testar.md).
 
-### 5. Gere as métricas (resultado do TCC)
+### 5. (Opcional) Ative o assistente com IA
+Acrescente `GEMINI_API_KEY=sua-chave` ao `.env` e rode `npm run env` e `npm run rag:indexar`. Detalhes: [docs/06-assistente-rag.md](docs/06-assistente-rag.md).
+
+### 6. Gere as métricas (resultado do TCC)
 ```bash
 npm run escalabilidade
 npm run metricas
 ```
-O relatório abre no navegador. Arquivos em `metricas/resultados/`.
+O relatório abre no navegador. Arquivos em `metricas/resultados/`. Para ver no painel: `npm run dev:painel`.
 
-### 6. Leve para o TCC
+### 7. Leve para o TCC
 [docs/05-para-o-tcc.md](docs/05-para-o-tcc.md) diz o que vai em cada capítulo.
 
 ---
@@ -68,7 +74,9 @@ O relatório abre no navegador. Arquivos em `metricas/resultados/`.
 | `npm run iniciar` | Sobe Supabase local + dados + os dois MVPs |
 | `npm run iniciar:nuvem` | Mesmo, usando o Supabase da nuvem (`.env`) |
 | `npm run dev` | Só os dois MVPs (Supabase já rodando) |
+| `npm run dev:painel` | Painel de monitoramento (porta 3003) |
 | `npm run seed` | Recria os dados de exemplo |
+| `npm run rag:indexar` | Prepara o assistente com IA (precisa da `GEMINI_API_KEY`) |
 | `npm run verificar` | TypeScript + ESLint + build dos dois MVPs |
 | `npm run metricas` | Mede o código e gera o relatório |
 | `npm run escalabilidade` | Mede quanto código mudou para criar um recurso novo |
@@ -81,6 +89,7 @@ O relatório abre no navegador. Arquivos em `metricas/resultados/`.
 tcc-plataforma-ongs/
 ├── mvp-a-sem-padroes/     MVP A (Next.js + React + TypeScript)
 ├── mvp-b-com-padroes/     MVP B (mesma pilha, com padrões)
+├── painel-tcc/            Painel de monitoramento (Vercel)
 ├── supabase/migrations/   Banco: tabelas e regras de segurança (comum aos dois)
 ├── scripts/               iniciar, seed, gerar .env, verificar
 ├── metricas/              Coleta de métricas, escalabilidade, SonarQube
@@ -95,6 +104,8 @@ tcc-plataforma-ongs/
 | Entender as métricas | [docs/03-metricas.md](docs/03-metricas.md) |
 | Configurar o Supabase | [docs/04-supabase.md](docs/04-supabase.md) |
 | Escrever o TCC | [docs/05-para-o-tcc.md](docs/05-para-o-tcc.md) |
+| Entender o assistente (RAG) | [docs/06-assistente-rag.md](docs/06-assistente-rag.md) |
+| Publicar na Vercel / Supabase | [docs/07-publicacao.md](docs/07-publicacao.md) |
 | Ver a arquitetura | [docs/arquitetura.md](docs/arquitetura.md) e `docs/diagramas/arquitetura.drawio` |
 
 ## Problemas comuns

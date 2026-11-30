@@ -33,7 +33,10 @@ flowchart TB
   Z --> RP["features/*/repositorio — Repository"]
   C --> RP
   RP --> L[lib/supabase] --> S[(Supabase)]
+  AC --> IA["lib/ia/gemini — Adapter"] --> G[(Gemini)]
 ```
+
+Versão animada: painel do TCC, página **Arquitetura**.
 
 ## Modelo de dados
 ```mermaid
