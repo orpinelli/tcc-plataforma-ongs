@@ -29,6 +29,13 @@ export const TIPOS_NECESSIDADE = {
     exigeUnidade: true,
     descrever: (arrecadado, meta, unidade) => `${formatarNumero(arrecadado)} de ${formatarNumero(meta)} ${unidade}`,
   },
+  voluntariado: {
+    rotulo: "Voluntariado",
+    cor: "amarelo",
+    rotuloMeta: "Pessoas necessárias",
+    exigeUnidade: false,
+    descrever: (arrecadado, meta) => `${formatarNumero(arrecadado)} de ${formatarNumero(meta)} voluntários`,
+  },
 } satisfies Record<string, DefinicaoTipo>;
 
 export type TipoNecessidade = keyof typeof TIPOS_NECESSIDADE;

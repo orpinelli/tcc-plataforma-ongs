@@ -62,6 +62,8 @@ export default async function PaginaEntidade({ params }: PageProps<"/[slug]">) {
                     <h3 className="font-semibold text-gray-900">{n.titulo}</h3>
                     {n.tipo === "dinheiro" ? (
                       <span className="rounded-full bg-sky-100 px-2.5 py-0.5 text-xs font-medium text-sky-800">Dinheiro</span>
+                    ) : n.tipo === "voluntariado" ? (
+                      <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-medium text-amber-800">Voluntariado</span>
                     ) : (
                       <span className="rounded-full bg-violet-100 px-2.5 py-0.5 text-xs font-medium text-violet-800">Item</span>
                     )}
@@ -75,7 +77,9 @@ export default async function PaginaEntidade({ params }: PageProps<"/[slug]">) {
                       ? Number(n.arrecadado).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }) +
                         " de " +
                         Number(n.meta).toLocaleString("pt-BR", { style: "currency", currency: "BRL" })
-                      : Number(n.arrecadado).toLocaleString("pt-BR") + " de " + Number(n.meta).toLocaleString("pt-BR") + " " + n.unidade}
+                      : n.tipo === "voluntariado"
+                        ? Number(n.arrecadado).toLocaleString("pt-BR") + " de " + Number(n.meta).toLocaleString("pt-BR") + " voluntários"
+                        : Number(n.arrecadado).toLocaleString("pt-BR") + " de " + Number(n.meta).toLocaleString("pt-BR") + " " + n.unidade}
                     <span className="ml-2 text-gray-500">({percentual}%)</span>
                   </p>
                   {n.status === "concluida" && <p className="mt-2 text-sm font-medium text-emerald-700">Meta atingida. Obrigado!</p>}

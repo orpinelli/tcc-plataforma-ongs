@@ -99,6 +99,7 @@ export default function GerenciarNecessidades({ entidadeId, necessidades }: { en
           <select id="tipo" value={tipo} onChange={(e) => setTipo(e.target.value)} className={classeCampo}>
             <option value="dinheiro">Dinheiro</option>
             <option value="item">Item</option>
+            <option value="voluntariado">Voluntariado</option>
           </select>
         </div>
         <div>
@@ -115,7 +116,7 @@ export default function GerenciarNecessidades({ entidadeId, necessidades }: { en
         </div>
         <div>
           <label htmlFor="meta" className="mb-1 block text-sm font-medium text-gray-700">
-            {tipo === "dinheiro" ? "Meta (R$)" : "Quantidade necessária"}
+            {tipo === "dinheiro" ? "Meta (R$)" : tipo === "voluntariado" ? "Pessoas necessárias" : "Quantidade necessária"}
           </label>
           <input id="meta" inputMode="decimal" value={meta} onChange={(e) => setMeta(e.target.value)} className={classeCampo} />
         </div>
@@ -150,6 +151,8 @@ export default function GerenciarNecessidades({ entidadeId, necessidades }: { en
                 <h3 className="font-semibold text-gray-900">{n.titulo}</h3>
                 {n.tipo === "dinheiro" ? (
                   <span className="rounded-full bg-sky-100 px-2.5 py-0.5 text-xs font-medium text-sky-800">Dinheiro</span>
+                ) : n.tipo === "voluntariado" ? (
+                  <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-medium text-amber-800">Voluntariado</span>
                 ) : (
                   <span className="rounded-full bg-violet-100 px-2.5 py-0.5 text-xs font-medium text-violet-800">Item</span>
                 )}
@@ -171,7 +174,9 @@ export default function GerenciarNecessidades({ entidadeId, necessidades }: { en
                 ? Number(n.arrecadado).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }) +
                   " de " +
                   Number(n.meta).toLocaleString("pt-BR", { style: "currency", currency: "BRL" })
-                : Number(n.arrecadado).toLocaleString("pt-BR") + " de " + Number(n.meta).toLocaleString("pt-BR") + " " + n.unidade}
+                : n.tipo === "voluntariado"
+                  ? Number(n.arrecadado).toLocaleString("pt-BR") + " de " + Number(n.meta).toLocaleString("pt-BR") + " voluntários"
+                  : Number(n.arrecadado).toLocaleString("pt-BR") + " de " + Number(n.meta).toLocaleString("pt-BR") + " " + n.unidade}
             </p>
             <div className="mt-3 flex gap-2">
               <input
