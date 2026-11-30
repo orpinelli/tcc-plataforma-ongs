@@ -1,0 +1,14 @@
+# SonarQube local (opcional). Precisa do Docker Desktop.
+# Subir: npm run sonar:iniciar  ->  abrir http://localhost:9000 (login: admin / admin)
+services:
+  sonarqube:
+    image: sonarqube:community
+    container_name: tcc-sonarqube
+    ports:
+      - "9000:9000"
+    environment:
+      SONAR_ES_BOOTSTRAP_CHECKS_DISABLE: "true"
+    volumes:
+      - sonar_dados:/opt/sonarqube/data
+volumes:
+  sonar_dados:

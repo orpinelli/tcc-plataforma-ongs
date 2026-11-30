@@ -1,0 +1,61 @@
+"use client";
+
+import { useState } from "react";
+import { Alerta, AreaTexto, Botao, Campo } from "@/components/atoms";
+import { Cartao, CampoFormulario } from "@/components/molecules";
+import { useAcaoFormulario } from "@/hooks/useAcaoFormulario";
+import { gerarSlug } from "@/lib/texto";
+import { salvarEntidade } from "../actions";
+import type { Entidade } from "../modelo";
+
+/** Campos de texto simples do formulário, definidos uma única vez. */
+const camposContato = [
+  { nome: "emailContato", rotulo: "E-mail de contato" },
+  { nome: "telefone", rotulo: "Telefone" },
+] as const;
+
+export function FormEntidade({ entidade }: { entidade?: Entidade }) {
+  const { aoEnviar, pendente, erros, mensagemErro } = useAcaoFormulario(salvarEntidade);
+  const [slug, setSlug] = useState(entidade?.slug ?? "");
+
+  return (
+    <Cartao className="p-6">
+      <form onSubmit={aoEnviar} className="space-y-4">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <CampoFormulario id="nome" rotulo="Nome da entidade" erros={erros.nome}>
+            <Campo id="nome" name="nome" defaultValue={entidade?.nome} onChange={(e) => !entidade && setSlug(gerarSlug(e.target.value))} />
+          </CampoFormulario>
+          <CampoFormulario id="slug" rotulo={`Endereço da página (/${slug || "nome"})`} erros={erros.slug}>
+            <Campo id="slug" name="slug" value={slug} onChange={(e) => setSlug(e.target.value)} />
+          </CampoFormulario>
+          <CampoFormulario id="causa" rotulo="Causa" erros={erros.causa}>
+            <Campo id="causa" name="causa" defaultValue={entidade?.causa} placeholder="Ex.: Idosos, Educação" />
+          </CampoFormulario>
+          <div className="grid grid-cols-3 gap-2">
+            <CampoFormulario id="cidade" rotulo="Cidade" erros={erros.cidade} className="col-span-2">
+              <Campo id="cidade" name="cidade" defaultValue={entidade?.cidade} />
+            </CampoFormulario>
+            <CampoFormulario id="uf" rotulo="UF" erros={erros.uf}>
+              <Campo id="uf" name="uf" maxLength={2} defaultValue={entidade?.uf} />
+            </CampoFormulario>
+          </div>
+          {camposContato.map((c) => (
+            <CampoFormulario key={c.nome} id={c.nome} rotulo={c.rotulo} erros={erros[c.nome]}>
+              <Campo id={c.nome} name={c.nome} defaultValue={entidade?.[c.nome]} />
+            </CampoFormulario>
+          ))}
+        </div>
+        <CampoFormulario id="descricao" rotulo="Descrição curta" erros={erros.descricao}>
+          <AreaTexto id="descricao" name="descricao" rows={2} defaultValue={entidade?.descricao} />
+        </CampoFormulario>
+        <CampoFormulario id="historia" rotulo="História" erros={erros.historia}>
+          <AreaTexto id="historia" name="historia" rows={5} defaultValue={entidade?.historia} />
+        </CampoFormulario>
+        {mensagemErro && <Alerta>{mensagemErro}</Alerta>}
+        <Botao type="submit" disabled={pendente}>
+          {pendente ? "Salvando..." : entidade ? "Salvar alterações" : "Enviar cadastro"}
+        </Botao>
+      </form>
+    </Cartao>
+  );
+}

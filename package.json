@@ -1,0 +1,39 @@
+{
+  "name": "tcc-plataforma-ongs",
+  "private": true,
+  "workspaces": [
+    "mvp-a-sem-padroes",
+    "mvp-b-com-padroes"
+  ],
+  "devDependencies": {
+    "@supabase/supabase-js": "^2.119.2",
+    "concurrently": "^10.0.7",
+    "eslint-plugin-sonarjs": "^4.2.3",
+    "jscpd": "^5.4.3",
+    "supabase": "^3.4.0",
+    "typescript-eslint": "^8.74.0"
+  },
+  "description": "TCC MBA USP/Esalq - Padrões de projeto no front-end: plataforma para ONGs (MVP A x MVP B)",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "iniciar": "node scripts/iniciar.mjs",
+    "iniciar:nuvem": "node scripts/iniciar.mjs nuvem",
+    "dev": "concurrently -n A,B -c yellow,cyan \"npm run dev -w mvp-a-sem-padroes\" \"npm run dev -w mvp-b-com-padroes\"",
+    "dev:a": "npm run dev -w mvp-a-sem-padroes",
+    "dev:b": "npm run dev -w mvp-b-com-padroes",
+    "supabase:iniciar": "supabase start",
+    "supabase:parar": "supabase stop",
+    "supabase:resetar": "supabase db reset && node scripts/seed.mjs",
+    "env": "node scripts/gerar-env.mjs",
+    "env:local": "node scripts/gerar-env.mjs local",
+    "seed": "node scripts/seed.mjs",
+    "verificar": "node scripts/verificar.mjs",
+    "metricas": "node metricas/coletar.mjs",
+    "escalabilidade": "node metricas/escalabilidade.mjs",
+    "sonar:iniciar": "docker compose -f metricas/sonar/docker-compose.yml up -d",
+    "sonar:analisar": "node metricas/sonar/analisar.mjs",
+    "sonar:parar": "docker compose -f metricas/sonar/docker-compose.yml down"
+  }
+}

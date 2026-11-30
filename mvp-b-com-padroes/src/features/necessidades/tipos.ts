@@ -1,0 +1,43 @@
+import type { CorSelo } from "@/components/atoms";
+import { formatarMoeda, formatarNumero } from "@/lib/formatadores";
+
+/**
+ * Strategy: cada tipo de necessidade define o próprio comportamento
+ * (rótulos, cor, campos do formulário e formatação). Para criar um tipo novo, basta adicionar
+ * uma entrada neste objeto; telas, formulário e validação se adaptam sozinhos.
+ */
+export type DefinicaoTipo = {
+  rotulo: string;
+  cor: CorSelo;
+  rotuloMeta: string;
+  exigeUnidade: boolean;
+  descrever: (arrecadado: number, meta: number, unidade: string) => string;
+};
+
+export const TIPOS_NECESSIDADE = {
+  dinheiro: {
+    rotulo: "Dinheiro",
+    cor: "azul",
+    rotuloMeta: "Meta (R$)",
+    exigeUnidade: false,
+    descrever: (arrecadado, meta) => `${formatarMoeda(arrecadado)} de ${formatarMoeda(meta)}`,
+  },
+  item: {
+    rotulo: "Item",
+    cor: "roxo",
+    rotuloMeta: "Quantidade necessária",
+    exigeUnidade: true,
+    descrever: (arrecadado, meta, unidade) => `${formatarNumero(arrecadado)} de ${formatarNumero(meta)} ${unidade}`,
+  },
+} satisfies Record<string, DefinicaoTipo>;
+
+export type TipoNecessidade = keyof typeof TIPOS_NECESSIDADE;
+
+export const CHAVES_TIPOS = Object.keys(TIPOS_NECESSIDADE) as [TipoNecessidade, ...TipoNecessidade[]];
+
+export const obterTipo = (tipo: TipoNecessidade): DefinicaoTipo => TIPOS_NECESSIDADE[tipo];
+
+/** Texto "arrecadado de meta" usando a estratégia do tipo. */
+export function descreverProgresso(n: { tipo: TipoNecessidade; arrecadado: number; meta: number; unidade: string }) {
+  return obterTipo(n.tipo).descrever(n.arrecadado, n.meta, n.unidade);
+}

@@ -1,0 +1,80 @@
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { DadosEntidade } from "./schemas";
+import type { Entidade, EntidadeResumo, StatusEntidade } from "./modelo";
+
+type Linha = Record<string, string>;
+
+/** Converte a linha do banco (snake_case) para o modelo da aplicação. */
+const paraEntidade = (l: Linha): Entidade => ({
+  id: l.id,
+  donoId: l.dono_id,
+  slug: l.slug,
+  nome: l.nome,
+  causa: l.causa,
+  descricao: l.descricao,
+  historia: l.historia,
+  cidade: l.cidade,
+  uf: l.uf,
+  emailContato: l.email_contato,
+  telefone: l.telefone,
+  status: l.status as StatusEntidade,
+});
+
+const paraLinha = (d: DadosEntidade) => ({
+  nome: d.nome,
+  slug: d.slug,
+  causa: d.causa,
+  descricao: d.descricao,
+  historia: d.historia,
+  cidade: d.cidade,
+  uf: d.uf,
+  email_contato: d.emailContato,
+  telefone: d.telefone,
+});
+
+/**
+ * Repository: único ponto do código que conhece as tabelas de entidades.
+ * Os componentes não acessam o Supabase diretamente.
+ */
+export function repositorioEntidades(db: SupabaseClient) {
+  return {
+    async listarAprovadas(): Promise<EntidadeResumo[]> {
+      const { data, error } = await db
+        .from("entidades")
+        .select("id, slug, nome, causa, descricao, cidade, uf, necessidades(status)")
+        .eq("status", "aprovada")
+        .order("nome");
+      if (error) throw error;
+      return data.map((e) => ({
+        id: e.id,
+        slug: e.slug,
+        nome: e.nome,
+        causa: e.causa,
+        descricao: e.descricao,
+        cidade: e.cidade,
+        uf: e.uf,
+        necessidadesAbertas: e.necessidades.filter((n: { status: string }) => n.status === "aberta").length,
+      }));
+    },
+
+    async buscarPublica(slug: string) {
+      const { data } = await db.from("entidades").select("*").eq("slug", slug).eq("status", "aprovada").maybeSingle();
+      return data ? paraEntidade(data) : null;
+    },
+
+    async buscarDoDono(donoId: string) {
+      const { data } = await db.from("entidades").select("*").eq("dono_id", donoId).maybeSingle();
+      return data ? paraEntidade(data) : null;
+    },
+
+    async listarTodas() {
+      const { data, error } = await db.from("entidades").select("*").order("criado_em", { ascending: false });
+      if (error) throw error;
+      return data.map(paraEntidade);
+    },
+
+    criar: (donoId: string, dados: DadosEntidade) => db.from("entidades").insert({ ...paraLinha(dados), dono_id: donoId }),
+    atualizar: (id: string, dados: DadosEntidade) => db.from("entidades").update(paraLinha(dados)).eq("id", id),
+    alterarStatus: (id: string, status: StatusEntidade) => db.from("entidades").update({ status }).eq("id", id),
+  };
+}
