@@ -47,13 +47,15 @@ A mesma funcionalidade nova é feita nos dois MVPs. Cada experimento é marcado 
 | E8 Seguir ONGs | Pequeno | `3365f4d` → `ddfc7bd` | 4 / 8 | 9 / 14 | 251 / 72 |
 | E9 Sobre, contato e mapa | Médio | `ddfc7bd` → `5e24236` | 2 / 10 | 190 / 84 | 330 / 95 |
 | E10 Galeria de fotos | Médio | `5e24236` → `4a4f253` | 5 / 12 | 18 / 16 | 345 / 93 |
+| E11 Logo das ONGs | Pequeno | `a673610` → `1eace42` | 5 / 12 | 75 / 74 | 355 / 107 |
+| E12 Busca por localidade | Médio | `a29396f` → `6a7a679` | 2 / 9 | 117 / 99 | 219 / 109 |
 
 Leitura:
 - O MVP B cria **mais arquivos** por funcionalidade (cada camada no seu lugar), com número de linhas parecido.
-- O MVP A muda **mais linhas em arquivos que já existiam** e sempre volta aos mesmos arquivos: a página da ONG passou de 177 para 345 linhas entre E4 e E10. No B, o maior arquivo tocado não passou de 95 linhas.
+- O MVP A muda **mais linhas em arquivos que já existiam** e sempre volta aos mesmos arquivos: a página da ONG passou de 177 para 355 linhas entre E4 e E11. No B, o maior arquivo tocado não passou de 109 linhas.
 - Em resumo: no B, acrescentar é mais trabalho de organização; no A, cada acréscimo aumenta o risco de quebrar o que já funcionava.
 
-O "Voluntariado" fica no branch `experimento/novo-tipo-voluntariado`; o RAG está no `main`; E3 a E10 foram feitos no branch `evolucao/v2`. Para os commits continuarem válidos, integre esse branch com **merge commit** (não use "squash").
+O "Voluntariado" fica no branch `experimento/novo-tipo-voluntariado`; o RAG está no `main`; E3 a E10 foram feitos no branch `evolucao/v2` e E11 e E12 no `evolucao/v3`. Para os commits continuarem válidos, integre esse branch com **merge commit** (não use "squash").
 
 Para ver funcionando:
 ```bash

@@ -1,24 +1,24 @@
 # Resumo das métricas
 
-Gerado em 30/11/2026, 09:06:33. Comando: `npm run metricas`.
+Gerado em 30/11/2026, 09:58:28. Comando: `npm run metricas`.
 
 | Grupo | Métrica | MVP A (sem padrões) | MVP B (com padrões) | Melhor |
 | --- | --- | ---: | ---: | :---: |
-| Tamanho | Arquivos de código | 36 | 158 | — |
-| Tamanho | Linhas de código | 2.708 | 3.225 | — |
-| Tamanho | Média de linhas por arquivo | 75,2 | 20,4 | B |
-| Tamanho | Maior arquivo (linhas) | 328 | 89 | B |
-| Tamanho | Arquivos com mais de 150 linhas | 4 | 0 | B |
-| Complexidade | Complexidade ciclomática média | 2,79 | 1,69 | B |
-| Complexidade | Complexidade ciclomática máxima | 38 | 14 | B |
-| Complexidade | Complexidade cognitiva máxima | 25 | 5 | B |
+| Tamanho | Arquivos de código | 36 | 162 | — |
+| Tamanho | Linhas de código | 2.877 | 3.418 | — |
+| Tamanho | Média de linhas por arquivo | 79,9 | 21,1 | B |
+| Tamanho | Maior arquivo (linhas) | 337 | 93 | B |
+| Tamanho | Arquivos com mais de 150 linhas | 5 | 0 | B |
+| Complexidade | Complexidade ciclomática média | 2,81 | 1,74 | B |
+| Complexidade | Complexidade ciclomática máxima | 42 | 15 | B |
+| Complexidade | Complexidade cognitiva máxima | 38 | 9 | B |
 | Complexidade | Funções com complexidade cognitiva acima de 15 | 2 | 0 | B |
-| Duplicação | Código duplicado (%) | 13,04% | 0,94% | B |
-| Duplicação | Blocos duplicados | 38 | 5 | B |
-| Acoplamento | Média de dependências internas por arquivo | 1,14 | 2,66 | — |
+| Duplicação | Código duplicado (%) | 12,54% | 0,89% | B |
+| Duplicação | Blocos duplicados | 39 | 5 | B |
+| Acoplamento | Média de dependências internas por arquivo | 1,14 | 2,68 | — |
 | Acoplamento | Dependências circulares | 0 | 0 | — |
 | Acoplamento | Arquivos que acessam o banco diretamente | 26 | 12 | B |
-| Reuso | Componentes usados em 2 ou mais arquivos | 0 | 21 | B |
+| Reuso | Componentes usados em 2 ou mais arquivos | 0 | 22 | B |
 | Reuso | Uso do arquivo mais reutilizado | 16 | 19 | B |
 
 ## Escalabilidade: Novo tipo de necessidade "Voluntariado" (porte pequeno)
@@ -190,3 +190,37 @@ Arquivos alterados no MVP B: `features/entidades/components/CabecalhoEntidade.ts
 Arquivos alterados no MVP A: `app/[slug]/Galeria.tsx`, `app/[slug]/page.tsx`, `app/painel/galeria/GerenciarGaleria.tsx`, `app/painel/galeria/page.tsx`, `app/painel/layout.tsx`
 
 Arquivos alterados no MVP B: `next.config.ts`, `app/painel/galeria/page.tsx`, `components/organisms/MenuPainel.tsx`, `features/entidades/containers/PaginaEntidadeContainer.tsx`, `features/galeria/actions.ts`, `features/galeria/components/FormFoto.tsx`, `features/galeria/components/Galeria.tsx`, `features/galeria/components/GradeFotosGestao.tsx`, `features/galeria/containers/GestaoGaleriaContainer.tsx`, `features/galeria/modelo.ts`, `features/galeria/repositorio.ts`, `features/galeria/schemas.ts`
+
+## Escalabilidade: E11 · Logo das ONGs (porte pequeno)
+
+| Métrica | MVP A | MVP B | Melhor |
+| --- | ---: | ---: | :---: |
+| Arquivos alterados | 5 | 12 | A |
+| Arquivos novos | 0 | 1 | — |
+| Trechos de código alterados | 12 | 23 | A |
+| Linhas adicionadas | 70 | 81 | A |
+| Linhas removidas | 5 | 10 | A |
+| Linhas mudadas em arquivos que já existiam | 75 | 74 | B |
+| Maior mudança em um único arquivo (linhas) | 33 | 17 | B |
+| Tamanho do maior arquivo alterado (linhas) | 355 | 107 | B |
+
+Arquivos alterados no MVP A: `app/ListaEntidades.tsx`, `app/[slug]/page.tsx`, `app/entidades/page.tsx`, `app/page.tsx`, `app/painel/FormEntidade.tsx`
+
+Arquivos alterados no MVP B: `components/atoms/Avatar.tsx`, `components/atoms/index.ts`, `features/entidades/actions.ts`, `features/entidades/components/CabecalhoEntidade.tsx`, `features/entidades/components/CartaoEntidade.tsx`, `features/entidades/components/FormEntidade.tsx`, `features/entidades/modelo.ts`, `features/entidades/repositorio.ts`, `features/entidades/schemas.ts`, `features/institucional/components/Destaques.tsx`, `features/institucional/repositorio.ts`, `lib/texto.ts`
+
+## Escalabilidade: E12 · Busca por localidade (porte médio)
+
+| Métrica | MVP A | MVP B | Melhor |
+| --- | ---: | ---: | :---: |
+| Arquivos alterados | 2 | 9 | A |
+| Arquivos novos | 0 | 3 | — |
+| Trechos de código alterados | 9 | 24 | A |
+| Linhas adicionadas | 116 | 169 | A |
+| Linhas removidas | 1 | 21 | A |
+| Linhas mudadas em arquivos que já existiam | 117 | 99 | B |
+| Maior mudança em um único arquivo (linhas) | 113 | 54 | B |
+| Tamanho do maior arquivo alterado (linhas) | 219 | 109 | B |
+
+Arquivos alterados no MVP A: `app/ListaEntidades.tsx`, `app/entidades/page.tsx`
+
+Arquivos alterados no MVP B: `features/entidades/components/CartaoEntidade.tsx`, `features/entidades/components/FiltroLocalidade.tsx`, `features/entidades/components/ListaEntidades.tsx`, `features/entidades/hooks/useFiltroEntidades.ts`, `features/entidades/modelo.ts`, `features/entidades/repositorio.ts`, `features/institucional/repositorio.ts`, `hooks/useLocalizacaoUsuario.ts`, `lib/geo.ts`

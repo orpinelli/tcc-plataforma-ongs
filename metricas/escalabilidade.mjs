@@ -87,6 +87,22 @@ const EXPERIMENTOS = [
     inicio: "5e24236c7cff517996100bcea33906f36c40e676",
     fim: "4a4f2538b9e833d741d2b0a9bc0e204e2839cff5",
   },
+  {
+    id: "logo",
+    descricao: "E11 · Logo das ONGs",
+    porte: "Pequeno",
+    branch: "evolucao/v3",
+    inicio: "a673610401194cc653945b88426d8cb03a044aea",
+    fim: "1eace42644a976ab285de8dc71aabab661fb5d6c",
+  },
+  {
+    id: "localidade",
+    descricao: "E12 · Busca por localidade",
+    porte: "Médio",
+    branch: "evolucao/v3",
+    inicio: "a29396f9ab10bb7f7794ea16166e25bc98f1e3aa",
+    fim: "6a7a67946af80c7195a8951ef228a59d7d527bc1",
+  },
 ];
 
 // Traz os branches dos experimentos, se faltarem (ignorado quando já existem ou foram integrados).

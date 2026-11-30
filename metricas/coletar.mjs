@@ -209,7 +209,7 @@ const CAMPOS_EVOLUCAO = ["arquivos", "linhasCodigo", "mediaLinhasArquivo", "maio
 
 /** Extrai cada commit (git archive) para uma pasta temporária e mede os dois MVPs. */
 async function medirEvolucao(experimentos) {
-  const sequencia = experimentos.filter((e) => e.branch === "evolucao/v2");
+  const sequencia = experimentos.filter((e) => e.branch.startsWith("evolucao/"));
   if (!sequencia.length) return undefined;
   const pontos = [{ rotulo: "Antes", sha: sequencia[0].inicio }, ...sequencia.map((e) => ({ rotulo: e.descricao.split(" · ")[0], sha: e.fim }))];
   const evolucao = [];
