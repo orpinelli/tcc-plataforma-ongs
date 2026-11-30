@@ -22,6 +22,7 @@ const paraEntidade = (l: Linha): Entidade => ({
   longitude: l.longitude,
   anoFundacao: l.ano_fundacao,
   site: l.site ?? "",
+  logoUrl: l.logo_url ?? "",
   status: l.status as StatusEntidade,
 });
 
@@ -48,10 +49,20 @@ const paraLinha = (d: DadosEntidade) => ({
  */
 export function repositorioEntidades(db: SupabaseClient) {
   return {
+    /** Envia o logo para o Storage e grava o endereço público na entidade. */
+    async definirLogo(entidadeId: string, arquivo: File) {
+      const extensao = { "image/png": "png", "image/webp": "webp" }[arquivo.type] ?? "jpg";
+      const caminho = `${entidadeId}/logo-${Date.now()}.${extensao}`;
+      const balde = db.storage.from("logos");
+      const envio = await balde.upload(caminho, arquivo, { contentType: arquivo.type });
+      if (envio.error) return { error: { message: envio.error.message } };
+      return db.from("entidades").update({ logo_url: balde.getPublicUrl(caminho).data.publicUrl }).eq("id", entidadeId);
+    },
+
     async listarAprovadas(): Promise<EntidadeResumo[]> {
       const { data, error } = await db
         .from("entidades")
-        .select("id, slug, nome, causa, descricao, cidade, uf, necessidades(status)")
+        .select("id, slug, nome, causa, descricao, cidade, uf, logo_url, necessidades(status)")
         .eq("status", "aprovada")
         .order("nome");
       if (error) throw error;
@@ -63,6 +74,7 @@ export function repositorioEntidades(db: SupabaseClient) {
         descricao: e.descricao,
         cidade: e.cidade,
         uf: e.uf,
+        logoUrl: e.logo_url ?? "",
         necessidadesAbertas: e.necessidades.filter((n: { status: string }) => n.status === "aberta").length,
       }));
     },

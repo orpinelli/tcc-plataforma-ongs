@@ -23,6 +23,7 @@ type Dados = {
 };
 
 type EntidadeBanco = Omit<Dados, "latitude" | "longitude" | "ano_fundacao" | "endereco" | "site"> & {
+  logo_url?: string;
   endereco?: string;
   latitude?: number | null;
   longitude?: number | null;
@@ -64,6 +65,7 @@ export default function FormEntidade({ entidade }: { entidade?: EntidadeBanco })
   const [erro, setErro] = useState("");
   const [sucesso, setSucesso] = useState("");
   const [salvando, setSalvando] = useState(false);
+  const [logo, setLogo] = useState<File | null>(null);
 
   function alterar(campo: keyof Dados, valor: string) {
     const novo = { ...dados, [campo]: valor };
@@ -97,6 +99,8 @@ export default function FormEntidade({ entidade }: { entidade?: EntidadeBanco })
     const ano = dados.ano_fundacao.trim() === "" ? null : Number(dados.ano_fundacao);
     if (ano !== null && (!Number.isInteger(ano) || ano < 1800 || ano > new Date().getFullYear())) return setErro("Ano de fundação inválido.");
     if (dados.site.trim() && !/^https?:\/\//.test(dados.site.trim())) return setErro("O site deve começar com http:// ou https://.");
+    if (logo && !["image/jpeg", "image/png", "image/webp"].includes(logo.type)) return setErro("O logo deve ser uma imagem JPG, PNG ou WebP.");
+    if (logo && logo.size > 1024 * 1024) return setErro("O logo deve ter no máximo 1 MB.");
 
     setSalvando(true);
     const supabase = createClient();
@@ -116,6 +120,17 @@ export default function FormEntidade({ entidade }: { entidade?: EntidadeBanco })
       ano_fundacao: ano,
       site: dados.site.trim(),
     };
+
+    if (logo && entidade?.id) {
+      const extensao = logo.type === "image/png" ? "png" : logo.type === "image/webp" ? "webp" : "jpg";
+      const caminho = entidade.id + "/logo-" + Date.now() + "." + extensao;
+      const envio = await supabase.storage.from("logos").upload(caminho, logo, { contentType: logo.type });
+      if (envio.error) {
+        setSalvando(false);
+        return setErro("Erro ao enviar o logo: " + envio.error.message);
+      }
+      Object.assign(registro, { logo_url: supabase.storage.from("logos").getPublicUrl(caminho).data.publicUrl });
+    }
 
     let error;
     if (entidade?.id) {
@@ -142,6 +157,24 @@ export default function FormEntidade({ entidade }: { entidade?: EntidadeBanco })
 
   return (
     <form onSubmit={salvar} className="space-y-4 rounded-2xl border border-borda bg-white p-6">
+      {entidade?.id && (
+        <div className="flex items-center gap-4">
+          <span className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full bg-tinta text-lg font-semibold text-white">
+            {entidade.logo_url ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={entidade.logo_url} alt="" className="h-full w-full object-cover" />
+            ) : (
+              <span aria-hidden>{entidade.nome.split(" ").filter((p) => p.length > 2).slice(0, 2).map((p) => p[0]).join("").toUpperCase()}</span>
+            )}
+          </span>
+          <div className="flex-1">
+            <label htmlFor="logo" className="mb-1 block text-sm font-medium text-tinta/80">
+              Logo (PNG, JPG ou WebP, até 1 MB)
+            </label>
+            <input id="logo" type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => setLogo(e.target.files?.[0] ?? null)} className={classeCampo} />
+          </div>
+        </div>
+      )}
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="nome" className="mb-1 block text-sm font-medium text-tinta/80">

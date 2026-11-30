@@ -10,6 +10,7 @@ type Linha = {
   descricao: string;
   cidade: string;
   uf: string;
+  logo_url: string;
   necessidades: { status: string }[];
   prestacoes_contas: { valor: number }[];
 };
@@ -22,7 +23,7 @@ export function repositorioInstitucional(db: SupabaseClient) {
     async estatisticas(): Promise<EstatisticasPublicas> {
       const { data } = await db
         .from("entidades")
-        .select("id, slug, nome, causa, descricao, cidade, uf, necessidades(status), prestacoes_contas(valor)")
+        .select("id, slug, nome, causa, descricao, cidade, uf, logo_url, necessidades(status), prestacoes_contas(valor)")
         .eq("status", "aprovada")
         .order("nome");
       const linhas = (data ?? []) as Linha[];
@@ -44,6 +45,7 @@ export function repositorioInstitucional(db: SupabaseClient) {
           descricao: l.descricao,
           cidade: l.cidade,
           uf: l.uf,
+          logoUrl: l.logo_url ?? "",
           necessidadesAbertas: abertas(l),
         })),
       };

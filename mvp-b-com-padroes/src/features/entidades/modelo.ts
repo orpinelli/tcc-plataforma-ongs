@@ -19,10 +19,11 @@ export type Entidade = {
   longitude: number | null;
   anoFundacao: number | null;
   site: string;
+  logoUrl: string;
   status: StatusEntidade;
 };
 
-export type EntidadeResumo = Pick<Entidade, "id" | "slug" | "nome" | "causa" | "descricao" | "cidade" | "uf"> & {
+export type EntidadeResumo = Pick<Entidade, "id" | "slug" | "nome" | "causa" | "descricao" | "cidade" | "uf" | "logoUrl"> & {
   necessidadesAbertas: number;
 };
 

@@ -6,7 +6,7 @@ export default async function Entidades() {
   const supabase = await createClient();
   const { data: entidades, error } = await supabase
     .from("entidades")
-    .select("id, slug, nome, causa, descricao, cidade, uf, necessidades(id, status)")
+    .select("id, slug, nome, causa, descricao, cidade, uf, logo_url, necessidades(id, status)")
     .eq("status", "aprovada")
     .order("nome");
 
@@ -22,6 +22,7 @@ export default async function Entidades() {
     descricao: e.descricao,
     cidade: e.cidade,
     uf: e.uf,
+    logo_url: e.logo_url,
     necessidadesAbertas: (e.necessidades ?? []).filter((n: { status: string }) => n.status === "aberta").length,
   }));
 

@@ -11,6 +11,7 @@ type Entidade = {
   descricao: string;
   cidade: string;
   uf: string;
+  logo_url: string;
   necessidadesAbertas: number;
 };
 
@@ -72,7 +73,17 @@ export default function ListaEntidades({ entidades }: { entidades: Entidade[] })
               href={"/" + e.slug}
               className="rounded-2xl border border-borda bg-white p-5 transition hover:border-tinta"
             >
-              <span className="inline-block rounded-full bg-tinta px-2.5 py-0.5 text-xs font-medium text-white">{e.causa}</span>
+              <div className="flex items-start justify-between gap-3">
+              <span className="flex h-12 w-12 text-sm shrink-0 items-center justify-center overflow-hidden rounded-full bg-tinta font-semibold text-white">
+                {e.logo_url ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={e.logo_url} alt="" className="h-full w-full object-cover" />
+                ) : (
+                  <span aria-hidden>{e.nome.split(" ").filter((p) => p.length > 2).slice(0, 2).map((p) => p[0]).join("").toUpperCase()}</span>
+                )}
+              </span>
+                <span className="inline-block rounded-full bg-tinta px-2.5 py-0.5 text-xs font-medium text-white">{e.causa}</span>
+              </div>
               <h2 className="mt-3 text-lg font-semibold text-tinta">{e.nome}</h2>
               <p className="mt-1 text-sm text-suave">
                 {e.cidade}
