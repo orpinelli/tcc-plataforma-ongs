@@ -17,6 +17,11 @@ export default function BotoesStatus({ id, status }: { id: string; status: strin
       alert("Erro ao alterar status: " + error.message);
       return;
     }
+    await fetch("/api/assistente/indexar", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ entidadeId: id }),
+    });
     router.refresh();
   }
 

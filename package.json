@@ -6,6 +6,7 @@
     "mvp-b-com-padroes"
   ],
   "devDependencies": {
+    "@google/genai": "^3.6.1",
     "@supabase/supabase-js": "^2.119.2",
     "concurrently": "^10.0.7",
     "eslint-plugin-sonarjs": "^4.2.3",
@@ -25,7 +26,7 @@
     "dev:b": "npm run dev -w mvp-b-com-padroes",
     "supabase:iniciar": "supabase start",
     "supabase:parar": "supabase stop",
-    "supabase:resetar": "supabase db reset && node scripts/seed.mjs",
+    "supabase:resetar": "supabase db reset && node scripts/seed.mjs && node scripts/indexar-rag.mjs",
     "env": "node scripts/gerar-env.mjs",
     "env:local": "node scripts/gerar-env.mjs local",
     "seed": "node scripts/seed.mjs",
@@ -34,6 +35,7 @@
     "escalabilidade": "node metricas/escalabilidade.mjs",
     "sonar:iniciar": "docker compose -f metricas/sonar/docker-compose.yml up -d",
     "sonar:analisar": "node metricas/sonar/analisar.mjs",
-    "sonar:parar": "docker compose -f metricas/sonar/docker-compose.yml down"
+    "sonar:parar": "docker compose -f metricas/sonar/docker-compose.yml down",
+    "rag:indexar": "node scripts/indexar-rag.mjs"
   }
 }

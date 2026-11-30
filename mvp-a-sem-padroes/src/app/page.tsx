@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
+import Assistente from "./Assistente";
 import ListaEntidades from "./ListaEntidades";
 
 export default async function Home() {
@@ -30,6 +31,7 @@ export default async function Home() {
         <h1 className="text-3xl font-bold text-gray-900">Encontre uma causa para apoiar</h1>
         <p className="mt-2 text-gray-600">Veja o que cada entidade precisa e como os recursos recebidos estão sendo usados.</p>
       </section>
+      <Assistente />
       <ListaEntidades entidades={lista} />
     </div>
   );

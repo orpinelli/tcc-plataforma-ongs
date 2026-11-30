@@ -4,15 +4,15 @@ import { startTransition, useActionState, useEffect, useRef } from "react";
 import { RESULTADO_INICIAL, type ResultadoAcao } from "@/lib/resultado";
 import { useNotificacao } from "@/providers/NotificacaoProvider";
 
-type Acao = (estado: ResultadoAcao, formData: FormData) => Promise<ResultadoAcao>;
+type Acao<T> = (estado: Awaited<T>, formData: FormData) => Promise<T>;
 
 /**
  * Hook customizado que concentra a lógica comum de todos os formulários:
  * envio para a Server Action, estado de carregamento, erros por campo,
  * aviso de sucesso e limpeza do formulário.
  */
-export function useAcaoFormulario(acao: Acao, { limparAoConcluir = false } = {}) {
-  const [estado, executar, pendente] = useActionState(acao, RESULTADO_INICIAL);
+export function useAcaoFormulario<T extends ResultadoAcao>(acao: Acao<T>, { limparAoConcluir = false } = {}) {
+  const [estado, executar, pendente] = useActionState(acao, RESULTADO_INICIAL as Awaited<T>);
   const formRef = useRef<HTMLFormElement>(null);
   const { notificar } = useNotificacao();
 
@@ -30,6 +30,7 @@ export function useAcaoFormulario(acao: Acao, { limparAoConcluir = false } = {})
   }
 
   return {
+    estado,
     formRef,
     aoEnviar,
     pendente,

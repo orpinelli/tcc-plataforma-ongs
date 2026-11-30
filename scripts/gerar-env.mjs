@@ -21,6 +21,9 @@ if (modoLocal) {
     SUPABASE_ANON_KEY: status.ANON_KEY ?? status.PUBLISHABLE_KEY,
     SUPABASE_SERVICE_ROLE_KEY: status.SERVICE_ROLE_KEY ?? status.SECRET_KEY,
   };
+  // Mantém a chave do Gemini (e opções) que já estavam no .env.
+  const anterior = lerEnvRaiz();
+  for (const k of ["GEMINI_API_KEY", "GEMINI_MODELO", "GEMINI_BASE_URL"]) if (anterior[k]) valores[k] = anterior[k];
   if (Object.values(valores).some((v) => !v)) {
     console.error("Chaves não encontradas na saída do 'supabase status':\n" + saida);
     process.exit(1);
@@ -39,6 +42,10 @@ for (const mvp of MVPS) {
   escreverEnv(path.join(RAIZ, mvp.pasta, ".env.local"), {
     NEXT_PUBLIC_SUPABASE_URL: env.SUPABASE_URL,
     NEXT_PUBLIC_SUPABASE_ANON_KEY: env.SUPABASE_ANON_KEY,
+    // Somente no servidor (sem NEXT_PUBLIC): nunca chega ao navegador.
+    ...(env.GEMINI_API_KEY && { GEMINI_API_KEY: env.GEMINI_API_KEY }),
+    ...(env.GEMINI_MODELO && { GEMINI_MODELO: env.GEMINI_MODELO }),
+    ...(env.GEMINI_BASE_URL && { GEMINI_BASE_URL: env.GEMINI_BASE_URL }),
   });
   console.log(`${mvp.nome}: .env.local atualizado.`);
 }
