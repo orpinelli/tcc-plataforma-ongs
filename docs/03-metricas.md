@@ -29,12 +29,12 @@ Resultados em `metricas/resultados/`:
 
 ## Testes de escalabilidade
 
-A mesma funcionalidade nova é feita nos dois MVPs. Cada experimento é marcado por duas tags do Git (início e fim):
+A mesma funcionalidade nova é feita nos dois MVPs. Cada experimento é marcado por dois commits do Git (início e fim), registrados em `metricas/escalabilidade.mjs`:
 
-| Experimento | Porte | Tags | Arquivos (A / B) | Trechos (A / B) |
+| Experimento | Porte | Commits | Arquivos (A / B) | Trechos (A / B) |
 | --- | --- | --- | ---: | ---: |
-| Novo tipo "Voluntariado" | Pequeno | `experimentos/voluntariado-inicio` → `-fim` | 2 / 1 | 6 / 1 |
-| Assistente com IA (RAG) | Grande | `experimentos/rag-inicio` → `-fim` | 9 / 19 | 14 / 44 |
+| Novo tipo "Voluntariado" | Pequeno | `78ce92c` → `84e5e70` | 2 / 1 | 6 / 1 |
+| Assistente com IA (RAG) | Grande | `0115cd6` → `d70fbd9` | 9 / 19 | 14 / 44 |
 
 Leitura: os padrões reduzem o trabalho para **alterar** o que existe, mas aumentam o trabalho para **acrescentar** uma funcionalidade grande (o MVP B cria uma camada nova inteira).
 
