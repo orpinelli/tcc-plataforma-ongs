@@ -3,7 +3,8 @@
   "private": true,
   "workspaces": [
     "mvp-a-sem-padroes",
-    "mvp-b-com-padroes"
+    "mvp-b-com-padroes",
+    "painel-tcc"
   ],
   "devDependencies": {
     "@google/genai": "^3.6.1",
@@ -36,6 +37,7 @@
     "sonar:iniciar": "docker compose -f metricas/sonar/docker-compose.yml up -d",
     "sonar:analisar": "node metricas/sonar/analisar.mjs",
     "sonar:parar": "docker compose -f metricas/sonar/docker-compose.yml down",
-    "rag:indexar": "node scripts/indexar-rag.mjs"
+    "rag:indexar": "node scripts/indexar-rag.mjs",
+    "dev:painel": "npm run dev -w painel-tcc"
   }
 }

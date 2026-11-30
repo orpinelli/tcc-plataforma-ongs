@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+:root {
+  --surface-0: #f6f7f6;
+  --surface-1: #ffffff;
+  --border: #e3e5e3;
+  --text-primary: #191919;
+  --text-secondary: #666666;
+  --track: #eef0ee;
+  --serie-a: #257de0;
+  --serie-b: #f47230;
+}
+
+body {
+  background: var(--surface-0);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.cartao {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
