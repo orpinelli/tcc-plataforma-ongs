@@ -35,6 +35,11 @@ export function GraficoLinhas({ titulo, rotulos, valores, unidade = "" }: Props)
         {(["A", "B"] as Mvp[]).map((mvp) => {
           const v = valores[mvp];
           const ultimo = v.length - 1;
+          // Quando os dois valores finais ficam próximos, afasta os rótulos para não se sobreporem.
+          const yA = y(valores.A[valores.A.length - 1] ?? 0);
+          const yB = y(valores.B[valores.B.length - 1] ?? 0);
+          const sobra = Math.max(0, 14 - Math.abs(yA - yB)) / 2;
+          const desvio = mvp === "A" ? (yA <= yB ? -sobra : sobra) : yB < yA ? -sobra : sobra;
           return (
             <g key={mvp}>
               <polyline points={v.map((val, i) => `${x(i)},${y(val)}`).join(" ")} fill="none" stroke={CORES[mvp]} strokeWidth={2} />
@@ -44,7 +49,7 @@ export function GraficoLinhas({ titulo, rotulos, valores, unidade = "" }: Props)
                 </circle>
               ))}
               {ultimo >= 0 && (
-                <text x={x(ultimo) + 8} y={y(v[ultimo]) + 4} fontSize={11} fill="var(--text-primary)">
+                <text x={x(ultimo) + 8} y={y(v[ultimo]) + 4 + desvio} fontSize={11} fill="var(--text-primary)">
                   {`${mvp}: ${formatar(v[ultimo], unidade)}`}
                 </text>
               )}

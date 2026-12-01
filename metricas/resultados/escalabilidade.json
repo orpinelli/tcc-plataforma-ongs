@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-01T03:31:43.211Z",
+  "geradoEm": "2026-12-01T21:44:05.029Z",
   "experimentos": [
     {
       "id": "voluntariado",
@@ -8,6 +8,7 @@
       "branch": "experimento/novo-tipo-voluntariado",
       "inicio": "78ce92cde52b7e65f93e483891c893ca24d95ba1",
       "fim": "84e5e705c75f561a57c03cd5f88b2cbeead85fcc",
+      "data": "2026-11-30T00:28:58-03:00",
       "A": {
         "arquivosAlterados": 2,
         "arquivosNovos": 0,
@@ -43,6 +44,7 @@
       "branch": "main",
       "inicio": "0115cd674ff8642eadd4e567d409c7084e39bd7b",
       "fim": "d70fbd9f3656f6ff6e164b438fa4df61ba74cd33",
+      "data": "2026-11-30T00:53:42-03:00",
       "A": {
         "arquivosAlterados": 9,
         "arquivosNovos": 3,
@@ -103,6 +105,7 @@
       "branch": "evolucao/v2",
       "inicio": "f1dfaef7f28f1aad8589ba0de9b0ed4640d60997",
       "fim": "7a93e536ab3b64311322f532ea6463b014e9bd93",
+      "data": "2026-11-30T08:44:32-03:00",
       "A": {
         "arquivosAlterados": 21,
         "arquivosNovos": 2,
@@ -205,6 +208,7 @@
       "branch": "evolucao/v2",
       "inicio": "7a93e536ab3b64311322f532ea6463b014e9bd93",
       "fim": "0344cb71ce974a81c7f81cd92e3bd4d7168379ed",
+      "data": "2026-11-30T08:47:41-03:00",
       "A": {
         "arquivosAlterados": 2,
         "arquivosNovos": 1,
@@ -256,6 +260,7 @@
       "branch": "evolucao/v2",
       "inicio": "0344cb71ce974a81c7f81cd92e3bd4d7168379ed",
       "fim": "49f4275655223ddc899f8b0d8f5186db0316e295",
+      "data": "2026-11-30T08:50:23-03:00",
       "A": {
         "arquivosAlterados": 1,
         "arquivosNovos": 0,
@@ -294,6 +299,7 @@
       "branch": "evolucao/v2",
       "inicio": "49f4275655223ddc899f8b0d8f5186db0316e295",
       "fim": "4870bc51b76d3d0b6f2545bbabab9d66ea330fa8",
+      "data": "2026-11-30T08:53:22-03:00",
       "A": {
         "arquivosAlterados": 4,
         "arquivosNovos": 2,
@@ -341,6 +347,7 @@
       "branch": "evolucao/v2",
       "inicio": "4870bc51b76d3d0b6f2545bbabab9d66ea330fa8",
       "fim": "3365f4da420fe44f8edd999ed7ff383dfcd64de6",
+      "data": "2026-11-30T08:55:53-03:00",
       "A": {
         "arquivosAlterados": 6,
         "arquivosNovos": 3,
@@ -394,6 +401,7 @@
       "branch": "evolucao/v2",
       "inicio": "3365f4da420fe44f8edd999ed7ff383dfcd64de6",
       "fim": "ddfc7bda9212f59a775ff2ad729537967d59a27b",
+      "data": "2026-11-30T08:57:41-03:00",
       "A": {
         "arquivosAlterados": 4,
         "arquivosNovos": 2,
@@ -438,6 +446,7 @@
       "branch": "evolucao/v2",
       "inicio": "ddfc7bda9212f59a775ff2ad729537967d59a27b",
       "fim": "5e24236c7cff517996100bcea33906f36c40e676",
+      "data": "2026-11-30T09:01:05-03:00",
       "A": {
         "arquivosAlterados": 2,
         "arquivosNovos": 0,
@@ -482,6 +491,7 @@
       "branch": "evolucao/v2",
       "inicio": "5e24236c7cff517996100bcea33906f36c40e676",
       "fim": "4a4f2538b9e833d741d2b0a9bc0e204e2839cff5",
+      "data": "2026-11-30T09:04:52-03:00",
       "A": {
         "arquivosAlterados": 5,
         "arquivosNovos": 3,
@@ -531,6 +541,7 @@
       "branch": "evolucao/v3",
       "inicio": "a673610401194cc653945b88426d8cb03a044aea",
       "fim": "1eace42644a976ab285de8dc71aabab661fb5d6c",
+      "data": "2026-11-30T09:49:10-03:00",
       "A": {
         "arquivosAlterados": 5,
         "arquivosNovos": 0,
@@ -580,6 +591,7 @@
       "branch": "evolucao/v3",
       "inicio": "a29396f9ab10bb7f7794ea16166e25bc98f1e3aa",
       "fim": "6a7a67946af80c7195a8951ef228a59d7d527bc1",
+      "data": "2026-11-30T09:57:28-03:00",
       "A": {
         "arquivosAlterados": 2,
         "arquivosNovos": 0,
@@ -623,6 +635,7 @@
       "branch": "evolucao/v4",
       "inicio": "9ccb3d2f716cbb4688ad65b625f8cf917a8f00f9",
       "fim": "c2bbd2da4ea3e370986e5f10841f731dee93da2e",
+      "data": "2026-12-01T00:31:39-03:00",
       "A": {
         "arquivosAlterados": 1,
         "arquivosNovos": 0,

@@ -146,7 +146,8 @@ for (const exp of EXPERIMENTOS) {
     console.warn(`Commits do experimento "${exp.id}" não encontrados. Clone o repositório completo (sem --depth). Pulando.`);
     continue;
   }
-  const item = { ...exp, inicio, fim };
+  // Data do commit final: usada na linha do tempo do painel.
+  const item = { ...exp, inicio, fim, data: capturar(`git show -s --format=%cI ${fim}`).saida.trim() };
   for (const mvp of MVPS) item[mvp.id] = medir(inicio, fim, mvp.pasta);
   resultado.experimentos.push(item);
 }
