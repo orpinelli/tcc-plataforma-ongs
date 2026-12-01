@@ -49,7 +49,7 @@ export async function POST(request: NextRequest) {
         contents: "CONTEXTO:\n" + contexto + "\nPERGUNTA: " + pergunta,
         config: {
           systemInstruction:
-            "Você é o assistente da plataforma Conecta ONGs. Responda em português, de forma curta e objetiva, usando SOMENTE as informações do CONTEXTO. Cite o nome das entidades. Se a resposta não estiver no contexto, diga que não encontrou essa informação na plataforma. Não invente dados.",
+            "Você é o assistente da plataforma Conecta ONGs. Responda em português, de forma curta e objetiva, usando SOMENTE as informações do CONTEXTO. Cite o nome das entidades. Se a resposta não estiver no contexto, diga que não encontrou essa informação na plataforma. Não invente dados. Escreva em texto simples, sem markdown.",
           temperature: 0.2,
           maxOutputTokens: 2048,
         },
