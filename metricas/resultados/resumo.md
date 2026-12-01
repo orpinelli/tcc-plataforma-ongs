@@ -1,21 +1,21 @@
 # Resumo das métricas
 
-Gerado em 30/11/2026, 09:58:28. Comando: `npm run metricas`.
+Gerado em 01/12/2026, 00:32:07. Comando: `npm run metricas`.
 
 | Grupo | Métrica | MVP A (sem padrões) | MVP B (com padrões) | Melhor |
 | --- | --- | ---: | ---: | :---: |
-| Tamanho | Arquivos de código | 36 | 162 | — |
-| Tamanho | Linhas de código | 2.877 | 3.418 | — |
-| Tamanho | Média de linhas por arquivo | 79,9 | 21,1 | B |
+| Tamanho | Arquivos de código | 36 | 164 | — |
+| Tamanho | Linhas de código | 2.891 | 3.439 | — |
+| Tamanho | Média de linhas por arquivo | 80,3 | 21 | B |
 | Tamanho | Maior arquivo (linhas) | 337 | 93 | B |
 | Tamanho | Arquivos com mais de 150 linhas | 5 | 0 | B |
-| Complexidade | Complexidade ciclomática média | 2,81 | 1,74 | B |
+| Complexidade | Complexidade ciclomática média | 2,83 | 1,74 | B |
 | Complexidade | Complexidade ciclomática máxima | 42 | 15 | B |
 | Complexidade | Complexidade cognitiva máxima | 38 | 9 | B |
 | Complexidade | Funções com complexidade cognitiva acima de 15 | 2 | 0 | B |
-| Duplicação | Código duplicado (%) | 12,54% | 0,89% | B |
+| Duplicação | Código duplicado (%) | 12,48% | 0,88% | B |
 | Duplicação | Blocos duplicados | 39 | 5 | B |
-| Acoplamento | Média de dependências internas por arquivo | 1,14 | 2,68 | — |
+| Acoplamento | Média de dependências internas por arquivo | 1,14 | 2,66 | — |
 | Acoplamento | Dependências circulares | 0 | 0 | — |
 | Acoplamento | Arquivos que acessam o banco diretamente | 26 | 12 | B |
 | Reuso | Componentes usados em 2 ou mais arquivos | 0 | 22 | B |
@@ -224,3 +224,20 @@ Arquivos alterados no MVP B: `components/atoms/Avatar.tsx`, `components/atoms/in
 Arquivos alterados no MVP A: `app/ListaEntidades.tsx`, `app/entidades/page.tsx`
 
 Arquivos alterados no MVP B: `features/entidades/components/CartaoEntidade.tsx`, `features/entidades/components/FiltroLocalidade.tsx`, `features/entidades/components/ListaEntidades.tsx`, `features/entidades/hooks/useFiltroEntidades.ts`, `features/entidades/modelo.ts`, `features/entidades/repositorio.ts`, `features/institucional/repositorio.ts`, `hooks/useLocalizacaoUsuario.ts`, `lib/geo.ts`
+
+## Escalabilidade: E13 · Atalhos do administrador (porte pequeno)
+
+| Métrica | MVP A | MVP B | Melhor |
+| --- | ---: | ---: | :---: |
+| Arquivos alterados | 1 | 5 | A |
+| Arquivos novos | 0 | 2 | — |
+| Trechos de código alterados | 2 | 6 | A |
+| Linhas adicionadas | 15 | 26 | A |
+| Linhas removidas | 1 | 2 | A |
+| Linhas mudadas em arquivos que já existiam | 16 | 6 | B |
+| Maior mudança em um único arquivo (linhas) | 16 | 17 | A |
+| Tamanho do maior arquivo alterado (linhas) | 104 | 64 | B |
+
+Arquivos alterados no MVP A: `app/layout.tsx`
+
+Arquivos alterados no MVP B: `app/layout.tsx`, `components/organisms/AtalhosAdmin.tsx`, `components/organisms/Cabecalho.tsx`, `components/organisms/index.ts`, `lib/sites.ts`

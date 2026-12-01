@@ -103,6 +103,14 @@ const EXPERIMENTOS = [
     inicio: "a29396f9ab10bb7f7794ea16166e25bc98f1e3aa",
     fim: "6a7a67946af80c7195a8951ef228a59d7d527bc1",
   },
+  {
+    id: "atalhos-admin",
+    descricao: "E13 · Atalhos do administrador",
+    porte: "Pequeno",
+    branch: "evolucao/v4",
+    inicio: "9ccb3d2f716cbb4688ad65b625f8cf917a8f00f9",
+    fim: "c2bbd2da4ea3e370986e5f10841f731dee93da2e",
+  },
 ];
 
 // Traz os branches dos experimentos, se faltarem (ignorado quando já existem ou foram integrados).
