@@ -19,7 +19,7 @@ flowchart LR
 | MVP A | `src/app/api/assistente/` (2 rotas) + `src/app/Assistente.tsx` + chamadas após cada alteração |
 | MVP B | `src/features/assistente/` + `src/lib/ia/gemini.ts` (Adapter) |
 
-Modelos: `gemini-embedding-001` (vetores de 768 posições) e `gemini-flash-latest` (resposta; troque com `GEMINI_MODELO`).
+Modelos: `gemini-embedding-001` (vetores de 768 posições) e `gemini-3.6-flash` (resposta; troque com `GEMINI_MODELO`).
 
 ## Configurar
 1. Gere a chave gratuita em https://aistudio.google.com/apikey.

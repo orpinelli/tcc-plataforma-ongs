@@ -36,7 +36,7 @@ export async function gerarEmbeddings(textos: string[], uso: "documento" | "cons
 
 export async function gerarResposta(instrucoes: string, prompt: string) {
   const resposta = await obterCliente().models.generateContent({
-    model: process.env.GEMINI_MODELO || "gemini-flash-latest",
+    model: process.env.GEMINI_MODELO || "gemini-3.6-flash",
     contents: prompt,
     config: { systemInstruction: instrucoes, temperature: 0.2, maxOutputTokens: 400 },
   });
