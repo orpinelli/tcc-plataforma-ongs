@@ -57,7 +57,7 @@ export const RESPONSABILIDADES = [
   {
     tema: "Acesso ao banco",
     a: "Em cada página (page.tsx) e nos componentes de cliente Gerenciar*.tsx, BotaoDoar.tsx e FormEntidade.tsx, direto pelo navegador.",
-    b: "Somente em features/*/repositorio.ts, chamados por containers (leitura) e Server Actions (escrita).",
+    b: "Tabelas só em features/*/repositorio.ts (chamados por containers e Server Actions); login e sessão em features/auth/ e na rota /sair.",
   },
   {
     tema: "Validação dos formulários",
