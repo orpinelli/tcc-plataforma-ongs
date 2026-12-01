@@ -38,7 +38,7 @@ export async function gerarResposta(instrucoes: string, prompt: string) {
   const resposta = await obterCliente().models.generateContent({
     model: process.env.GEMINI_MODELO || "gemini-3.6-flash",
     contents: prompt,
-    config: { systemInstruction: instrucoes, temperature: 0.2, maxOutputTokens: 400 },
+    config: { systemInstruction: instrucoes, temperature: 0.2, maxOutputTokens: 2048 },
   });
   return resposta.text?.trim() ?? "";
 }

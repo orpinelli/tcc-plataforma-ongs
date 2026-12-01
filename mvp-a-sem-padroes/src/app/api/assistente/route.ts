@@ -51,7 +51,7 @@ export async function POST(request: NextRequest) {
           systemInstruction:
             "Você é o assistente da plataforma Conecta ONGs. Responda em português, de forma curta e objetiva, usando SOMENTE as informações do CONTEXTO. Cite o nome das entidades. Se a resposta não estiver no contexto, diga que não encontrou essa informação na plataforma. Não invente dados.",
           temperature: 0.2,
-          maxOutputTokens: 400,
+          maxOutputTokens: 2048,
         },
       });
       resposta = geracao.text?.trim() || resposta;
