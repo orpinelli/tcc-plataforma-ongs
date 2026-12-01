@@ -32,7 +32,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col">
         <Monitoramento />
         <header className="absolute inset-x-0 top-0 z-20">
-          <nav className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-[clamp(18px,2.6vw,40px)] gap-y-2 px-4 pt-9 text-[13.5px]">
+          <nav className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-[clamp(14px,1.6vw,28px)] gap-y-2 px-4 pt-9 text-[13.5px]">
             <Link href="/" className="mr-2 flex items-center gap-2 text-[15px] font-semibold tracking-tight text-tinta">
               <svg width="18" height="16" viewBox="0 0 20 18" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
                 <circle cx="7" cy="9" r="5.5" />
@@ -80,6 +80,20 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             )}
           </nav>
         </header>
+        {papel === "admin" && (
+          <nav
+            aria-label="Atalhos do administrador"
+            className="fixed bottom-4 left-4 z-40 flex items-center gap-3 rounded-full bg-tinta px-4 py-2 text-xs text-white shadow-lg"
+          >
+            <span className="text-white/60">Admin</span>
+            <a href={process.env.NEXT_PUBLIC_URL_MVP_B ?? "https://mvp-b-com-padroes.vercel.app"} className="font-medium hover:underline">
+              Ver MVP B ↗
+            </a>
+            <a href={process.env.NEXT_PUBLIC_URL_PAINEL ?? "https://painel-tcc-ruddy.vercel.app"} className="font-medium hover:underline">
+              Painel do TCC ↗
+            </a>
+          </nav>
+        )}
         <main className="w-full flex-1">{children}</main>
         <footer className="border-t border-borda py-8 text-center text-xs text-suave">
           Conecta ONGs · TCC MBA USP/Esalq · MVP A (sem padrões de projeto)

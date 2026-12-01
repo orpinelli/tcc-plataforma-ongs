@@ -30,7 +30,7 @@ function Marca() {
 export function Cabecalho({ usuario }: { usuario: UsuarioAtual | null }) {
   return (
     <header className="absolute inset-x-0 top-0 z-20">
-      <nav className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-[clamp(18px,2.6vw,40px)] gap-y-2 px-4 pt-9 text-[13.5px]">
+      <nav className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-[clamp(14px,1.6vw,28px)] gap-y-2 px-4 pt-9 text-[13.5px]">
         <Marca />
         {LINKS.map((l) => (
           <Link key={l.href} href={l.href} className={`${linkClasse} ${l.somenteDesktop ? "hidden md:inline" : ""}`}>

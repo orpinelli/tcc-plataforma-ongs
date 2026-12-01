@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { Monitoramento } from "@/monitoramento/Monitoramento";
-import { Cabecalho, Rodape } from "@/components/organisms";
+import { AtalhosAdmin, Cabecalho, Rodape } from "@/components/organisms";
 import { obterUsuarioAtual } from "@/features/auth/sessao";
 import { NotificacaoProvider } from "@/providers/NotificacaoProvider";
 
@@ -24,6 +24,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <Monitoramento />
         <NotificacaoProvider>
           <Cabecalho usuario={usuario} />
+          <AtalhosAdmin usuario={usuario} />
           <main className="w-full flex-1">{children}</main>
           <Rodape />
         </NotificacaoProvider>
