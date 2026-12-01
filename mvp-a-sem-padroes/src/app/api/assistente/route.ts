@@ -45,7 +45,7 @@ export async function POST(request: NextRequest) {
         contexto += "[" + (i + 1) + "] " + t.conteudo + "\n";
       });
       const geracao = await ia.models.generateContent({
-        model: process.env.GEMINI_MODELO || "gemini-flash-latest",
+        model: process.env.GEMINI_MODELO || "gemini-3.6-flash",
         contents: "CONTEXTO:\n" + contexto + "\nPERGUNTA: " + pergunta,
         config: {
           systemInstruction:
