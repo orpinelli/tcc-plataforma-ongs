@@ -22,3 +22,20 @@ body {
   border: 1px solid var(--border);
   border-radius: 8px;
 }
+
+/* Entrada suave dos itens do organograma e da linha do tempo (página Fluxos). */
+@keyframes surgir {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+  }
+}
