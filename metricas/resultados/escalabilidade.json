@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-11-30T12:58:15.201Z",
+  "geradoEm": "2026-12-01T03:31:43.211Z",
   "experimentos": [
     {
       "id": "voluntariado",
@@ -613,6 +613,44 @@
           "features/institucional/repositorio.ts",
           "hooks/useLocalizacaoUsuario.ts",
           "lib/geo.ts"
+        ]
+      }
+    },
+    {
+      "id": "atalhos-admin",
+      "descricao": "E13 · Atalhos do administrador",
+      "porte": "Pequeno",
+      "branch": "evolucao/v4",
+      "inicio": "9ccb3d2f716cbb4688ad65b625f8cf917a8f00f9",
+      "fim": "c2bbd2da4ea3e370986e5f10841f731dee93da2e",
+      "A": {
+        "arquivosAlterados": 1,
+        "arquivosNovos": 0,
+        "linhasEmArquivosExistentes": 16,
+        "maiorMudancaEmUmArquivo": 16,
+        "maiorArquivoTocado": 104,
+        "trechosAlterados": 2,
+        "linhasAdicionadas": 15,
+        "linhasRemovidas": 1,
+        "arquivos": [
+          "app/layout.tsx"
+        ]
+      },
+      "B": {
+        "arquivosAlterados": 5,
+        "arquivosNovos": 2,
+        "linhasEmArquivosExistentes": 6,
+        "maiorMudancaEmUmArquivo": 17,
+        "maiorArquivoTocado": 64,
+        "trechosAlterados": 6,
+        "linhasAdicionadas": 26,
+        "linhasRemovidas": 2,
+        "arquivos": [
+          "app/layout.tsx",
+          "components/organisms/AtalhosAdmin.tsx",
+          "components/organisms/Cabecalho.tsx",
+          "components/organisms/index.ts",
+          "lib/sites.ts"
         ]
       }
     }

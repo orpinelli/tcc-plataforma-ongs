@@ -16,3 +16,6 @@ Migração `20261211000000_logo.sql`: coluna `logo_url` e bucket `logos` (até 1
 ## Diferença de arquitetura
 - **A:** filtros, cálculo de distância e geolocalização ficam no mesmo componente da lista.
 - **B:** cálculo em `lib/geo.ts`, geolocalização no hook `useLocalizacaoUsuario`, regras de filtro em `useFiltroEntidades` e a interface em `FiltroLocalidade`.
+
+## E13 · Atalhos do administrador
+Logado como administrador, aparece no canto inferior esquerdo uma barra com links para o outro MVP e para o painel do TCC. Os endereços podem ser trocados pelas variáveis `NEXT_PUBLIC_URL_MVP_A`, `NEXT_PUBLIC_URL_MVP_B` e `NEXT_PUBLIC_URL_PAINEL`.

@@ -1,11 +1,11 @@
 {
-  "geradoEm": "2026-11-30T12:58:28.245Z",
+  "geradoEm": "2026-12-01T03:32:07.622Z",
   "mvps": {
     "A": {
       "nome": "MVP A (sem padrões)",
       "arquivos": 36,
-      "linhasCodigo": 2877,
-      "mediaLinhasArquivo": 79.9,
+      "linhasCodigo": 2891,
+      "mediaLinhasArquivo": 80.3,
       "maiorArquivo": 337,
       "maiorArquivoNome": "app/[slug]/page.tsx",
       "arquivosGrandes": 5,
@@ -28,7 +28,7 @@
         },
         {
           "caminho": "app/layout.tsx",
-          "linhas": 86
+          "linhas": 100
         },
         {
           "caminho": "app/page.tsx",
@@ -156,11 +156,11 @@
         }
       ],
       "funcoes": 201,
-      "ciclomaticaMedia": 2.81,
+      "ciclomaticaMedia": 2.83,
       "ciclomaticaMaxima": 42,
       "cognitivaMaxima": 38,
       "funcoesCognitivaAlta": 2,
-      "percentualDuplicado": 12.54,
+      "percentualDuplicado": 12.48,
       "blocosDuplicados": 39,
       "linhasDuplicadas": 388,
       "mediaDependencias": 1.14,
@@ -173,9 +173,9 @@
     },
     "B": {
       "nome": "MVP B (com padrões)",
-      "arquivos": 162,
-      "linhasCodigo": 3418,
-      "mediaLinhasArquivo": 21.1,
+      "arquivos": 164,
+      "linhasCodigo": 3439,
+      "mediaLinhasArquivo": 21,
       "maiorArquivo": 93,
       "maiorArquivoNome": "features/entidades/repositorio.ts",
       "arquivosGrandes": 0,
@@ -190,7 +190,7 @@
         },
         {
           "caminho": "app/layout.tsx",
-          "linhas": 31
+          "linhas": 32
         },
         {
           "caminho": "app/page.tsx",
@@ -215,6 +215,10 @@
         {
           "caminho": "lib/resultado.ts",
           "linhas": 24
+        },
+        {
+          "caminho": "lib/sites.ts",
+          "linhas": 4
         },
         {
           "caminho": "lib/texto.ts",
@@ -345,6 +349,10 @@
           "linhas": 9
         },
         {
+          "caminho": "components/organisms/AtalhosAdmin.tsx",
+          "linhas": 15
+        },
+        {
           "caminho": "components/organisms/Cabecalho.tsx",
           "linhas": 59
         },
@@ -358,7 +366,7 @@
         },
         {
           "caminho": "components/organisms/index.ts",
-          "linhas": 4
+          "linhas": 5
         },
         {
           "caminho": "components/templates/ModeloPagina.tsx",
@@ -829,15 +837,15 @@
           "linhas": 12
         }
       ],
-      "funcoes": 420,
+      "funcoes": 422,
       "ciclomaticaMedia": 1.74,
       "ciclomaticaMaxima": 15,
       "cognitivaMaxima": 9,
       "funcoesCognitivaAlta": 0,
-      "percentualDuplicado": 0.89,
+      "percentualDuplicado": 0.88,
       "blocosDuplicados": 5,
       "linhasDuplicadas": 34,
-      "mediaDependencias": 2.68,
+      "mediaDependencias": 2.66,
       "maiorDependencias": 21,
       "dependenciasCirculares": 0,
       "arquivosAcessamBanco": 12,
@@ -847,7 +855,7 @@
     }
   },
   "escalabilidade": {
-    "geradoEm": "2026-11-30T12:58:15.201Z",
+    "geradoEm": "2026-12-01T03:31:43.211Z",
     "experimentos": [
       {
         "id": "voluntariado",
@@ -1463,6 +1471,44 @@
             "lib/geo.ts"
           ]
         }
+      },
+      {
+        "id": "atalhos-admin",
+        "descricao": "E13 · Atalhos do administrador",
+        "porte": "Pequeno",
+        "branch": "evolucao/v4",
+        "inicio": "9ccb3d2f716cbb4688ad65b625f8cf917a8f00f9",
+        "fim": "c2bbd2da4ea3e370986e5f10841f731dee93da2e",
+        "A": {
+          "arquivosAlterados": 1,
+          "arquivosNovos": 0,
+          "linhasEmArquivosExistentes": 16,
+          "maiorMudancaEmUmArquivo": 16,
+          "maiorArquivoTocado": 104,
+          "trechosAlterados": 2,
+          "linhasAdicionadas": 15,
+          "linhasRemovidas": 1,
+          "arquivos": [
+            "app/layout.tsx"
+          ]
+        },
+        "B": {
+          "arquivosAlterados": 5,
+          "arquivosNovos": 2,
+          "linhasEmArquivosExistentes": 6,
+          "maiorMudancaEmUmArquivo": 17,
+          "maiorArquivoTocado": 64,
+          "trechosAlterados": 6,
+          "linhasAdicionadas": 26,
+          "linhasRemovidas": 2,
+          "arquivos": [
+            "app/layout.tsx",
+            "components/organisms/AtalhosAdmin.tsx",
+            "components/organisms/Cabecalho.tsx",
+            "components/organisms/index.ts",
+            "lib/sites.ts"
+          ]
+        }
       }
     ]
   },
@@ -1749,6 +1795,32 @@
         "ciclomaticaMaxima": 15,
         "cognitivaMaxima": 9,
         "percentualDuplicado": 0.89,
+        "arquivosAcessamBanco": 12,
+        "componentesReutilizados": 22
+      }
+    },
+    {
+      "rotulo": "E13",
+      "sha": "c2bbd2da4ea3e370986e5f10841f731dee93da2e",
+      "A": {
+        "arquivos": 36,
+        "linhasCodigo": 2891,
+        "mediaLinhasArquivo": 80.3,
+        "maiorArquivo": 337,
+        "ciclomaticaMaxima": 42,
+        "cognitivaMaxima": 38,
+        "percentualDuplicado": 12.48,
+        "arquivosAcessamBanco": 26,
+        "componentesReutilizados": 0
+      },
+      "B": {
+        "arquivos": 164,
+        "linhasCodigo": 3439,
+        "mediaLinhasArquivo": 21,
+        "maiorArquivo": 93,
+        "ciclomaticaMaxima": 15,
+        "cognitivaMaxima": 9,
+        "percentualDuplicado": 0.88,
         "arquivosAcessamBanco": 12,
         "componentesReutilizados": 22
       }
