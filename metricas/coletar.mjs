@@ -160,11 +160,17 @@ function medirAcoplamento(arquivos, src) {
   const grafo = new Map();
   let acessamBanco = 0;
   const reais = arquivos.filter((a) => !ehBarril(a));
+  const banco = new Set();
+  const cliente = new Set();
   for (const arquivo of reais) {
     const codigo = fs.readFileSync(arquivo, "utf8");
     // Acesso direto ao banco: arquivo (fora de lib/supabase) que chama .from("tabela") ou supabase.auth.
     const ehClienteSupabase = /lib[\\/]supabase[\\/]/.test(arquivo) || /[\\/]proxy\.ts$/.test(arquivo);
-    if (!ehClienteSupabase && /\.from\(["']\w+["']\)|supabase\.auth\./.test(codigo)) acessamBanco++;
+    if (!ehClienteSupabase && /\.from\(["']\w+["']\)|supabase\.auth\./.test(codigo)) {
+      acessamBanco++;
+      banco.add(arquivo);
+    }
+    if (/^\s*["']use client["']/.test(codigo)) cliente.add(arquivo);
     grafo.set(arquivo, dependencias(arquivo, src));
   }
 
@@ -196,6 +202,14 @@ function medirAcoplamento(arquivos, src) {
     componentesReutilizados: reutilizados.length,
     maiorReuso: usadoPor.get(maisUsado) ?? 0,
     maiorReusoNome: path.relative(src, maisUsado),
+    // Detalhe por arquivo, usado na página "Arquitetura" do painel.
+    detalhesArquivos: reais.map((a) => ({
+      caminho: path.relative(src, a).split(path.sep).join("/"),
+      dependencias: grafo.get(a)?.size ?? 0,
+      usadoPor: usadoPor.get(a) ?? 0,
+      acessaBanco: banco.has(a),
+      cliente: cliente.has(a),
+    })),
   };
 }
 

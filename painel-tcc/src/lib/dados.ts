@@ -4,8 +4,9 @@ export type Mvp = "A" | "B";
 export const NOMES: Record<Mvp, string> = { A: "MVP A — sem padrões", B: "MVP B — com padrões" };
 export const CORES: Record<Mvp, string> = { A: "var(--serie-a)", B: "var(--serie-b)" };
 
-type Arquivo = { caminho: string; linhas: number };
-export type MetricasMvp = Record<string, number | string> & { listaArquivos: Arquivo[] };
+export type Arquivo = { caminho: string; linhas: number };
+export type DetalheArquivo = { caminho: string; dependencias: number; usadoPor: number; acessaBanco: boolean; cliente: boolean };
+export type MetricasMvp = Record<string, number | string> & { listaArquivos: Arquivo[]; detalhesArquivos?: DetalheArquivo[] };
 export type Experimento = {
   id: string;
   descricao: string;

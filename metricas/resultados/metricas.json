@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-01T03:32:07.622Z",
+  "geradoEm": "2026-12-01T04:41:59.502Z",
   "mvps": {
     "A": {
       "nome": "MVP A (sem padrões)",
@@ -169,7 +169,261 @@
       "arquivosAcessamBanco": 26,
       "componentesReutilizados": 0,
       "maiorReuso": 16,
-      "maiorReusoNome": "lib/supabase/server.ts"
+      "maiorReusoNome": "lib/supabase/server.ts",
+      "detalhesArquivos": [
+        {
+          "caminho": "proxy.ts",
+          "dependencias": 0,
+          "usadoPor": 0,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "app/Assistente.tsx",
+          "dependencias": 0,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": true
+        },
+        {
+          "caminho": "app/ListaEntidades.tsx",
+          "dependencias": 0,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": true
+        },
+        {
+          "caminho": "app/error.tsx",
+          "dependencias": 0,
+          "usadoPor": 0,
+          "acessaBanco": false,
+          "cliente": true
+        },
+        {
+          "caminho": "app/layout.tsx",
+          "dependencias": 2,
+          "usadoPor": 0,
+          "acessaBanco": true,
+          "cliente": false
+        },
+        {
+          "caminho": "app/page.tsx",
+          "dependencias": 2,
+          "usadoPor": 0,
+          "acessaBanco": true,
+          "cliente": false
+        },
+        {
+          "caminho": "app/[slug]/BotaoDoar.tsx",
+          "dependencias": 1,
+          "usadoPor": 1,
+          "acessaBanco": true,
+          "cliente": true
+        },
+        {
+          "caminho": "app/[slug]/BotaoSeguir.tsx",
+          "dependencias": 0,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": true
+        },
+        {
+          "caminho": "app/[slug]/Galeria.tsx",
+          "dependencias": 0,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": true
+        },
+        {
+          "caminho": "app/[slug]/page.tsx",
+          "dependencias": 4,
+          "usadoPor": 0,
+          "acessaBanco": true,
+          "cliente": false
+        },
+        {
+          "caminho": "app/admin/BotoesStatus.tsx",
+          "dependencias": 1,
+          "usadoPor": 1,
+          "acessaBanco": true,
+          "cliente": true
+        },
+        {
+          "caminho": "app/admin/page.tsx",
+          "dependencias": 2,
+          "usadoPor": 0,
+          "acessaBanco": true,
+          "cliente": false
+        },
+        {
+          "caminho": "app/cadastrar/page.tsx",
+          "dependencias": 1,
+          "usadoPor": 0,
+          "acessaBanco": true,
+          "cliente": true
+        },
+        {
+          "caminho": "app/entidades/page.tsx",
+          "dependencias": 3,
+          "usadoPor": 0,
+          "acessaBanco": true,
+          "cliente": false
+        },
+        {
+          "caminho": "app/entrar/page.tsx",
+          "dependencias": 1,
+          "usadoPor": 0,
+          "acessaBanco": true,
+          "cliente": true
+        },
+        {
+          "caminho": "app/novidades/page.tsx",
+          "dependencias": 1,
+          "usadoPor": 0,
+          "acessaBanco": true,
+          "cliente": false
+        },
+        {
+          "caminho": "app/painel/FormEntidade.tsx",
+          "dependencias": 1,
+          "usadoPor": 2,
+          "acessaBanco": true,
+          "cliente": true
+        },
+        {
+          "caminho": "app/painel/layout.tsx",
+          "dependencias": 0,
+          "usadoPor": 0,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "app/painel/page.tsx",
+          "dependencias": 2,
+          "usadoPor": 0,
+          "acessaBanco": true,
+          "cliente": false
+        },
+        {
+          "caminho": "app/sair/route.ts",
+          "dependencias": 1,
+          "usadoPor": 0,
+          "acessaBanco": true,
+          "cliente": false
+        },
+        {
+          "caminho": "app/seguindo/page.tsx",
+          "dependencias": 0,
+          "usadoPor": 0,
+          "acessaBanco": false,
+          "cliente": true
+        },
+        {
+          "caminho": "lib/supabase/client.ts",
+          "dependencias": 0,
+          "usadoPor": 10,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "lib/supabase/server.ts",
+          "dependencias": 0,
+          "usadoPor": 16,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "app/api/assistente/route.ts",
+          "dependencias": 1,
+          "usadoPor": 0,
+          "acessaBanco": true,
+          "cliente": false
+        },
+        {
+          "caminho": "app/painel/campanhas/GerenciarCampanhas.tsx",
+          "dependencias": 1,
+          "usadoPor": 1,
+          "acessaBanco": true,
+          "cliente": true
+        },
+        {
+          "caminho": "app/painel/campanhas/page.tsx",
+          "dependencias": 2,
+          "usadoPor": 0,
+          "acessaBanco": true,
+          "cliente": false
+        },
+        {
+          "caminho": "app/painel/galeria/GerenciarGaleria.tsx",
+          "dependencias": 1,
+          "usadoPor": 1,
+          "acessaBanco": true,
+          "cliente": true
+        },
+        {
+          "caminho": "app/painel/galeria/page.tsx",
+          "dependencias": 2,
+          "usadoPor": 0,
+          "acessaBanco": true,
+          "cliente": false
+        },
+        {
+          "caminho": "app/painel/necessidades/GerenciarNecessidades.tsx",
+          "dependencias": 1,
+          "usadoPor": 1,
+          "acessaBanco": true,
+          "cliente": true
+        },
+        {
+          "caminho": "app/painel/necessidades/page.tsx",
+          "dependencias": 2,
+          "usadoPor": 0,
+          "acessaBanco": true,
+          "cliente": false
+        },
+        {
+          "caminho": "app/painel/novidades/GerenciarNovidades.tsx",
+          "dependencias": 1,
+          "usadoPor": 1,
+          "acessaBanco": true,
+          "cliente": true
+        },
+        {
+          "caminho": "app/painel/novidades/page.tsx",
+          "dependencias": 2,
+          "usadoPor": 0,
+          "acessaBanco": true,
+          "cliente": false
+        },
+        {
+          "caminho": "app/painel/perfil/page.tsx",
+          "dependencias": 2,
+          "usadoPor": 0,
+          "acessaBanco": true,
+          "cliente": false
+        },
+        {
+          "caminho": "app/painel/prestacao-contas/GerenciarPrestacoes.tsx",
+          "dependencias": 1,
+          "usadoPor": 1,
+          "acessaBanco": true,
+          "cliente": true
+        },
+        {
+          "caminho": "app/painel/prestacao-contas/page.tsx",
+          "dependencias": 2,
+          "usadoPor": 0,
+          "acessaBanco": true,
+          "cliente": false
+        },
+        {
+          "caminho": "app/api/assistente/indexar/route.ts",
+          "dependencias": 1,
+          "usadoPor": 0,
+          "acessaBanco": true,
+          "cliente": false
+        }
+      ]
     },
     "B": {
       "nome": "MVP B (com padrões)",
@@ -851,7 +1105,1129 @@
       "arquivosAcessamBanco": 12,
       "componentesReutilizados": 22,
       "maiorReuso": 19,
-      "maiorReusoNome": "lib/formatadores.ts"
+      "maiorReusoNome": "lib/formatadores.ts",
+      "detalhesArquivos": [
+        {
+          "caminho": "proxy.ts",
+          "dependencias": 0,
+          "usadoPor": 0,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "app/error.tsx",
+          "dependencias": 0,
+          "usadoPor": 0,
+          "acessaBanco": false,
+          "cliente": true
+        },
+        {
+          "caminho": "app/layout.tsx",
+          "dependencias": 6,
+          "usadoPor": 0,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "app/page.tsx",
+          "dependencias": 1,
+          "usadoPor": 0,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "hooks/useAcaoFormulario.ts",
+          "dependencias": 2,
+          "usadoPor": 10,
+          "acessaBanco": false,
+          "cliente": true
+        },
+        {
+          "caminho": "hooks/useLocalizacaoUsuario.ts",
+          "dependencias": 1,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": true
+        },
+        {
+          "caminho": "lib/formatadores.ts",
+          "dependencias": 0,
+          "usadoPor": 19,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "lib/geo.ts",
+          "dependencias": 0,
+          "usadoPor": 3,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "lib/resultado.ts",
+          "dependencias": 0,
+          "usadoPor": 11,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "lib/sites.ts",
+          "dependencias": 0,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "lib/texto.ts",
+          "dependencias": 0,
+          "usadoPor": 3,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "providers/NotificacaoProvider.tsx",
+          "dependencias": 0,
+          "usadoPor": 3,
+          "acessaBanco": false,
+          "cliente": true
+        },
+        {
+          "caminho": "app/[slug]/page.tsx",
+          "dependencias": 1,
+          "usadoPor": 0,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "app/admin/page.tsx",
+          "dependencias": 2,
+          "usadoPor": 0,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "app/cadastrar/page.tsx",
+          "dependencias": 1,
+          "usadoPor": 0,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "app/entidades/page.tsx",
+          "dependencias": 3,
+          "usadoPor": 0,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "app/entrar/page.tsx",
+          "dependencias": 1,
+          "usadoPor": 0,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "app/novidades/page.tsx",
+          "dependencias": 2,
+          "usadoPor": 0,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "app/painel/layout.tsx",
+          "dependencias": 2,
+          "usadoPor": 0,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "app/painel/page.tsx",
+          "dependencias": 1,
+          "usadoPor": 0,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "app/sair/route.ts",
+          "dependencias": 1,
+          "usadoPor": 0,
+          "acessaBanco": true,
+          "cliente": false
+        },
+        {
+          "caminho": "app/seguindo/page.tsx",
+          "dependencias": 2,
+          "usadoPor": 0,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "components/atoms/Alerta.tsx",
+          "dependencias": 0,
+          "usadoPor": 10,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "components/atoms/Avatar.tsx",
+          "dependencias": 1,
+          "usadoPor": 4,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "components/atoms/BarraProgresso.tsx",
+          "dependencias": 0,
+          "usadoPor": 2,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "components/atoms/Botao.tsx",
+          "dependencias": 0,
+          "usadoPor": 18,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "components/atoms/Campo.tsx",
+          "dependencias": 1,
+          "usadoPor": 13,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "components/atoms/Rotulo.tsx",
+          "dependencias": 0,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "components/atoms/Selo.tsx",
+          "dependencias": 0,
+          "usadoPor": 9,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "components/atoms/Titulo.tsx",
+          "dependencias": 0,
+          "usadoPor": 3,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "components/atoms/estilos.ts",
+          "dependencias": 0,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "components/molecules/BarraBusca.tsx",
+          "dependencias": 1,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "components/molecules/BotaoConfirmar.tsx",
+          "dependencias": 3,
+          "usadoPor": 6,
+          "acessaBanco": false,
+          "cliente": true
+        },
+        {
+          "caminho": "components/molecules/CampoFormulario.tsx",
+          "dependencias": 1,
+          "usadoPor": 9,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "components/molecules/Cartao.tsx",
+          "dependencias": 0,
+          "usadoPor": 16,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "components/molecules/CartaoIndicador.tsx",
+          "dependencias": 1,
+          "usadoPor": 2,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "components/molecules/EstadoVazio.tsx",
+          "dependencias": 0,
+          "usadoPor": 8,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "components/molecules/Graficos.tsx",
+          "dependencias": 1,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "components/molecules/Modal.tsx",
+          "dependencias": 0,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": true
+        },
+        {
+          "caminho": "components/molecules/Tabela.tsx",
+          "dependencias": 0,
+          "usadoPor": 2,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "components/organisms/AtalhosAdmin.tsx",
+          "dependencias": 2,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "components/organisms/Cabecalho.tsx",
+          "dependencias": 2,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "components/organisms/MenuPainel.tsx",
+          "dependencias": 0,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "components/organisms/Rodape.tsx",
+          "dependencias": 0,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "components/templates/ModeloPagina.tsx",
+          "dependencias": 1,
+          "usadoPor": 19,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/admin/actions.ts",
+          "dependencias": 6,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/assistente/actions.ts",
+          "dependencias": 7,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/assistente/documentos.ts",
+          "dependencias": 6,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/assistente/indexador.ts",
+          "dependencias": 6,
+          "usadoPor": 4,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/assistente/modelo.ts",
+          "dependencias": 0,
+          "usadoPor": 5,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/assistente/prompt.ts",
+          "dependencias": 1,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/assistente/repositorio.ts",
+          "dependencias": 1,
+          "usadoPor": 2,
+          "acessaBanco": true,
+          "cliente": false
+        },
+        {
+          "caminho": "features/assistente/schemas.ts",
+          "dependencias": 0,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/auth/actions.ts",
+          "dependencias": 3,
+          "usadoPor": 2,
+          "acessaBanco": true,
+          "cliente": false
+        },
+        {
+          "caminho": "features/auth/schemas.ts",
+          "dependencias": 0,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/auth/sessao.ts",
+          "dependencias": 1,
+          "usadoPor": 8,
+          "acessaBanco": true,
+          "cliente": false
+        },
+        {
+          "caminho": "features/campanhas/actions.ts",
+          "dependencias": 4,
+          "usadoPor": 2,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/campanhas/modelo.ts",
+          "dependencias": 1,
+          "usadoPor": 4,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/campanhas/repositorio.ts",
+          "dependencias": 2,
+          "usadoPor": 3,
+          "acessaBanco": true,
+          "cliente": false
+        },
+        {
+          "caminho": "features/campanhas/schemas.ts",
+          "dependencias": 1,
+          "usadoPor": 2,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/doacoes/actions.ts",
+          "dependencias": 4,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/doacoes/modelo.ts",
+          "dependencias": 0,
+          "usadoPor": 5,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/doacoes/repositorio.ts",
+          "dependencias": 1,
+          "usadoPor": 1,
+          "acessaBanco": true,
+          "cliente": false
+        },
+        {
+          "caminho": "features/doacoes/schemas.ts",
+          "dependencias": 0,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/entidades/acesso.ts",
+          "dependencias": 3,
+          "usadoPor": 11,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/entidades/actions.ts",
+          "dependencias": 6,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/entidades/contato.ts",
+          "dependencias": 1,
+          "usadoPor": 2,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/entidades/modelo.ts",
+          "dependencias": 1,
+          "usadoPor": 16,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/entidades/repositorio.ts",
+          "dependencias": 2,
+          "usadoPor": 8,
+          "acessaBanco": true,
+          "cliente": false
+        },
+        {
+          "caminho": "features/entidades/schemas.ts",
+          "dependencias": 0,
+          "usadoPor": 2,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/galeria/actions.ts",
+          "dependencias": 4,
+          "usadoPor": 2,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/galeria/modelo.ts",
+          "dependencias": 0,
+          "usadoPor": 5,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/galeria/repositorio.ts",
+          "dependencias": 2,
+          "usadoPor": 3,
+          "acessaBanco": true,
+          "cliente": false
+        },
+        {
+          "caminho": "features/galeria/schemas.ts",
+          "dependencias": 1,
+          "usadoPor": 2,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/institucional/modelo.ts",
+          "dependencias": 1,
+          "usadoPor": 3,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/institucional/repositorio.ts",
+          "dependencias": 2,
+          "usadoPor": 1,
+          "acessaBanco": true,
+          "cliente": false
+        },
+        {
+          "caminho": "features/necessidades/actions.ts",
+          "dependencias": 7,
+          "usadoPor": 2,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/necessidades/modelo.ts",
+          "dependencias": 1,
+          "usadoPor": 6,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/necessidades/repositorio.ts",
+          "dependencias": 2,
+          "usadoPor": 5,
+          "acessaBanco": true,
+          "cliente": false
+        },
+        {
+          "caminho": "features/necessidades/schemas.ts",
+          "dependencias": 1,
+          "usadoPor": 2,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/necessidades/tipos.ts",
+          "dependencias": 2,
+          "usadoPor": 7,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/novidades/actions.ts",
+          "dependencias": 4,
+          "usadoPor": 2,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/novidades/modelo.ts",
+          "dependencias": 0,
+          "usadoPor": 3,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/novidades/repositorio.ts",
+          "dependencias": 2,
+          "usadoPor": 4,
+          "acessaBanco": true,
+          "cliente": false
+        },
+        {
+          "caminho": "features/novidades/schemas.ts",
+          "dependencias": 0,
+          "usadoPor": 2,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/prestacao-contas/actions.ts",
+          "dependencias": 5,
+          "usadoPor": 2,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/prestacao-contas/graficos.ts",
+          "dependencias": 1,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/prestacao-contas/modelo.ts",
+          "dependencias": 0,
+          "usadoPor": 7,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/prestacao-contas/repositorio.ts",
+          "dependencias": 2,
+          "usadoPor": 5,
+          "acessaBanco": true,
+          "cliente": false
+        },
+        {
+          "caminho": "features/prestacao-contas/schemas.ts",
+          "dependencias": 1,
+          "usadoPor": 2,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/seguir/armazenamento.ts",
+          "dependencias": 0,
+          "usadoPor": 2,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "lib/ia/gemini.ts",
+          "dependencias": 0,
+          "usadoPor": 2,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "lib/supabase/client.ts",
+          "dependencias": 0,
+          "usadoPor": 0,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "lib/supabase/server.ts",
+          "dependencias": 0,
+          "usadoPor": 14,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "app/painel/campanhas/page.tsx",
+          "dependencias": 2,
+          "usadoPor": 0,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "app/painel/galeria/page.tsx",
+          "dependencias": 2,
+          "usadoPor": 0,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "app/painel/necessidades/page.tsx",
+          "dependencias": 2,
+          "usadoPor": 0,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "app/painel/novidades/page.tsx",
+          "dependencias": 2,
+          "usadoPor": 0,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "app/painel/perfil/page.tsx",
+          "dependencias": 1,
+          "usadoPor": 0,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "app/painel/prestacao-contas/page.tsx",
+          "dependencias": 2,
+          "usadoPor": 0,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/admin/components/TabelaEntidadesAdmin.tsx",
+          "dependencias": 6,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/admin/containers/PainelAdminContainer.tsx",
+          "dependencias": 7,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/assistente/components/Assistente.tsx",
+          "dependencias": 6,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": true
+        },
+        {
+          "caminho": "features/assistente/components/RespostaAssistente.tsx",
+          "dependencias": 1,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/auth/components/FormCadastro.tsx",
+          "dependencias": 7,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": true
+        },
+        {
+          "caminho": "features/auth/components/FormLogin.tsx",
+          "dependencias": 7,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": true
+        },
+        {
+          "caminho": "features/campanhas/components/CartaoCampanha.tsx",
+          "dependencias": 5,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/campanhas/components/FormCampanha.tsx",
+          "dependencias": 7,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": true
+        },
+        {
+          "caminho": "features/campanhas/components/ListaCampanhas.tsx",
+          "dependencias": 3,
+          "usadoPor": 2,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/campanhas/containers/GestaoCampanhasContainer.tsx",
+          "dependencias": 7,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/doacoes/components/BotaoDoar.tsx",
+          "dependencias": 7,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": true
+        },
+        {
+          "caminho": "features/doacoes/components/EtapaCartao.tsx",
+          "dependencias": 3,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/doacoes/components/EtapaConcluida.tsx",
+          "dependencias": 3,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/doacoes/components/EtapaEscolha.tsx",
+          "dependencias": 1,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/doacoes/components/EtapaPix.tsx",
+          "dependencias": 1,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/doacoes/components/RodapeEtapa.tsx",
+          "dependencias": 2,
+          "usadoPor": 2,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/doacoes/hooks/useFluxoDoacao.ts",
+          "dependencias": 2,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": true
+        },
+        {
+          "caminho": "features/entidades/components/CabecalhoEntidade.tsx",
+          "dependencias": 5,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/entidades/components/CartaoEntidade.tsx",
+          "dependencias": 5,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/entidades/components/ContatoEntidade.tsx",
+          "dependencias": 3,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/entidades/components/FiltroLocalidade.tsx",
+          "dependencias": 2,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/entidades/components/FormEntidade.tsx",
+          "dependencias": 10,
+          "usadoPor": 2,
+          "acessaBanco": false,
+          "cliente": true
+        },
+        {
+          "caminho": "features/entidades/components/ListaEntidades.tsx",
+          "dependencias": 9,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": true
+        },
+        {
+          "caminho": "features/entidades/components/MapaEntidade.tsx",
+          "dependencias": 2,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/entidades/components/SeloStatusEntidade.tsx",
+          "dependencias": 2,
+          "usadoPor": 2,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/entidades/components/SobreEntidade.tsx",
+          "dependencias": 2,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/entidades/containers/ListaEntidadesContainer.tsx",
+          "dependencias": 3,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/entidades/containers/PaginaEntidadeContainer.tsx",
+          "dependencias": 21,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/entidades/containers/PerfilEntidadeContainer.tsx",
+          "dependencias": 3,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/entidades/containers/ResumoPainelContainer.tsx",
+          "dependencias": 10,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/entidades/hooks/useFiltroEntidades.ts",
+          "dependencias": 3,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": true
+        },
+        {
+          "caminho": "features/galeria/components/FormFoto.tsx",
+          "dependencias": 8,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": true
+        },
+        {
+          "caminho": "features/galeria/components/Galeria.tsx",
+          "dependencias": 1,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": true
+        },
+        {
+          "caminho": "features/galeria/components/GradeFotosGestao.tsx",
+          "dependencias": 4,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/galeria/containers/GestaoGaleriaContainer.tsx",
+          "dependencias": 5,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/institucional/components/ChamadaOng.tsx",
+          "dependencias": 1,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/institucional/components/ComoFunciona.tsx",
+          "dependencias": 2,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/institucional/components/Destaques.tsx",
+          "dependencias": 4,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/institucional/components/Hero.tsx",
+          "dependencias": 4,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/institucional/components/Transparencia.tsx",
+          "dependencias": 2,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/institucional/components/estilos.ts",
+          "dependencias": 0,
+          "usadoPor": 5,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/institucional/containers/PaginaInicialContainer.tsx",
+          "dependencias": 7,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/necessidades/components/CartaoNecessidade.tsx",
+          "dependencias": 6,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/necessidades/components/FormNecessidade.tsx",
+          "dependencias": 8,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": true
+        },
+        {
+          "caminho": "features/necessidades/components/ItemGestaoNecessidade.tsx",
+          "dependencias": 10,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": true
+        },
+        {
+          "caminho": "features/necessidades/components/ListaNecessidades.tsx",
+          "dependencias": 3,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/necessidades/components/SeloTipoNecessidade.tsx",
+          "dependencias": 2,
+          "usadoPor": 2,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/necessidades/containers/GestaoNecessidadesContainer.tsx",
+          "dependencias": 6,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/novidades/components/CartaoNovidade.tsx",
+          "dependencias": 2,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/novidades/components/FormNovidade.tsx",
+          "dependencias": 7,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": true
+        },
+        {
+          "caminho": "features/novidades/components/ListaNovidades.tsx",
+          "dependencias": 3,
+          "usadoPor": 3,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/novidades/containers/GestaoNovidadesContainer.tsx",
+          "dependencias": 7,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/novidades/containers/MuralContainer.tsx",
+          "dependencias": 3,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/prestacao-contas/components/FormPrestacao.tsx",
+          "dependencias": 8,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": true
+        },
+        {
+          "caminho": "features/prestacao-contas/components/GraficosTransparencia.tsx",
+          "dependencias": 3,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/prestacao-contas/components/TabelaPrestacoes.tsx",
+          "dependencias": 4,
+          "usadoPor": 2,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/prestacao-contas/containers/GestaoPrestacoesContainer.tsx",
+          "dependencias": 7,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": false
+        },
+        {
+          "caminho": "features/seguir/components/BotaoSeguir.tsx",
+          "dependencias": 3,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": true
+        },
+        {
+          "caminho": "features/seguir/components/ListaSeguindo.tsx",
+          "dependencias": 4,
+          "usadoPor": 1,
+          "acessaBanco": false,
+          "cliente": true
+        },
+        {
+          "caminho": "features/seguir/hooks/useSeguindo.ts",
+          "dependencias": 1,
+          "usadoPor": 2,
+          "acessaBanco": false,
+          "cliente": true
+        }
+      ]
     }
   },
   "escalabilidade": {

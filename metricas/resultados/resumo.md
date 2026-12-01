@@ -1,6 +1,6 @@
 # Resumo das métricas
 
-Gerado em 01/12/2026, 00:32:07. Comando: `npm run metricas`.
+Gerado em 01/12/2026, 01:41:59. Comando: `npm run metricas`.
 
 | Grupo | Métrica | MVP A (sem padrões) | MVP B (com padrões) | Melhor |
 | --- | --- | ---: | ---: | :---: |
