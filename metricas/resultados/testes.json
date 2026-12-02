@@ -1,0 +1,21 @@
+{
+  "geradoEm": "2026-12-01T22:51:08.123Z",
+  "mvps": {
+    "A": {
+      "arquivosDeTeste": 1,
+      "testes": 1,
+      "aprovados": 1,
+      "linhasDeTeste": 26,
+      "modulosSubstituidos": 1,
+      "coberturaLinhasPct": 2.4
+    },
+    "B": {
+      "arquivosDeTeste": 2,
+      "testes": 14,
+      "aprovados": 14,
+      "linhasDeTeste": 105,
+      "modulosSubstituidos": 1,
+      "coberturaLinhasPct": 10.37
+    }
+  }
+}

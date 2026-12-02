@@ -1,0 +1,83 @@
+[
+  {
+    "pergunta": "Onde posso ajudar com castração de animais de rua em Florianópolis?",
+    "esperado": "patinhas-de-floripa"
+  },
+  {
+    "pergunta": "Qual entidade oferece aulas gratuitas de música e orquestra jovem?",
+    "esperado": "musica-para-todos"
+  },
+  {
+    "pergunta": "Existe alguma ONG que apoia a população em situação de rua em São Paulo?",
+    "esperado": "abraco-solidario"
+  },
+  {
+    "pergunta": "Quem faz plantio de mudas nativas e educação ambiental em Brasília?",
+    "esperado": "rede-verde-cerrado"
+  },
+  {
+    "pergunta": "Qual ONG oferece reforço escolar e alfabetização de adultos em Salvador?",
+    "esperado": "instituto-aprender-juntos"
+  },
+  {
+    "pergunta": "Procuro uma casa de longa permanência para idosos em Belo Horizonte.",
+    "esperado": "lar-bem-viver"
+  },
+  {
+    "pergunta": "Qual instituição acolhe e capacita mulheres em Porto Alegre?",
+    "esperado": "casa-acolher-mulheres"
+  },
+  {
+    "pergunta": "Tem algum projeto de futebol para crianças no Rio de Janeiro?",
+    "esperado": "projeto-bola-na-rede"
+  },
+  {
+    "pergunta": "Quem oferece fisioterapia para pessoas com deficiência em Fortaleza?",
+    "esperado": "associacao-incluir"
+  },
+  {
+    "pergunta": "Qual ONG ensina dança e artesanato maranhense?",
+    "esperado": "ponto-de-cultura-raizes"
+  },
+  {
+    "pergunta": "Qual banco de alimentos repassa doações para 40 entidades da região?",
+    "esperado": "banco-de-alimentos-vale"
+  },
+  {
+    "pergunta": "Quem faz mutirões de saúde em bairros periféricos de Belém?",
+    "esperado": "saude-em-movimento"
+  },
+  {
+    "pergunta": "Onde há um clube de leitura aberto em Campinas?",
+    "esperado": "biblioteca-comunitaria-ler-mais"
+  },
+  {
+    "pergunta": "Qual projeto faz coleta seletiva gerando renda para catadores?",
+    "esperado": "recicla-bairro"
+  },
+  {
+    "pergunta": "Onde há um centro-dia com atividades para idosos em Natal?",
+    "esperado": "amparo-idosos-natal"
+  },
+  {
+    "pergunta": "Qual abrigo resgata cães e gatos abandonados em Curitiba?",
+    "esperado": "abrigo-quatro-patas"
+  },
+  {
+    "pergunta": "Qual é a capital da Austrália?",
+    "esperado": null
+  },
+  {
+    "pergunta": "Como faço para declarar o imposto de renda?",
+    "esperado": null
+  },
+  {
+    "pergunta": "Qual ONG cuida de tartarugas marinhas em Fernando de Noronha?",
+    "esperado": null
+  },
+  {
+    "pergunta": "Qual ONG faz reformas emergenciais em moradias precárias em Manaus?",
+    "esperado": null,
+    "observacao": "ONG cadastrada, mas ainda pendente de aprovação: não pode aparecer"
+  }
+]

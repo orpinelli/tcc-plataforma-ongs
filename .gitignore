@@ -14,3 +14,8 @@ metricas/resultados/tmp/
 .scannerwork/
 .DS_Store
 npm-debug.log*
+
+# Testes
+coverage/
+test-results/
+playwright-report/

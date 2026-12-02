@@ -8,12 +8,21 @@
   ],
   "devDependencies": {
     "@google/genai": "^3.6.1",
+    "@playwright/test": "^1.63.0",
     "@supabase/supabase-js": "^2.119.2",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.13",
+    "@vitejs/plugin-react": "^6.3.0",
+    "@vitest/coverage-v8": "^5.1.2",
     "concurrently": "^10.0.7",
     "eslint-plugin-sonarjs": "^4.2.3",
     "jscpd": "^5.4.3",
+    "jsdom": "^31.0.1",
     "supabase": "^3.4.0",
-    "typescript-eslint": "^8.74.0"
+    "typescript-eslint": "^8.74.0",
+    "vite-tsconfig-paths": "^6.1.1",
+    "vitest": "^5.1.2"
   },
   "description": "TCC MBA USP/Esalq - Padrões de projeto no front-end: plataforma para ONGs (MVP A x MVP B)",
   "engines": {
@@ -38,6 +47,10 @@
     "sonar:analisar": "node metricas/sonar/analisar.mjs",
     "sonar:parar": "docker compose -f metricas/sonar/docker-compose.yml down",
     "rag:indexar": "node scripts/indexar-rag.mjs",
-    "dev:painel": "npm run dev -w painel-tcc"
+    "dev:painel": "npm run dev -w painel-tcc",
+    "qualidade": "node metricas/qualidade.mjs",
+    "testes": "npm run testes:unidades && npm run testes:e2e",
+    "testes:unidades": "node scripts/testes.mjs",
+    "testes:e2e": "playwright test"
   }
 }
