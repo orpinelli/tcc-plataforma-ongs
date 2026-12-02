@@ -1,0 +1,344 @@
+{
+  "geradoEm": "2026-12-01T22:47:51.326Z",
+  "regrasAtivas": 296,
+  "mvps": {
+    "A": {
+      "arquivos": 36,
+      "linhasDeCodigo": 2899,
+      "ocorrencias": 32,
+      "ocorrenciasPorMilLinhas": 11,
+      "ocorrenciasSemReadonlyProps": 20,
+      "tipos": {
+        "problema": 4,
+        "sugestao": 28
+      },
+      "porRegra": {
+        "prefer-read-only-props": 12,
+        "deprecation": 9,
+        "no-alphabetical-sort": 4,
+        "no-nested-conditional": 4,
+        "cognitive-complexity": 2,
+        "super-linear-regex": 1
+      },
+      "arquivosComOcorrencias": [
+        {
+          "caminho": "src/app/painel/FormEntidade.tsx",
+          "ocorrencias": 6
+        },
+        {
+          "caminho": "src/app/ListaEntidades.tsx",
+          "ocorrencias": 5
+        },
+        {
+          "caminho": "src/app/painel/galeria/GerenciarGaleria.tsx",
+          "ocorrencias": 3
+        },
+        {
+          "caminho": "src/app/[slug]/page.tsx",
+          "ocorrencias": 2
+        },
+        {
+          "caminho": "src/app/painel/campanhas/GerenciarCampanhas.tsx",
+          "ocorrencias": 2
+        },
+        {
+          "caminho": "src/app/painel/necessidades/GerenciarNecessidades.tsx",
+          "ocorrencias": 2
+        },
+        {
+          "caminho": "src/app/painel/novidades/GerenciarNovidades.tsx",
+          "ocorrencias": 2
+        },
+        {
+          "caminho": "src/app/painel/prestacao-contas/GerenciarPrestacoes.tsx",
+          "ocorrencias": 2
+        },
+        {
+          "caminho": "src/app/Assistente.tsx",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/app/[slug]/BotaoDoar.tsx",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/app/[slug]/Galeria.tsx",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/app/admin/BotoesStatus.tsx",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/app/api/assistente/indexar/route.ts",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/app/cadastrar/page.tsx",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/app/entrar/page.tsx",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/app/error.tsx",
+          "ocorrencias": 1
+        }
+      ]
+    },
+    "B": {
+      "arquivos": 164,
+      "linhasDeCodigo": 3547,
+      "ocorrencias": 70,
+      "ocorrenciasPorMilLinhas": 19.7,
+      "ocorrenciasSemReadonlyProps": 9,
+      "tipos": {
+        "problema": 4,
+        "sugestao": 66
+      },
+      "porRegra": {
+        "prefer-read-only-props": 61,
+        "no-alphabetical-sort": 4,
+        "no-nested-conditional": 2,
+        "no-nested-template-literals": 1,
+        "deprecation": 1,
+        "super-linear-regex": 1
+      },
+      "arquivosComOcorrencias": [
+        {
+          "caminho": "src/components/molecules/Graficos.tsx",
+          "ocorrencias": 3
+        },
+        {
+          "caminho": "src/components/templates/ModeloPagina.tsx",
+          "ocorrencias": 3
+        },
+        {
+          "caminho": "src/features/entidades/hooks/useFiltroEntidades.ts",
+          "ocorrencias": 3
+        },
+        {
+          "caminho": "src/components/molecules/CartaoIndicador.tsx",
+          "ocorrencias": 2
+        },
+        {
+          "caminho": "src/features/admin/components/TabelaEntidadesAdmin.tsx",
+          "ocorrencias": 2
+        },
+        {
+          "caminho": "src/features/doacoes/components/EtapaCartao.tsx",
+          "ocorrencias": 2
+        },
+        {
+          "caminho": "src/features/entidades/components/FormEntidade.tsx",
+          "ocorrencias": 2
+        },
+        {
+          "caminho": "src/features/entidades/components/ListaEntidades.tsx",
+          "ocorrencias": 2
+        },
+        {
+          "caminho": "src/features/galeria/components/Galeria.tsx",
+          "ocorrencias": 2
+        },
+        {
+          "caminho": "src/app/[slug]/page.tsx",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/app/error.tsx",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/components/atoms/Alerta.tsx",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/components/atoms/Avatar.tsx",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/components/atoms/BarraProgresso.tsx",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/components/atoms/Selo.tsx",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/components/atoms/Titulo.tsx",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/components/molecules/BarraBusca.tsx",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/components/molecules/CampoFormulario.tsx",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/components/molecules/Cartao.tsx",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/components/molecules/EstadoVazio.tsx",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/components/molecules/Modal.tsx",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/components/molecules/Tabela.tsx",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/components/organisms/AtalhosAdmin.tsx",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/components/organisms/Cabecalho.tsx",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/features/assistente/components/RespostaAssistente.tsx",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/features/assistente/prompt.ts",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/features/campanhas/components/CartaoCampanha.tsx",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/features/campanhas/components/ListaCampanhas.tsx",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/features/doacoes/components/BotaoDoar.tsx",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/features/doacoes/components/EtapaConcluida.tsx",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/features/doacoes/components/EtapaEscolha.tsx",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/features/doacoes/components/EtapaPix.tsx",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/features/doacoes/components/RodapeEtapa.tsx",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/features/entidades/components/CabecalhoEntidade.tsx",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/features/entidades/components/CartaoEntidade.tsx",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/features/entidades/components/ContatoEntidade.tsx",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/features/entidades/components/FiltroLocalidade.tsx",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/features/entidades/components/MapaEntidade.tsx",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/features/entidades/components/SeloStatusEntidade.tsx",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/features/entidades/components/SobreEntidade.tsx",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/features/entidades/containers/PaginaEntidadeContainer.tsx",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/features/galeria/components/GradeFotosGestao.tsx",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/features/institucional/components/Destaques.tsx",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/features/institucional/components/Hero.tsx",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/features/institucional/components/Transparencia.tsx",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/features/necessidades/components/CartaoNecessidade.tsx",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/features/necessidades/components/ItemGestaoNecessidade.tsx",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/features/necessidades/components/ListaNecessidades.tsx",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/features/necessidades/components/SeloTipoNecessidade.tsx",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/features/novidades/components/CartaoNovidade.tsx",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/features/novidades/components/ListaNovidades.tsx",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/features/prestacao-contas/components/GraficosTransparencia.tsx",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/features/prestacao-contas/components/TabelaPrestacoes.tsx",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/features/prestacao-contas/graficos.ts",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/features/seguir/components/BotaoSeguir.tsx",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/hooks/useAcaoFormulario.ts",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/lib/texto.ts",
+          "ocorrencias": 1
+        },
+        {
+          "caminho": "src/providers/NotificacaoProvider.tsx",
+          "ocorrencias": 1
+        }
+      ]
+    }
+  }
+}

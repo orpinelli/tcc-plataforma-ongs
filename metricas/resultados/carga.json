@@ -1,0 +1,647 @@
+{
+ "geradoEm": "2026-12-01",
+ "observacao": "3 rodadas de 15 s por configuração, MVPs publicados na Vercel (gru1); mediana das rodadas",
+ "rodadas": [
+  {
+   "u": 10,
+   "A": {
+    "requisicoes": 83,
+    "erros": 0,
+    "rps": 5.5,
+    "mediaMs": 803,
+    "p50Ms": 480,
+    "p95Ms": 2304,
+    "rotas": [
+     [
+      "/",
+      1658,
+      676
+     ],
+     [
+      "/entidades",
+      623,
+      473
+     ],
+     [
+      "/[ong]",
+      2587,
+      1751
+     ],
+     [
+      "/novidades",
+      556,
+      311
+     ]
+    ]
+   },
+   "B": {
+    "requisicoes": 89,
+    "erros": 0,
+    "rps": 5.9,
+    "mediaMs": 639,
+    "p50Ms": 492,
+    "p95Ms": 1565,
+    "rotas": [
+     [
+      "/",
+      2211,
+      804
+     ],
+     [
+      "/entidades",
+      615,
+      433
+     ],
+     [
+      "/[ong]",
+      1006,
+      885
+     ],
+     [
+      "/novidades",
+      506,
+      377
+     ]
+    ]
+   }
+  },
+  {
+   "u": 50,
+   "A": {
+    "requisicoes": 489,
+    "erros": 0,
+    "rps": 32.6,
+    "mediaMs": 493,
+    "p50Ms": 235,
+    "p95Ms": 1450,
+    "rotas": [
+     [
+      "/",
+      698,
+      310
+     ],
+     [
+      "/entidades",
+      515,
+      285
+     ],
+     [
+      "/[ong]",
+      1804,
+      1233
+     ],
+     [
+      "/novidades",
+      441,
+      232
+     ]
+    ]
+   },
+   "B": {
+    "requisicoes": 544,
+    "erros": 0,
+    "rps": 36.3,
+    "mediaMs": 347,
+    "p50Ms": 239,
+    "p95Ms": 717,
+    "rotas": [
+     [
+      "/",
+      714,
+      317
+     ],
+     [
+      "/entidades",
+      482,
+      258
+     ],
+     [
+      "/[ong]",
+      909,
+      558
+     ],
+     [
+      "/novidades",
+      460,
+      250
+     ]
+    ]
+   }
+  },
+  {
+   "u": 100,
+   "A": {
+    "requisicoes": 1030,
+    "erros": 0,
+    "rps": 68.7,
+    "mediaMs": 445,
+    "p50Ms": 221,
+    "p95Ms": 1285,
+    "rotas": [
+     [
+      "/",
+      433,
+      234
+     ],
+     [
+      "/entidades",
+      461,
+      237
+     ],
+     [
+      "/[ong]",
+      1509,
+      1136
+     ],
+     [
+      "/novidades",
+      276,
+      217
+     ]
+    ]
+   },
+   "B": {
+    "requisicoes": 1139,
+    "erros": 0,
+    "rps": 75.9,
+    "mediaMs": 300,
+    "p50Ms": 225,
+    "p95Ms": 627,
+    "rotas": [
+     [
+      "/",
+      451,
+      233
+     ],
+     [
+      "/entidades",
+      435,
+      238
+     ],
+     [
+      "/[ong]",
+      751,
+      493
+     ],
+     [
+      "/novidades",
+      457,
+      232
+     ]
+    ]
+   }
+  },
+  {
+   "u": 10,
+   "A": {
+    "requisicoes": 103,
+    "erros": 0,
+    "rps": 6.9,
+    "mediaMs": 410,
+    "p50Ms": 227,
+    "p95Ms": 1087,
+    "rotas": [
+     [
+      "/",
+      338,
+      223
+     ],
+     [
+      "/entidades",
+      265,
+      225
+     ],
+     [
+      "/[ong]",
+      1136,
+      1023
+     ],
+     [
+      "/novidades",
+      332,
+      222
+     ]
+    ]
+   },
+   "B": {
+    "requisicoes": 113,
+    "erros": 0,
+    "rps": 7.5,
+    "mediaMs": 270,
+    "p50Ms": 227,
+    "p95Ms": 447,
+    "rotas": [
+     [
+      "/",
+      335,
+      226
+     ],
+     [
+      "/entidades",
+      318,
+      236
+     ],
+     [
+      "/[ong]",
+      496,
+      402
+     ],
+     [
+      "/novidades",
+      246,
+      208
+     ]
+    ]
+   }
+  },
+  {
+   "u": 50,
+   "A": {
+    "requisicoes": 383,
+    "erros": 0,
+    "rps": 25.5,
+    "mediaMs": 899,
+    "p50Ms": 260,
+    "p95Ms": 3637,
+    "rotas": [
+     [
+      "/",
+      3951,
+      1682
+     ],
+     [
+      "/entidades",
+      560,
+      355
+     ],
+     [
+      "/[ong]",
+      1360,
+      1118
+     ],
+     [
+      "/novidades",
+      348,
+      221
+     ]
+    ]
+   },
+   "B": {
+    "requisicoes": 432,
+    "erros": 0,
+    "rps": 28.8,
+    "mediaMs": 681,
+    "p50Ms": 246,
+    "p95Ms": 3614,
+    "rotas": [
+     [
+      "/",
+      3962,
+      1449
+     ],
+     [
+      "/entidades",
+      831,
+      351
+     ],
+     [
+      "/[ong]",
+      743,
+      479
+     ],
+     [
+      "/novidades",
+      477,
+      239
+     ]
+    ]
+   }
+  },
+  {
+   "u": 100,
+   "A": {
+    "requisicoes": 1047,
+    "erros": 0,
+    "rps": 69.8,
+    "mediaMs": 420,
+    "p50Ms": 221,
+    "p95Ms": 1141,
+    "rotas": [
+     [
+      "/",
+      325,
+      226
+     ],
+     [
+      "/entidades",
+      316,
+      226
+     ],
+     [
+      "/[ong]",
+      1346,
+      1037
+     ],
+     [
+      "/novidades",
+      280,
+      218
+     ]
+    ]
+   },
+   "B": {
+    "requisicoes": 1142,
+    "erros": 0,
+    "rps": 76.1,
+    "mediaMs": 282,
+    "p50Ms": 221,
+    "p95Ms": 576,
+    "rotas": [
+     [
+      "/",
+      318,
+      223
+     ],
+     [
+      "/entidades",
+      378,
+      232
+     ],
+     [
+      "/[ong]",
+      663,
+      445
+     ],
+     [
+      "/novidades",
+      309,
+      223
+     ]
+    ]
+   }
+  },
+  {
+   "u": 10,
+   "A": {
+    "requisicoes": 105,
+    "erros": 0,
+    "rps": 7,
+    "mediaMs": 402,
+    "p50Ms": 219,
+    "p95Ms": 981,
+    "rotas": [
+     [
+      "/",
+      284,
+      224
+     ],
+     [
+      "/entidades",
+      335,
+      222
+     ],
+     [
+      "/[ong]",
+      1110,
+      964
+     ],
+     [
+      "/novidades",
+      226,
+      202
+     ]
+    ]
+   },
+   "B": {
+    "requisicoes": 113,
+    "erros": 0,
+    "rps": 7.5,
+    "mediaMs": 258,
+    "p50Ms": 215,
+    "p95Ms": 396,
+    "rotas": [
+     [
+      "/",
+      322,
+      225
+     ],
+     [
+      "/entidades",
+      248,
+      209
+     ],
+     [
+      "/[ong]",
+      622,
+      393
+     ],
+     [
+      "/novidades",
+      237,
+      205
+     ]
+    ]
+   }
+  },
+  {
+   "u": 50,
+   "A": {
+    "requisicoes": 535,
+    "erros": 0,
+    "rps": 35.7,
+    "mediaMs": 405,
+    "p50Ms": 215,
+    "p95Ms": 1016,
+    "rotas": [
+     [
+      "/",
+      252,
+      212
+     ],
+     [
+      "/entidades",
+      338,
+      219
+     ],
+     [
+      "/[ong]",
+      1186,
+      980
+     ],
+     [
+      "/novidades",
+      252,
+      207
+     ]
+    ]
+   },
+   "B": {
+    "requisicoes": 571,
+    "erros": 0,
+    "rps": 38.1,
+    "mediaMs": 261,
+    "p50Ms": 213,
+    "p95Ms": 443,
+    "rotas": [
+     [
+      "/",
+      257,
+      209
+     ],
+     [
+      "/entidades",
+      264,
+      210
+     ],
+     [
+      "/[ong]",
+      603,
+      410
+     ],
+     [
+      "/novidades",
+      277,
+      213
+     ]
+    ]
+   }
+  },
+  {
+   "u": 100,
+   "A": {
+    "requisicoes": 1060,
+    "erros": 0,
+    "rps": 70.7,
+    "mediaMs": 419,
+    "p50Ms": 220,
+    "p95Ms": 1059,
+    "rotas": [
+     [
+      "/",
+      345,
+      230
+     ],
+     [
+      "/entidades",
+      289,
+      221
+     ],
+     [
+      "/[ong]",
+      1248,
+      1009
+     ],
+     [
+      "/novidades",
+      254,
+      209
+     ]
+    ]
+   },
+   "B": {
+    "requisicoes": 1149,
+    "erros": 0,
+    "rps": 76.6,
+    "mediaMs": 273,
+    "p50Ms": 220,
+    "p95Ms": 479,
+    "rotas": [
+     [
+      "/",
+      320,
+      227
+     ],
+     [
+      "/entidades",
+      332,
+      227
+     ],
+     [
+      "/[ong]",
+      655,
+      421
+     ],
+     [
+      "/novidades",
+      290,
+      215
+     ]
+    ]
+   }
+  }
+ ],
+ "medianas": {
+  "10": {
+   "A": {
+    "p95Ms": 1087,
+    "mediaMs": 410,
+    "p50Ms": 227,
+    "rps": 6.9,
+    "requisicoes": 103,
+    "erros": 0,
+    "ongP95Ms": 1136,
+    "ongMediaMs": 1023,
+    "outrasP95Ms": 338
+   },
+   "B": {
+    "p95Ms": 447,
+    "mediaMs": 270,
+    "p50Ms": 227,
+    "rps": 7.5,
+    "requisicoes": 113,
+    "erros": 0,
+    "ongP95Ms": 622,
+    "ongMediaMs": 402,
+    "outrasP95Ms": 335
+   }
+  },
+  "50": {
+   "A": {
+    "p95Ms": 1450,
+    "mediaMs": 493,
+    "p50Ms": 235,
+    "rps": 32.6,
+    "requisicoes": 489,
+    "erros": 0,
+    "ongP95Ms": 1360,
+    "ongMediaMs": 1118,
+    "outrasP95Ms": 698
+   },
+   "B": {
+    "p95Ms": 717,
+    "mediaMs": 347,
+    "p50Ms": 239,
+    "rps": 36.3,
+    "requisicoes": 544,
+    "erros": 0,
+    "ongP95Ms": 743,
+    "ongMediaMs": 479,
+    "outrasP95Ms": 714
+   }
+  },
+  "100": {
+   "A": {
+    "p95Ms": 1141,
+    "mediaMs": 420,
+    "p50Ms": 221,
+    "rps": 69.8,
+    "requisicoes": 1047,
+    "erros": 0,
+    "ongP95Ms": 1346,
+    "ongMediaMs": 1037,
+    "outrasP95Ms": 345
+   },
+   "B": {
+    "p95Ms": 576,
+    "mediaMs": 282,
+    "p50Ms": 221,
+    "rps": 76.1,
+    "requisicoes": 1142,
+    "erros": 0,
+    "ongP95Ms": 663,
+    "ongMediaMs": 445,
+    "outrasP95Ms": 378
+   }
+  }
+ }
+}
