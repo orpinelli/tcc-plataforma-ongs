@@ -953,17 +953,16 @@ Sete temas:
 **Já ajustado às regras**
 - Rascunho reestruturado nas seções do MBA, sem seção de fundamentação teórica.
 - Título com 14 palavras: "Padrões de projeto de interface e manutenção de uma plataforma web do terceiro setor". Ele só pode mudar até a versão final.
-- Sumário Executivo com 222 palavras, sem citações. Introdução com cerca de 31 linhas e objetivo único no último parágrafo.
-- Referências no padrão do MBA; as 20 obras citadas são exatamente as 20 listadas.
+- Sumário Executivo sem citações. Introdução com objetivo único no último parágrafo.
+- Referências no padrão do MBA; as obras citadas são exatamente as listadas.
 - Tabelas sem quadros, com título acima e fonte abaixo.
-- Avaliação do assistente: 16 de 20 perguntas respondidas e apresentadas como resultado parcial.
+- Gráfico e tabelas da versão Word refeitos no padrão do manual; slides no template oficial.
+- **Dados reais:** a plataforma passou a se chamar Conecta Social e atende ONGs e clubes de serviço. Os dados fictícios foram trocados pelos dados públicos do Rotary Club Limeira-Inovação e do Rotaract Club Araras-União (`docs/11-clubes-de-servico.md`). Como os dados são públicos, os nomes dos clubes podem ser citados sem Termo de Anuência.
 
 **Pendente**
 1. **FDE:** preencher no MBX e anexar o PDF em cada entrega. Refazer se o experimento com desenvolvedores for aplicado.
 2. **Ética do experimento com desenvolvedores:** o TCLE é obrigatório (há questionário). O FDE indica se é preciso submeter ao CEP.
-3. **Dados:** os dados das ONGs são fictícios (gerados por script). Por isso, não é necessário Termo de Anuência.
-4. **Gráficos:** refazer no Excel na versão Word, sem título, grade ou borda e com eixos pretos de 1,5 pt.
-5. **Tabelas no Word:** bordas apenas acima e abaixo do cabeçalho e no final, sem negrito e sem cores, números à direita.
-6. **Assistente:** repetir as quatro perguntas não avaliadas, entre elas a da ONG pendente de aprovação.
-7. **Slides:** montar no template oficial (`Template Slide Business Case_PT.pptx`) e entregar em PDF.
-8. **Aderência à área:** os vídeos de Front-end e de Back-end pedem evidências de acoplamento e complexidade pelo histórico de versionamento, além de cobertura de testes e CI. O estudo já mede complexidade, duplicação e linhas alteradas; a cobertura de testes está medida; a frequência de *deploys* ainda não.
+3. **Termo de Anuência:** obrigatório só se dados internos dos clubes (Meu Rotary, metas, prestação de contas) entrarem no trabalho. Há um termo pré-preenchido para cada clube na pasta da Área de Trabalho.
+4. **Assistente:** refazer a avaliação com as 20 perguntas sobre os clubes (a anterior usou os dados fictícios). Antes, reindexar os dados com o administrador logado.
+5. **Teste de carga:** refeito com os dados dos clubes; atualizar a Tabela 8, o Sumário e os slides com os novos números.
+6. **Aderência à área:** os vídeos de Front-end e de Back-end pedem evidências de acoplamento e complexidade pelo histórico de versionamento, além de cobertura de testes e CI. O estudo já mede complexidade, duplicação e linhas alteradas; a cobertura de testes está medida; a frequência de *deploys* ainda não.
