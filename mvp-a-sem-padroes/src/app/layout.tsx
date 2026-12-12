@@ -5,8 +5,8 @@ import { Monitoramento } from "@/monitoramento/Monitoramento";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
-  title: "Conecta ONGs - MVP A",
-  description: "Plataforma para ONGs divulgarem suas necessidades e prestarem contas.",
+  title: "Conecta Social - MVP A",
+  description: "Plataforma para ONGs e clubes de serviço divulgarem suas necessidades e prestarem contas.",
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
@@ -38,14 +38,14 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
                 <circle cx="7" cy="9" r="5.5" />
                 <circle cx="13" cy="9" r="5.5" />
               </svg>
-              Conecta ONGs
+              Conecta Social
               <span className="rounded-full border border-borda px-2 py-0.5 text-[11px] font-medium text-apoio">MVP A</span>
             </Link>
             <Link href="/" className="hidden text-[#3a3a3a] transition hover:text-black md:inline">
               Início
             </Link>
             <Link href="/entidades" className="text-[#3a3a3a] transition hover:text-black">
-              Encontrar ONGs
+              Encontrar organizações
             </Link>
             <Link href="/novidades" className="hidden text-[#3a3a3a] transition hover:text-black md:inline">
               Novidades
@@ -96,7 +96,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         )}
         <main className="w-full flex-1">{children}</main>
         <footer className="border-t border-borda py-8 text-center text-xs text-suave">
-          Conecta ONGs · TCC MBA USP/Esalq · MVP A (sem padrões de projeto)
+          Conecta Social · TCC MBA USP/Esalq · MVP A (sem padrões de projeto)
         </footer>
       </body>
     </html>

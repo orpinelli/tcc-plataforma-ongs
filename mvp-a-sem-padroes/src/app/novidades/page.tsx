@@ -13,7 +13,7 @@ export default async function Novidades() {
     <div className="mx-auto max-w-6xl px-6 pt-32 pb-20">
       <section className="mb-10">
         <h1 className="text-[clamp(32px,3vw,52px)] font-medium tracking-[-0.03em] text-tinta">Mural de novidades</h1>
-        <p className="mt-2 text-apoio">O que as ONGs têm feito, em ordem de publicação.</p>
+        <p className="mt-2 text-apoio">O que as ONGs e os clubes de serviço têm feito, em ordem de publicação.</p>
       </section>
       {!novidades || novidades.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-borda bg-white p-8 text-center text-suave">Nenhuma novidade publicada ainda.</div>

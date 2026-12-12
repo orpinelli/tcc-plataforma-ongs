@@ -59,15 +59,15 @@ describe("validação com Zod", () => {
 
 describe("assistente (RAG)", () => {
   const trechos = [
-    { conteudo: "Lar Esperança atende crianças.", entidadeNome: "Lar Esperança", entidadeSlug: "lar-esperanca", similaridade: 0.8 },
-    { conteudo: "Lar Esperança precisa de leite.", entidadeNome: "Lar Esperança", entidadeSlug: "lar-esperanca", similaridade: 0.7 },
-    { conteudo: "Patas Unidas resgata animais.", entidadeNome: "Patas Unidas", entidadeSlug: "patas-unidas", similaridade: 0.5 },
+    { conteudo: "Rotaract Club Araras-União planta árvores.", entidadeNome: "Rotaract Club Araras-União", entidadeSlug: "rotaract-club-araras-uniao", similaridade: 0.8 },
+    { conteudo: "Rotaract Club Araras-União ensina Libras.", entidadeNome: "Rotaract Club Araras-União", entidadeSlug: "rotaract-club-araras-uniao", similaridade: 0.7 },
+    { conteudo: "Rotary Club Limeira-Inovação apoia testes de hepatite.", entidadeNome: "Rotary Club Limeira-Inovação", entidadeSlug: "rotary-club-limeira-inovacao", similaridade: 0.5 },
   ];
   it("numera os trechos no contexto", () => {
-    expect(montarPrompt("Quem atende crianças?", trechos)).toContain("[2] Lar Esperança precisa de leite.");
+    expect(montarPrompt("Quem ensina Libras?", trechos)).toContain("[2] Rotaract Club Araras-União ensina Libras.");
   });
   it("lista cada entidade uma única vez, na ordem de relevância", () => {
-    expect(extrairFontes(trechos).map((f) => f.slug)).toEqual(["lar-esperanca", "patas-unidas"]);
+    expect(extrairFontes(trechos).map((f) => f.slug)).toEqual(["rotaract-club-araras-uniao", "rotary-club-limeira-inovacao"]);
   });
 });
 

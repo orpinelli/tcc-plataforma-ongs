@@ -14,7 +14,7 @@ export function ListaEntidades({ entidades }: { entidades: EntidadeResumo[] }) {
   const f = useFiltroEntidades(entidades, local.posicao);
 
   const onde = f.cidade ? ` em ${f.cidade} - ${f.uf}` : f.uf ? ` em ${f.uf}` : "";
-  const resumo = `${pluralizar(f.filtradas.length, "ONG encontrada", "ONGs encontradas")}${onde}${local.posicao ? " · ordenadas pela distância até você" : ""}`;
+  const resumo = `${pluralizar(f.filtradas.length, "organização encontrada", "organizações encontradas")}${onde}${local.posicao ? " · ordenadas pela distância até você" : ""}`;
 
   return (
     <div>

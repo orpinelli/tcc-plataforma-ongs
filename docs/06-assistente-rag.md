@@ -30,9 +30,9 @@ Modelos: `gemini-embedding-001` (vetores de 768 posições) e `gemini-3.6-flash`
 Sem a chave, os MVPs funcionam normalmente e o assistente mostra "indisponível".
 
 ## Perguntas para testar
-- "Quem precisa de ração?"
-- "Como o Lar Esperança usou as doações?"
-- "Quais entidades ficam em Campinas?"
+- "Quais projetos o Rotaract Club Araras-União tem?"
+- "Quem faz ações contra hepatites em Limeira?"
+- "Quais organizações ficam em Araras?"
 - "Qual é a capital da França?" (deve responder que não encontrou na plataforma)
 
 ## Dados para o TCC

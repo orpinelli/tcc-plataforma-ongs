@@ -1,4 +1,4 @@
-# TCC — Padrões de projeto no front-end (plataforma para ONGs)
+# TCC — Padrões de projeto no front-end (Conecta Social: plataforma para ONGs e clubes de serviço)
 
 MBA USP/Esalq · Desenvolvimento Web Front-end.
 
@@ -10,7 +10,9 @@ Dois MVPs com **as mesmas telas e o mesmo banco**. Muda só a organização do c
 | `mvp-b-com-padroes/` | Mesma plataforma, aplicando padrões de projeto | http://localhost:3002 |
 | `painel-tcc/` | Painel: métricas, arquitetura animada e uso real | http://localhost:3003 |
 
-Os dois MVPs têm um **assistente com IA (RAG)** que responde perguntas sobre as ONGs com base no banco.
+Os dois MVPs têm um **assistente com IA (RAG)** que responde perguntas sobre as organizações com base no banco.
+
+Os dados são reais e públicos: o **Rotary Club Limeira-Inovação** e o **Rotaract Club Araras-União**, ambos do Distrito 4590. Fontes e divergências: [docs/11-clubes-de-servico.md](docs/11-clubes-de-servico.md).
 
 **Pergunta do estudo:** os padrões de projeto deixam o front-end mais organizado, escalável e fácil de manter?
 
@@ -36,19 +38,19 @@ Abra o Docker Desktop e rode:
 ```bash
 npm run iniciar
 ```
-Esse comando inicia o Supabase, cria as chaves, coloca dados de exemplo e abre os dois MVPs no navegador.
+Esse comando inicia o Supabase, cria as chaves, cadastra os clubes e abre os dois MVPs no navegador.
 A primeira vez demora alguns minutos. Para encerrar: `Ctrl + C`.
 
 > Sem Docker? Use o Supabase na nuvem: veja [docs/04-supabase.md](docs/04-supabase.md).
 
-### 4. Entre com uma conta de teste
-Senha de todas: **`Tcc@2026`**
+### 4. Entre com uma conta de acesso
+As contas usam o domínio reservado `conectasocial.test` (não recebem e-mail). Como os clubes são reais, as senhas **não ficam no repositório**: no Supabase local, defina `SENHA_CONTAS` no `.env` antes do seed; em qualquer ambiente, use `node scripts/definir-senha.mjs <e-mail>`.
 
 | E-mail | Papel |
 | --- | --- |
-| `admin@exemplo.org` | Administrador (aprova entidades) |
-| `lar.esperanca@exemplo.org` | Entidade aprovada |
-| `cozinha.vilanova@exemplo.org` | Entidade aguardando aprovação |
+| `admin@conectasocial.test` | Administrador (aprova entidades) |
+| `rotary.limeira.inovacao@conectasocial.test` | Responsável pelo Rotary Club Limeira-Inovação |
+| `rotaract.araras.uniao@conectasocial.test` | Responsável pelo Rotaract Club Araras-União |
 
 Roteiro de teste das telas: [docs/02-como-testar.md](docs/02-como-testar.md).
 
@@ -75,7 +77,7 @@ O relatório abre no navegador. Arquivos em `metricas/resultados/`. Para ver no 
 | `npm run iniciar:nuvem` | Mesmo, usando o Supabase da nuvem (`.env`) |
 | `npm run dev` | Só os dois MVPs (Supabase já rodando) |
 | `npm run dev:painel` | Painel de monitoramento (porta 3003) |
-| `npm run seed` | Recria os dados de exemplo |
+| `npm run seed` | Recria as contas e os clubes cadastrados |
 | `npm run rag:indexar` | Prepara o assistente com IA (precisa da `GEMINI_API_KEY`) |
 | `npm run verificar` | TypeScript + ESLint + build dos dois MVPs |
 | `npm run metricas` | Mede o código e gera o relatório |

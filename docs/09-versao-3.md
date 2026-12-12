@@ -5,7 +5,9 @@
 | E11 | Logo da ONG (envio em **Dados da entidade**; sem logo, mostra as iniciais) | Busca, página inicial e página da ONG |
 | E12 | Busca por localidade: estado, cidade, atalhos com o número de ONGs por estado e **Perto de mim** (distância em km) | `/entidades` |
 
-## Dados de exemplo
+## Dados de exemplo (substituídos em 12/12/2026)
+> Os dados fictícios desta versão foram trocados pelos dados reais de dois clubes de serviço: veja [11-clubes-de-servico.md](11-clubes-de-servico.md). O texto abaixo registra como era.
+
 - 20 ONGs novas em 15 estados (`scripts/dados/ongs-extras.mjs`), com necessidades, prestação de contas, campanhas e novidades. Duas ficam pendentes, para testar a aprovação.
 - Logos simples (iniciais sobre a cor da causa) gerados por `python3 scripts/gerar-logos.py` em `public/logos/` de cada MVP.
 - Local: `npm run seed`. Nuvem: rode `supabase/seed-ongs-extras.sql` no SQL Editor (gerado por `node scripts/gerar-seed-extras.mjs`).

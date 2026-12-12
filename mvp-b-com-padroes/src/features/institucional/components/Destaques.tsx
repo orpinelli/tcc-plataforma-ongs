@@ -8,7 +8,7 @@ export function Destaques({ destaques, causas }: Pick<EstatisticasPublicas, "des
   return (
     <section className="mx-auto max-w-6xl px-6 pb-24">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <h2 className={tituloSecao}>ONGs em destaque</h2>
+        <h2 className={tituloSecao}>Organizações em destaque</h2>
         <Link href="/entidades" className="text-sm text-apoio underline-offset-4 hover:text-black hover:underline">
           Ver todas
         </Link>

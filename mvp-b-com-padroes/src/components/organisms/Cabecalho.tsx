@@ -7,7 +7,7 @@ const linkClasse = "text-[#3a3a3a] transition hover:text-black";
 /** Links do menu: um único lugar para incluir ou remover itens. */
 const LINKS = [
   { href: "/", rotulo: "Início", somenteDesktop: true },
-  { href: "/entidades", rotulo: "Encontrar ONGs" },
+  { href: "/entidades", rotulo: "Encontrar organizações" },
   { href: "/novidades", rotulo: "Novidades", somenteDesktop: true },
   { href: "/seguindo", rotulo: "Seguindo", somenteDesktop: true },
   { href: "/#como-funciona", rotulo: "Como funciona", somenteDesktop: true },
@@ -21,7 +21,7 @@ function Marca() {
         <circle cx="7" cy="9" r="5.5" />
         <circle cx="13" cy="9" r="5.5" />
       </svg>
-      Conecta ONGs
+      Conecta Social
       <span className="rounded-full border border-borda px-2 py-0.5 text-[11px] font-medium text-apoio">MVP B</span>
     </Link>
   );

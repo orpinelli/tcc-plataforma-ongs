@@ -8,7 +8,7 @@ import { useSeguindo } from "../hooks/useSeguindo";
 
 export function ListaSeguindo() {
   const { ongs, deixarDeSeguir } = useSeguindo();
-  if (ongs.length === 0) return <EstadoVazio mensagem="Você ainda não segue nenhuma ONG." />;
+  if (ongs.length === 0) return <EstadoVazio mensagem="Você ainda não segue nenhuma organização." />;
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {ongs.map((o) => (
