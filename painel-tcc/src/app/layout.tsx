@@ -39,7 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </header>
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">{children}</main>
         <footer className="py-4 text-center text-xs" style={{ color: "var(--text-secondary)" }}>
-          TCC MBA USP/Esalq · Plataforma Conecta ONGs · dados de código gerados por <code>npm run metricas</code>
+          TCC MBA USP/Esalq · Plataforma Conecta Social · dados de código gerados por <code>npm run metricas</code>
         </footer>
       </body>
     </html>

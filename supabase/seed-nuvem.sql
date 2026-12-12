@@ -1,18 +1,17 @@
--- Dados de exemplo para o Supabase na NUVEM (rode no SQL Editor).
--- Mesmo conteúdo de scripts/seed.mjs. Senha de todas as contas: Tcc@2026
--- Depois rode: npm run rag:indexar (precisa de GEMINI_API_KEY e SUPABASE_SERVICE_ROLE_KEY no .env).
-
-delete from auth.users where email like '%@exemplo.org';
+-- Clubes de serviço da plataforma Conecta Social (gerado por scripts/gerar-seed-sql.mjs a partir de scripts/dados/clubes.mjs).
+-- Dados públicos e verificados; fontes em docs/11-clubes-de-servico.md.
+-- Pode ser rodado mais de uma vez: apaga as contas do seed (e, em cascata, as entidades delas) e recria tudo.
+-- Senhas aleatórias e desconhecidas: defina com node scripts/definir-senha.mjs <e-mail>.
+delete from auth.users where email like '%@conectasocial.test' or email like '%@exemplo.org';
 
 with dados(email, nome) as (values
-  ('admin@exemplo.org', 'Administração da Plataforma'),
-  ('lar.esperanca@exemplo.org', 'Marta Oliveira'),
-  ('semear@exemplo.org', 'Carlos Mendes'),
-  ('patas.unidas@exemplo.org', 'Juliana Prado'),
-  ('cozinha.vilanova@exemplo.org', 'Roberto Lima')
+  ('admin@conectasocial.test', 'Administração da Plataforma'),
+  ('rotary.limeira.inovacao@conectasocial.test', 'Responsável – Rotary Club Limeira-Inovação'),
+  ('rotaract.araras.uniao@conectasocial.test', 'Responsável – Rotaract Club Araras-União')
 ), u as (
   insert into auth.users (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at, confirmation_token, email_change, email_change_token_new, recovery_token)
-  select '00000000-0000-0000-0000-000000000000', gen_random_uuid(), 'authenticated', 'authenticated', d.email, extensions.crypt('Tcc@2026', extensions.gen_salt('bf')), now(),
+  select '00000000-0000-0000-0000-000000000000', gen_random_uuid(), 'authenticated', 'authenticated', d.email,
+         extensions.crypt(encode(extensions.gen_random_bytes(18), 'base64'), extensions.gen_salt('bf')), now(),
          '{"provider":"email","providers":["email"]}', jsonb_build_object('nome', d.nome), now(), now(), '', '', '', ''
   from dados d
   returning id, email
@@ -20,73 +19,28 @@ with dados(email, nome) as (values
 insert into auth.identities (id, user_id, provider_id, identity_data, provider, last_sign_in_at, created_at, updated_at)
 select gen_random_uuid(), u.id, u.id::text, jsonb_build_object('sub', u.id::text, 'email', u.email, 'email_verified', true), 'email', now(), now(), now() from u;
 
-update public.perfis set papel = 'admin' where id = (select id from auth.users where email = 'admin@exemplo.org');
+update public.perfis set papel = 'admin' where id = (select id from auth.users where email = 'admin@conectasocial.test');
 
-insert into public.entidades (dono_id, slug, nome, causa, descricao, historia, cidade, uf, email_contato, telefone, status)
-select id, 'lar-esperanca', 'Lar Esperança', 'Idosos', 'Casa de acolhimento para idosos em situação de vulnerabilidade.', 'Fundado em 1998 por um grupo de voluntários, o Lar Esperança acolhe hoje 42 idosos, oferecendo moradia, alimentação, cuidados de saúde e atividades de convivência.', 'Piracicaba', 'SP', 'contato@laresperanca.org.br', '(19) 3422-1000', 'aprovada' from auth.users where email = 'lar.esperanca@exemplo.org';
-insert into public.necessidades (entidade_id, tipo, titulo, descricao, meta, arrecadado, unidade, status)
-select id, 'dinheiro', 'Reforma da cozinha', 'Troca do fogão industrial e da instalação de gás.', 15000, 9200, '', 'aberta' from public.entidades where slug = 'lar-esperanca';
-insert into public.necessidades (entidade_id, tipo, titulo, descricao, meta, arrecadado, unidade, status)
-select id, 'item', 'Fraldas geriátricas', 'Tamanhos G e EG.', 300, 120, 'pacotes', 'aberta' from public.entidades where slug = 'lar-esperanca';
-insert into public.necessidades (entidade_id, tipo, titulo, descricao, meta, arrecadado, unidade, status)
-select id, 'item', 'Leite integral', '', 200, 200, 'litros', 'concluida' from public.entidades where slug = 'lar-esperanca';
-insert into public.prestacoes_contas (entidade_id, data, descricao, categoria, valor)
-select id, '2026-09-15', 'Compra de medicamentos de uso contínuo', 'Saúde', 2350.4 from public.entidades where slug = 'lar-esperanca';
-insert into public.prestacoes_contas (entidade_id, data, descricao, categoria, valor)
-select id, '2026-10-02', 'Conta de energia elétrica', 'Manutenção', 980 from public.entidades where slug = 'lar-esperanca';
-insert into public.prestacoes_contas (entidade_id, data, descricao, categoria, valor)
-select id, '2026-10-20', 'Compra de alimentos (hortifrúti)', 'Alimentação', 1640.75 from public.entidades where slug = 'lar-esperanca';
-
-insert into public.entidades (dono_id, slug, nome, causa, descricao, historia, cidade, uf, email_contato, telefone, status)
-select id, 'instituto-semear', 'Instituto Semear', 'Educação', 'Reforço escolar e atividades culturais para crianças de 6 a 14 anos.', 'O Instituto Semear nasceu em 2012 na periferia de Campinas. Atende 180 crianças no contraturno escolar com reforço de português e matemática, música e esportes.', 'Campinas', 'SP', 'ola@institutosemear.org.br', '(19) 3255-2000', 'aprovada' from auth.users where email = 'semear@exemplo.org';
-insert into public.necessidades (entidade_id, tipo, titulo, descricao, meta, arrecadado, unidade, status)
-select id, 'item', 'Kits de material escolar', 'Caderno, lápis, borracha e mochila.', 150, 60, 'kits', 'aberta' from public.entidades where slug = 'instituto-semear';
-insert into public.necessidades (entidade_id, tipo, titulo, descricao, meta, arrecadado, unidade, status)
-select id, 'dinheiro', 'Bolsas para educadores', 'Ajuda de custo para 3 educadores no semestre.', 6000, 1500, '', 'aberta' from public.entidades where slug = 'instituto-semear';
-insert into public.prestacoes_contas (entidade_id, data, descricao, categoria, valor)
-select id, '2026-08-10', 'Compra de livros paradidáticos', 'Educação', 1200 from public.entidades where slug = 'instituto-semear';
-insert into public.prestacoes_contas (entidade_id, data, descricao, categoria, valor)
-select id, '2026-09-25', 'Lanches das atividades de sábado', 'Alimentação', 860.3 from public.entidades where slug = 'instituto-semear';
-
-insert into public.entidades (dono_id, slug, nome, causa, descricao, historia, cidade, uf, email_contato, telefone, status)
-select id, 'patas-unidas', 'Patas Unidas', 'Proteção animal', 'Resgate, tratamento e adoção responsável de cães e gatos.', 'Desde 2016, a Patas Unidas já encaminhou mais de 1.300 animais para adoção. Mantém um abrigo com 90 animais e realiza mutirões de castração.', 'Ribeirão Preto', 'SP', 'adote@patasunidas.org.br', '(16) 3610-3000', 'aprovada' from auth.users where email = 'patas.unidas@exemplo.org';
-insert into public.necessidades (entidade_id, tipo, titulo, descricao, meta, arrecadado, unidade, status)
-select id, 'item', 'Ração para cães adultos', '', 500, 310, 'kg', 'aberta' from public.entidades where slug = 'patas-unidas';
-insert into public.necessidades (entidade_id, tipo, titulo, descricao, meta, arrecadado, unidade, status)
-select id, 'dinheiro', 'Mutirão de castração', 'Castração de 80 animais em parceria com clínica.', 8000, 7800, '', 'aberta' from public.entidades where slug = 'patas-unidas';
-insert into public.prestacoes_contas (entidade_id, data, descricao, categoria, valor)
-select id, '2026-10-05', 'Vacinas V10 e antirrábica', 'Saúde', 1875 from public.entidades where slug = 'patas-unidas';
-insert into public.prestacoes_contas (entidade_id, data, descricao, categoria, valor)
-select id, '2026-11-01', 'Aluguel do abrigo', 'Manutenção', 2200 from public.entidades where slug = 'patas-unidas';
-
-insert into public.entidades (dono_id, slug, nome, causa, descricao, historia, cidade, uf, email_contato, telefone, status)
-select id, 'cozinha-solidaria-vila-nova', 'Cozinha Solidária Vila Nova', 'Combate à fome', 'Preparo e distribuição de refeições para famílias da comunidade.', 'Iniciativa comunitária criada em 2021, que distribui cerca de 300 marmitas por semana.', 'São Paulo', 'SP', 'cozinhavilanova@exemplo.org', '(11) 4000-4000', 'pendente' from auth.users where email = 'cozinha.vilanova@exemplo.org';
--- Dados de exemplo da versão 2 (endereço, mapa, campanhas e novidades).
-update public.entidades e set endereco = d.endereco, latitude = d.lat, longitude = d.lng, ano_fundacao = d.ano
+insert into public.entidades (dono_id, slug, nome, causa, descricao, historia, cidade, uf, endereco, latitude, longitude, ano_fundacao, email_contato, telefone, site, logo_url, status)
+select u.id, v.slug::text, v.nome::text, v.causa::text, v.descricao::text, v.historia::text, v.cidade::text, v.uf::text, v.endereco::text, v.latitude::float8, v.longitude::float8, v.ano_fundacao::int, v.email_contato::text, v.telefone::text, v.site::text, v.logo_url::text, v.status::text
 from (values
-  ('lar-esperanca', 'Rua Governador Pedro de Toledo, 1200 - Centro', -22.7253, -47.6492, 1998),
-  ('instituto-semear', 'Av. Francisco Glicério, 900 - Centro', -22.9056, -47.0608, 2010),
-  ('patas-unidas', 'Rua Álvares Cabral, 450 - Centro', -21.1775, -47.8103, 2015),
-  ('cozinha-solidaria-vila-nova', 'Rua Vergueiro, 3000 - Vila Mariana', -23.5880, -46.6340, 2021)
-) as d(slug, endereco, lat, lng, ano)
-where e.slug = d.slug;
-
-insert into public.campanhas (entidade_id, titulo, descricao, meta, arrecadado, termina_em)
-select e.id, c.titulo, c.descricao, c.meta, c.arrecadado, current_date + c.dias
-from public.entidades e
-join (values
-  ('Natal sem solidão', 'Ceia e presentes para os 42 moradores.', 6000, 2150, 24),
-  ('Inverno aquecido', 'Cobertores e aquecedores para os quartos.', 3000, 3000, -30)
-) as c(titulo, descricao, meta, arrecadado, dias) on true
-where e.slug = 'lar-esperanca'
-  and not exists (select 1 from public.campanhas x where x.entidade_id = e.id and x.titulo = c.titulo);
+  ('rotary.limeira.inovacao@conectasocial.test', 'rotary-club-limeira-inovacao', 'Rotary Club Limeira-Inovação', 'Saúde', 'Rotary Club do Distrito 4590, em Limeira, com reuniões às terças-feiras, às 20h.', 'Fundado em 2025, com o apadrinhamento do Rotaract Club de Limeira, o clube integra o Distrito 4590 do Rotary International (código RI 227204). No ano rotário 2026-27, participa da campanha Hepatite Zero, que busca eliminar as hepatites virais até 2030. Em 18 de julho de 2026, apoiou o Semil (Serviço Especializado em Moléstias Infectocontagiosas de Limeira) no Julho Amarelo, na Praça Toledo Barros, com testes rápidos de hepatites B e C, autotestes de HIV, kits de prevenção e vacinação. Fontes públicas: diretório de clubes do Distrito 4590, campanha Hepatite Zero e Diário de Limeira (29/06/2026).', 'Limeira', 'SP', 'Rua Augusto Sagioro, 185 - Parque Residencial Sthalberg', -22.5699766, -47.4206156, 2025, '', '', '', '/logos/rotary-club-limeira-inovacao.png', 'aprovada'),
+  ('rotaract.araras.uniao@conectasocial.test', 'rotaract-club-araras-uniao', 'Rotaract Club Araras-União', 'Juventude e voluntariado', 'Rotaract Club do Distrito 4590 que reúne jovens voluntários em Araras, com reuniões semanais aos sábados.', 'Fundado em 14 de agosto de 2016, com o apadrinhamento dos Rotary Clubs de Araras, Araras-Sul e Araras-Alvorada, o clube integra o Distrito 4590 do Rotary International (código RI 215256). Em 2018, a Câmara Municipal aprovou o Dia Municipal do Rotaract em Araras, comemorado em 13 de março. Em abril de 2019, voluntários do clube plantaram 51 árvores na Avenida Goffredo Teixeira da Silva Telles, com a Prefeitura e o Cras Pró Arara. O clube também participou da Campanha Araras Sem Fome, criada por clubes de serviço da cidade durante a pandemia de covid-19. Fontes públicas: diretório de clubes do Distrito 4590, Notícias de Araras (15/10/2018), Prefeitura de Araras (29/04/2019) e Gazeta Ararense.', 'Araras', 'SP', 'Rua Dr. Armando Salles de Oliveira, 105 - Centro', -22.3547285, -47.3800262, 2016, '', '', 'https://www.instagram.com/rotaractararas/', '/logos/rotaract-club-araras-uniao.png', 'aprovada')
+) as v(email, slug, nome, causa, descricao, historia, cidade, uf, endereco, latitude, longitude, ano_fundacao, email_contato, telefone, site, logo_url, status)
+join auth.users u on u.email = v.email;
 
 insert into public.novidades (entidade_id, titulo, texto, criado_em)
-select e.id, n.titulo, n.texto, now() - make_interval(days => n.dias)
-from public.entidades e
-join (values
-  ('lar-esperanca', 'Meta do leite atingida', 'Recebemos os 200 litros de leite. Obrigado a todos que ajudaram!', 3),
-  ('lar-esperanca', 'Começou a reforma da cozinha', 'O fogão industrial já foi trocado. Agora falta a instalação de gás.', 10),
-  ('instituto-semear', 'Novo turno de reforço', 'Abrimos uma turma no período da tarde para mais 20 crianças.', 5)
-) as n(slug, titulo, texto, dias) on n.slug = e.slug
-where not exists (select 1 from public.novidades x where x.entidade_id = e.id and x.titulo = n.titulo);
+select e.id, v.titulo::text, v.texto::text, v.criado_em::timestamptz
+from (values
+  ('rotary-club-limeira-inovacao', 'Julho Amarelo na Praça Toledo Barros', 'No sábado, 18 de julho, das 8h às 13h, o clube apoiou o Semil na ação do Julho Amarelo na Praça Toledo Barros, com testes rápidos de hepatites B e C, autotestes de HIV, kits de prevenção e vacinação. Fonte: Diário de Limeira, 29/06/2026.', '2026-06-29T12:00:00Z'),
+  ('rotaract-club-araras-uniao', 'Reconhecimento ao trabalho do clube', 'O clube agradeceu à vereadora Rosa pelas palavras e pelo reconhecimento ao trabalho feito em prol de Araras. Fonte: Instagram @rotaractararas, 15/11/2026.', '2026-11-15T12:00:00Z'),
+  ('rotaract-club-araras-uniao', 'Novo projeto de saúde mental', 'Na 4ª reunião do ano rotário, o clube deu continuidade ao projeto de Libras e apresentou um novo projeto voltado à saúde mental. Fonte: Instagram @rotaractararas, 18/08/2026.', '2026-08-18T12:00:00Z'),
+  ('rotaract-club-araras-uniao', 'Projeto Mãos que Falam', 'Na segunda reunião ordinária, o clube iniciou o projeto interno Mãos que Falam: a cada reunião, um associado apresenta uma palavra ou frase em Libras. Fonte: Instagram @rotaractararas, 02/08/2026.', '2026-08-02T12:00:00Z'),
+  ('rotaract-club-araras-uniao', 'CODIRC 2025-26 em Limeira', 'O clube participou da CODIRC 2025-26, realizada em Limeira nos dias 6 e 7 de junho. Fonte: Instagram @rotaractararas, 21/06/2026.', '2026-06-21T12:00:00Z'),
+  ('rotaract-club-araras-uniao', '68ª Conferência Distrital', 'O clube participou da 68ª Conferência Distrital do Distrito 4590 e vendeu bebidas beneficentes, com renda destinada à Fundação Rotária. Fonte: Instagram @rotaractararas, 09/06/2026.', '2026-06-09T12:00:00Z'),
+  ('rotaract-club-araras-uniao', 'Doação de roupas à ALARA', 'A ALARA – Associação Laço Rosa de Araras recebeu uma doação de roupas do clube. Fonte: Instagram @alara.ong, 01/06/2026.', '2026-06-01T12:00:00Z'),
+  ('rotaract-club-araras-uniao', 'Plantio de 51 árvores', 'Voluntários do clube plantaram 51 árvores na Avenida Goffredo Teixeira da Silva Telles, perto do lago do Jardim Ouro Verde, com a Prefeitura de Araras. As espécies foram escolhidas com o Cras Pró Arara. Fonte: Prefeitura de Araras, 29/04/2019.', '2019-04-29T12:00:00Z'),
+  ('rotaract-club-araras-uniao', 'Dia Municipal do Rotaract', 'A Câmara Municipal de Araras aprovou por unanimidade o projeto que institui o Dia Municipal do Rotaract, em 13 de março. Fonte: Notícias de Araras, 15/10/2018.', '2018-10-15T12:00:00Z')
+) as v(slug, titulo, texto, criado_em)
+join public.entidades e on e.slug = v.slug;
+

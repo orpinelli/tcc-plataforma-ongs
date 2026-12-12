@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-01T23:01:35.889Z",
+  "geradoEm": "2026-12-12T17:03:16.496Z",
   "mvps": {
     "A": {
       "nome": "MVP A (sem padrões)",
@@ -3219,11 +3219,11 @@
     "A": {
       "arquivosJs": 23,
       "kbJs": 903.2,
-      "kbJsGzip": 268.7
+      "kbJsGzip": 268.8
     },
     "B": {
       "arquivosJs": 21,
-      "kbJs": 694,
+      "kbJs": 694.1,
       "kbJsGzip": 220.8
     }
   }

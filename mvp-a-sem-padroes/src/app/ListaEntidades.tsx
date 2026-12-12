@@ -72,7 +72,7 @@ export default function ListaEntidades({ entidades }: { entidades: Entidade[] })
     filtradas.sort((a, b) => (distancia(a) ?? Infinity) - (distancia(b) ?? Infinity));
   }
 
-  let resumo = filtradas.length === 1 ? "1 ONG encontrada" : filtradas.length + " ONGs encontradas";
+  let resumo = filtradas.length === 1 ? "1 organização encontrada" : filtradas.length + " organizações encontradas";
   if (cidade) resumo += " em " + cidade + " - " + uf;
   else if (uf) resumo += " em " + uf;
   if (posicao) resumo += " · ordenadas pela distância até você";

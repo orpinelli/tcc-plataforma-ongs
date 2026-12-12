@@ -2,7 +2,7 @@ import { Cartao } from "@/components/molecules";
 import { tituloSecao } from "./estilos";
 
 const PASSOS = [
-  { titulo: "A ONG se cadastra", texto: "Conta sua história, informa onde fica e é aprovada pela administração." },
+  { titulo: "A organização se cadastra", texto: "Conta sua história, informa onde fica e é aprovada pela administração." },
   { titulo: "Divulga o que precisa", texto: "Dinheiro ou itens específicos, com meta e quanto já foi arrecadado." },
   { titulo: "Presta contas", texto: "Cada gasto fica público: data, descrição, categoria e valor." },
 ];

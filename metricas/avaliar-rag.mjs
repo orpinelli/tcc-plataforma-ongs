@@ -18,6 +18,8 @@ export function resumir(itens) {
     acertoPrimeiraFontePct: pct(dentro.filter((i) => pos(i) === 0).length, dentro.length),
     acertoTresPrimeirasPct: pct(dentro.filter((i) => pos(i) >= 0 && pos(i) < 3).length, dentro.length),
     naoEncontreiIndevidoPct: pct(dentro.filter((i) => NAO_ENCONTREI.test(i.resposta)).length, dentro.length),
+    // Resposta traz o fato esperado (campo "contem" da pergunta), sem diferenciar maiúsculas.
+    fatoCorretoPct: pct(dentro.filter((i) => i.contem && i.resposta.toLowerCase().includes(i.contem.toLowerCase())).length, dentro.filter((i) => i.contem).length),
     recusaCorretaForaDoEscopoPct: pct(fora.filter((i) => NAO_ENCONTREI.test(i.resposta)).length, fora.length),
     erros: itens.filter((i) => i.erro).length,
     tempoMedioMs: Math.round(itens.reduce((s, i) => s + i.ms, 0) / itens.length),

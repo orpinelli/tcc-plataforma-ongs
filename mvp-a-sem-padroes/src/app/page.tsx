@@ -30,17 +30,17 @@ export default async function Home() {
             quem ajuda a quem precisa.
           </h1>
           <p className="mx-auto mt-5 max-w-[360px] text-[clamp(13px,1.02vw,15.5px)] leading-snug text-apoio">
-            Não é mais uma vitrine. É um lugar para ver o que cada ONG precisa e como cada doação é usada.
+            Não é mais uma vitrine. É um lugar para ver o que cada organização precisa e como cada doação é usada.
           </p>
           <div className="brilho-arco-iris mt-[clamp(34px,3.6vw,52px)]">
             <Link href="/entidades" className="inline-block rounded-full bg-tinta px-5 py-[11px] text-[13.5px] font-medium text-white transition hover:-translate-y-px">
-              Encontrar uma ONG
+              Encontrar uma organização
             </Link>
           </div>
         </div>
         <div className="absolute inset-x-0 bottom-[clamp(28px,6vh,64px)] z-10 flex flex-wrap justify-center gap-x-[clamp(26px,4.6vw,66px)] gap-y-3 px-4 text-[clamp(14px,1.18vw,17px)] font-medium tracking-tight text-[#8d8d8d]">
           <span>
-            <strong className="text-tinta">{lista.length}</strong> ONGs aprovadas
+            <strong className="text-tinta">{lista.length}</strong> organizações aprovadas
           </span>
           <span>
             <strong className="text-tinta">{necessidadesAbertas}</strong> necessidades abertas
@@ -60,7 +60,7 @@ export default async function Home() {
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           <div className="rounded-2xl border border-borda bg-white p-6">
             <p className="text-sm text-suave">01</p>
-            <h3 className="mt-3 font-medium">A ONG se cadastra</h3>
+            <h3 className="mt-3 font-medium">A organização se cadastra</h3>
             <p className="mt-2 text-sm text-apoio">Conta sua história, informa onde fica e é aprovada pela administração.</p>
           </div>
           <div className="rounded-2xl border border-borda bg-white p-6">
@@ -78,7 +78,7 @@ export default async function Home() {
 
       <section className="mx-auto max-w-6xl px-6 pb-24">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 className="text-[clamp(28px,2.6vw,44px)] font-medium tracking-tight">ONGs em destaque</h2>
+          <h2 className="text-[clamp(28px,2.6vw,44px)] font-medium tracking-tight">Organizações em destaque</h2>
           <Link href="/entidades" className="text-sm text-apoio underline-offset-4 hover:text-black hover:underline">
             Ver todas
           </Link>
@@ -120,7 +120,7 @@ export default async function Home() {
           <div>
             <h2 className="text-[clamp(28px,2.6vw,44px)] font-medium tracking-tight">Transparência em primeiro lugar</h2>
             <p className="mt-4 text-apoio">
-              Cada ONG publica como usou os recursos recebidos. Assim, quem doa acompanha o resultado, e quem recebe ganha credibilidade.
+              Cada organização publica como usou os recursos recebidos. Assim, quem doa acompanha o resultado, e quem recebe ganha credibilidade.
             </p>
           </div>
           <div className="grid grid-cols-2 gap-4">
@@ -137,10 +137,10 @@ export default async function Home() {
       </section>
 
       <section className="mx-auto max-w-6xl px-6 py-24 text-center">
-        <h2 className="text-[clamp(28px,2.6vw,44px)] font-medium tracking-tight">Você representa uma ONG?</h2>
+        <h2 className="text-[clamp(28px,2.6vw,44px)] font-medium tracking-tight">Você representa uma ONG ou um clube de serviço?</h2>
         <p className="mx-auto mt-3 max-w-md text-apoio">Cadastre sua entidade, divulgue o que precisa e mostre o impacto de cada doação.</p>
         <Link href="/cadastrar" className="mt-8 inline-block rounded-full bg-tinta px-5 py-[11px] text-[13.5px] font-medium text-white transition hover:-translate-y-px">
-          Cadastrar minha ONG
+          Cadastrar minha organização
         </Link>
       </section>
     </div>

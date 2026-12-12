@@ -6,7 +6,7 @@ import { botaoPilula } from "./estilos";
 
 export function Hero({ estatisticas }: { estatisticas: EstatisticasPublicas }) {
   const numeros = [
-    { valor: estatisticas.ongsAprovadas, rotulo: "ONGs aprovadas" },
+    { valor: estatisticas.ongsAprovadas, rotulo: "organizações aprovadas" },
     { valor: estatisticas.necessidadesAbertas, rotulo: "necessidades abertas" },
     { valor: formatarMoedaInteira(estatisticas.totalPrestado), rotulo: "em prestação de contas" },
     { valor: estatisticas.causas.length, rotulo: "causas" },
@@ -21,11 +21,11 @@ export function Hero({ estatisticas }: { estatisticas: EstatisticasPublicas }) {
           quem ajuda a quem precisa.
         </h1>
         <p className="mx-auto mt-5 max-w-[360px] text-[clamp(13px,1.02vw,15.5px)] leading-snug text-apoio">
-          Não é mais uma vitrine. É um lugar para ver o que cada ONG precisa e como cada doação é usada.
+          Não é mais uma vitrine. É um lugar para ver o que cada organização precisa e como cada doação é usada.
         </p>
         <div className="brilho-arco-iris mt-[clamp(34px,3.6vw,52px)]">
           <Link href="/entidades" className={botaoPilula}>
-            Encontrar uma ONG
+            Encontrar uma organização
           </Link>
         </div>
       </div>

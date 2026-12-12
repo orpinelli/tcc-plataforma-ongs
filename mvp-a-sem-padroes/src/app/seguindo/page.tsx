@@ -22,11 +22,11 @@ export default function Seguindo() {
   return (
     <div className="mx-auto max-w-6xl px-6 pt-32 pb-20">
       <section className="mb-10">
-        <h1 className="text-[clamp(32px,3vw,52px)] font-medium tracking-[-0.03em] text-tinta">ONGs que você segue</h1>
+        <h1 className="text-[clamp(32px,3vw,52px)] font-medium tracking-[-0.03em] text-tinta">Organizações que você segue</h1>
         <p className="mt-2 text-apoio">A lista fica salva apenas neste navegador.</p>
       </section>
       {ongs.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-borda bg-white p-8 text-center text-suave">Você ainda não segue nenhuma ONG.</div>
+        <div className="rounded-2xl border border-dashed border-borda bg-white p-8 text-center text-suave">Você ainda não segue nenhuma organização.</div>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {ongs.map((o) => (

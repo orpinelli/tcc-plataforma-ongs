@@ -9,18 +9,18 @@ São três sites, todos do mesmo repositório:
 | `painel-tcc` | `painel-tcc` | https://painel-tcc-ruddy.vercel.app |
 
 ## Supabase na nuvem
-Projeto `tcc-plataforma-ongs` (região São Paulo), já com as tabelas, as regras de segurança e os dados de exemplo.
+Projeto `tcc-plataforma-ongs` (região São Paulo), já com as tabelas, as regras de segurança e os clubes cadastrados.
 
 Ajustes manuais no painel do Supabase:
 1. **Authentication › URL Configuration:** *Site URL* = endereço do MVP A; em *Redirect URLs*, adicione os endereços dos dois MVPs.
 2. **Authentication › Sign In / Providers › Email:** desative **Confirm email** se quiser criar contas de teste sem confirmar o e-mail.
 
-Para recriar os dados: rode `supabase/seed-nuvem.sql` no **SQL Editor**.
+Para recriar os dados: rode `supabase/seed-nuvem.sql` no **SQL Editor** (gerado por `node scripts/gerar-seed-sql.mjs`). As contas recebem senhas aleatórias; defina-as com `node scripts/definir-senha.mjs <e-mail>`.
 
 ## Ativar o assistente (RAG) na nuvem
 1. Cadastre `GEMINI_API_KEY` nos projetos `mvp-a-sem-padroes` e `mvp-b-com-padroes` (*Settings › Environment Variables*) e clique em **Redeploy**.
-2. Indexe os dados de exemplo uma única vez, por **uma** destas opções:
-   - **Sem instalar nada:** entre como cada entidade (`lar.esperanca@`, `semear@`, `patas.unidas@exemplo.org`), abra **Dados da entidade** e clique em **Salvar alterações**.
+2. Indexe os dados uma única vez, por **uma** destas opções:
+   - **Sem instalar nada:** entre como cada clube (`rotary.limeira.inovacao@` e `rotaract.araras.uniao@conectasocial.test`), abra **Dados da entidade** e clique em **Salvar alterações**.
    - **Pelo computador:** no `.env` da raiz, coloque `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (Supabase › *Project Settings › API Keys*) e `GEMINI_API_KEY`; rode `npm run rag:indexar`.
 
 ## Variáveis de ambiente na Vercel

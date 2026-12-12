@@ -42,7 +42,7 @@ export default function Assistente() {
   return (
     <section className="mb-8 rounded-2xl border border-borda bg-white p-5">
       <h2 className="font-semibold text-tinta">Pergunte ao assistente</h2>
-      <p className="mt-1 text-sm text-apoio">Ex.: &quot;Quem precisa de ração?&quot; ou &quot;Como o Lar Esperança usou as doações?&quot;</p>
+      <p className="mt-1 text-sm text-apoio">Ex.: &quot;Quais projetos o Rotaract Club Araras-União tem?&quot; ou &quot;Quem faz ações contra hepatites em Limeira?&quot;</p>
       <form onSubmit={perguntar} className="mt-3 flex flex-col gap-2 sm:flex-row">
         <input
           value={pergunta}

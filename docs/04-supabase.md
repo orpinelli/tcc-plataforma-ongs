@@ -13,7 +13,7 @@ Faz tudo: sobe o Supabase, cria o `.env`, coloca os dados e abre os MVPs.
 | --- | --- |
 | `npm run supabase:iniciar` | Liga o Supabase |
 | `npm run env:local` | Cria `.env` com as chaves locais |
-| `npm run seed` | Recria os dados de exemplo |
+| `npm run seed` | Recria as contas e os clubes cadastrados |
 | `npm run supabase:resetar` | Apaga o banco, reaplica as tabelas e os dados |
 | `npm run supabase:parar` | Desliga |
 

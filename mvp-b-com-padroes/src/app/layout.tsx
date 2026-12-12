@@ -6,8 +6,8 @@ import { obterUsuarioAtual } from "@/features/auth/sessao";
 import { NotificacaoProvider } from "@/providers/NotificacaoProvider";
 
 export const metadata: Metadata = {
-  title: "Conecta ONGs - MVP B",
-  description: "Plataforma para ONGs divulgarem suas necessidades e prestarem contas.",
+  title: "Conecta Social - MVP B",
+  description: "Plataforma para ONGs e clubes de serviço divulgarem suas necessidades e prestarem contas.",
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {

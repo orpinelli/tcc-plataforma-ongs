@@ -138,7 +138,7 @@ export const FLUXOS: { id: string; titulo: string; resumo: string; A: Fluxo; B: 
         banco(2, 0),
       ],
       passos: [
-        { de: "usuario", para: "pagina", texto: "O visitante abre Encontrar ONGs." },
+        { de: "usuario", para: "pagina", texto: "O visitante abre Encontrar organizações." },
         { de: "pagina", para: "banco", texto: "A página busca as ONGs aprovadas." },
         { de: "pagina", para: "lista", texto: "Tudo vai para um componente de cliente." },
         { de: "usuario", para: "lista", texto: "Escolhe estado e cidade: useState e filtro no mesmo arquivo." },
@@ -161,7 +161,7 @@ export const FLUXOS: { id: string; titulo: string; resumo: string; A: Fluxo; B: 
         banco(4, 0),
       ],
       passos: [
-        { de: "usuario", para: "rota", texto: "O visitante abre Encontrar ONGs." },
+        { de: "usuario", para: "rota", texto: "O visitante abre Encontrar organizações." },
         { de: "rota", para: "container", texto: "A rota chama o container." },
         { de: "container", para: "repo", texto: "O container pede as ONGs ao repositório." },
         { de: "repo", para: "banco", texto: "SELECT nas entidades aprovadas." },

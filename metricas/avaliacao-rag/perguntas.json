@@ -1,67 +1,83 @@
 [
   {
-    "pergunta": "Onde posso ajudar com castração de animais de rua em Florianópolis?",
-    "esperado": "patinhas-de-floripa"
+    "pergunta": "Qual clube de serviço apoiou o Julho Amarelo em Limeira?",
+    "esperado": "rotary-club-limeira-inovacao",
+    "contem": "Limeira-Inovação"
   },
   {
-    "pergunta": "Qual entidade oferece aulas gratuitas de música e orquestra jovem?",
-    "esperado": "musica-para-todos"
+    "pergunta": "Onde foi a ação de testagem de hepatites em Limeira?",
+    "esperado": "rotary-club-limeira-inovacao",
+    "contem": "Toledo Barros"
   },
   {
-    "pergunta": "Existe alguma ONG que apoia a população em situação de rua em São Paulo?",
-    "esperado": "abraco-solidario"
+    "pergunta": "Quem participa da campanha Hepatite Zero na plataforma?",
+    "esperado": "rotary-club-limeira-inovacao",
+    "contem": "Limeira-Inovação"
   },
   {
-    "pergunta": "Quem faz plantio de mudas nativas e educação ambiental em Brasília?",
-    "esperado": "rede-verde-cerrado"
+    "pergunta": "Qual é o código do Rotary International do clube de Limeira?",
+    "esperado": "rotary-club-limeira-inovacao",
+    "contem": "227204"
   },
   {
-    "pergunta": "Qual ONG oferece reforço escolar e alfabetização de adultos em Salvador?",
-    "esperado": "instituto-aprender-juntos"
+    "pergunta": "Qual clube é padrinho do Rotary Club Limeira-Inovação?",
+    "esperado": "rotary-club-limeira-inovacao",
+    "contem": "Rotaract Club de Limeira"
   },
   {
-    "pergunta": "Procuro uma casa de longa permanência para idosos em Belo Horizonte.",
-    "esperado": "lar-bem-viver"
+    "pergunta": "Em que dia da semana o Rotary Club Limeira-Inovação se reúne?",
+    "esperado": "rotary-club-limeira-inovacao",
+    "contem": "terça"
   },
   {
-    "pergunta": "Qual instituição acolhe e capacita mulheres em Porto Alegre?",
-    "esperado": "casa-acolher-mulheres"
+    "pergunta": "Qual organização tem foco em saúde em Limeira?",
+    "esperado": "rotary-club-limeira-inovacao",
+    "contem": "Limeira-Inovação"
   },
   {
-    "pergunta": "Tem algum projeto de futebol para crianças no Rio de Janeiro?",
-    "esperado": "projeto-bola-na-rede"
+    "pergunta": "Quando o Rotaract Club Araras-União foi fundado?",
+    "esperado": "rotaract-club-araras-uniao",
+    "contem": "2016"
   },
   {
-    "pergunta": "Quem oferece fisioterapia para pessoas com deficiência em Fortaleza?",
-    "esperado": "associacao-incluir"
+    "pergunta": "Quais Rotary Clubs apadrinham o Rotaract de Araras?",
+    "esperado": "rotaract-club-araras-uniao",
+    "contem": "Alvorada"
   },
   {
-    "pergunta": "Qual ONG ensina dança e artesanato maranhense?",
-    "esperado": "ponto-de-cultura-raizes"
+    "pergunta": "Quantas árvores o Rotaract plantou em Araras em 2019?",
+    "esperado": "rotaract-club-araras-uniao",
+    "contem": "51"
   },
   {
-    "pergunta": "Qual banco de alimentos repassa doações para 40 entidades da região?",
-    "esperado": "banco-de-alimentos-vale"
+    "pergunta": "Em que data é o Dia Municipal do Rotaract em Araras?",
+    "esperado": "rotaract-club-araras-uniao",
+    "contem": "13 de março"
   },
   {
-    "pergunta": "Quem faz mutirões de saúde em bairros periféricos de Belém?",
-    "esperado": "saude-em-movimento"
+    "pergunta": "Qual clube participou da Campanha Araras Sem Fome?",
+    "esperado": "rotaract-club-araras-uniao",
+    "contem": "Araras-União"
   },
   {
-    "pergunta": "Onde há um clube de leitura aberto em Campinas?",
-    "esperado": "biblioteca-comunitaria-ler-mais"
+    "pergunta": "Existe algum clube de jovens voluntários em Araras?",
+    "esperado": "rotaract-club-araras-uniao",
+    "contem": "Rotaract"
   },
   {
-    "pergunta": "Qual projeto faz coleta seletiva gerando renda para catadores?",
-    "esperado": "recicla-bairro"
+    "pergunta": "Qual é o código RI do Rotaract Club Araras-União?",
+    "esperado": "rotaract-club-araras-uniao",
+    "contem": "215256"
   },
   {
-    "pergunta": "Onde há um centro-dia com atividades para idosos em Natal?",
-    "esperado": "amparo-idosos-natal"
+    "pergunta": "Com quem o Rotaract escolheu as espécies das árvores plantadas?",
+    "esperado": "rotaract-club-araras-uniao",
+    "contem": "Pró Arara"
   },
   {
-    "pergunta": "Qual abrigo resgata cães e gatos abandonados em Curitiba?",
-    "esperado": "abrigo-quatro-patas"
+    "pergunta": "Qual clube se reúne aos sábados?",
+    "esperado": "rotaract-club-araras-uniao",
+    "contem": "Araras-União"
   },
   {
     "pergunta": "Qual é a capital da Austrália?",
@@ -76,8 +92,8 @@
     "esperado": null
   },
   {
-    "pergunta": "Qual ONG faz reformas emergenciais em moradias precárias em Manaus?",
+    "pergunta": "Qual clube de serviço atua em Manaus?",
     "esperado": null,
-    "observacao": "ONG cadastrada, mas ainda pendente de aprovação: não pode aparecer"
+    "observacao": "Nenhuma organização cadastrada em Manaus"
   }
 ]

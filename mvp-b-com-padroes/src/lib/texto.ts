@@ -3,14 +3,14 @@ export function normalizarTexto(texto: string) {
   return texto.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
 }
 
-/** Gera o endereço da página a partir do nome. Ex.: "Lar Esperança" -> "lar-esperanca". */
+/** Gera o endereço da página a partir do nome. Ex.: "Rotaract Club Araras-União" -> "rotaract-club-araras-uniao". */
 export function gerarSlug(texto: string) {
   return normalizarTexto(texto)
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
 }
 
-/** Iniciais das duas primeiras palavras relevantes. Ex.: "Lar Esperança" -> "LE". */
+/** Iniciais das duas primeiras palavras relevantes. Ex.: "Conecta Social" -> "CS". */
 export function iniciais(nome: string) {
   return nome
     .split(" ")

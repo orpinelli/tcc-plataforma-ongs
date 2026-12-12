@@ -12,7 +12,7 @@ export function Transparencia({ totalPrestado, necessidadesAbertas }: { totalPre
         <div>
           <h2 className={tituloSecao}>Transparência em primeiro lugar</h2>
           <p className="mt-4 text-apoio">
-            Cada ONG publica como usou os recursos recebidos. Assim, quem doa acompanha o resultado, e quem recebe ganha credibilidade.
+            Cada organização publica como usou os recursos recebidos. Assim, quem doa acompanha o resultado, e quem recebe ganha credibilidade.
           </p>
         </div>
         <div className="grid grid-cols-2 gap-4">
