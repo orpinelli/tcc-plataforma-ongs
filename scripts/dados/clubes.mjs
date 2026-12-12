@@ -1,6 +1,6 @@
 // Dados reais dos dois clubes de serviço cadastrados na plataforma.
 // Só entram dados públicos e verificados (consulta em 12/12/2026); cada campo indica a fonte.
-// O acervo completo da pesquisa (fontes F01–F35) está em docs/11-clubes-de-servico.md.
+// Resumo das fontes e divergências em docs/11-clubes-de-servico.md (acervo completo: fontes F01–F35).
 // Necessidades, campanhas e prestação de contas ficam vazias: esses números não são públicos
 // e devem ser cadastrados pelos próprios clubes na plataforma.
 // Usado por scripts/seed.mjs, scripts/gerar-seed-sql.mjs e scripts/gerar-logos.py.

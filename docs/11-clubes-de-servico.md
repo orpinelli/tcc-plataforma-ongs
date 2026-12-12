@@ -37,7 +37,7 @@ A plataforma passou a se chamar **Conecta Social** e atende **ONGs e clubes de s
 - [Gazeta Ararense – Campanha Araras Sem Fome](https://www.gazetaararense.com.br/post/clubes-de-servi%C3%A7o-criam-a-campanha-araras-sem-fome-para-ajudar-fam%C3%ADlias-vulner%C3%A1veis).
 - [Instagram @rotaractararas](https://www.instagram.com/rotaractararas/) e [Instagram @alara.ong](https://www.instagram.com/alara.ong/p/DZD7_pdtLUc/).
 
-O acervo completo (35 fontes, diretorias, projetos, eventos e pendências) está no documento "Acervo institucional – Rotary Club Limeira-Inovação e Rotaract Club Araras-União" e na planilha que o acompanha, fora do repositório.
+O acervo completo (34 fontes consultadas, diretorias, projetos, eventos e pendências) está no documento "Acervo institucional – Rotary Club Limeira-Inovação e Rotaract Club Araras-União" e na planilha que o acompanha, fora do repositório.
 
 ## Contas de acesso
 
