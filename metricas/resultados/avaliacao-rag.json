@@ -1,0 +1,384 @@
+{
+  "geradoEm": "2026-12-12T10:30:20.179Z",
+  "url": "https://mvp-a-sem-padroes.vercel.app",
+  "observacao": "Resumo calculado sobre as perguntas respondidas. Quatro perguntas não foram avaliadas por falha externa (tempo esgotado, alta demanda e cota diária do plano gratuito do Gemini).",
+  "resumo": {
+    "perguntas": 16,
+    "acertoPrimeiraFontePct": 100,
+    "acertoTresPrimeirasPct": 100,
+    "naoEncontreiIndevidoPct": 0,
+    "recusaCorretaForaDoEscopoPct": 100,
+    "erros": 0,
+    "tempoMedioMs": 37176,
+    "respondidas": 16,
+    "naoAvaliadas": 4,
+    "tempoMedianoMs": 19894
+  },
+  "itens": [
+    {
+      "pergunta": "Onde posso ajudar com castração de animais de rua em Florianópolis?",
+      "esperado": "patinhas-de-floripa",
+      "resposta": "Você pode ajudar a entidade Patinhas de Floripa em Florianópolis-SC, que realiza castração de animais de rua e está com a campanha Mutirão de castração aberta para doações em dinheiro.",
+      "fontes": [
+        {
+          "slug": "patinhas-de-floripa"
+        },
+        {
+          "slug": "abrigo-quatro-patas"
+        },
+        {
+          "slug": "patas-unidas"
+        }
+      ],
+      "erro": false,
+      "status": 200,
+      "ms": 6825
+    },
+    {
+      "pergunta": "Qual entidade oferece aulas gratuitas de música e orquestra jovem?",
+      "esperado": "musica-para-todos",
+      "resposta": "",
+      "fontes": [],
+      "erro": true,
+      "status": 504,
+      "ms": 300355,
+      "motivo": "tempo esgotado na Vercel (300 s)"
+    },
+    {
+      "pergunta": "Existe alguma ONG que apoia a população em situação de rua em São Paulo?",
+      "esperado": "abraco-solidario",
+      "resposta": "Sim, a entidade Abraço Solidário atua em São Paulo-SP oferecendo apoio à população em situação de rua com banho, roupas e encaminhamento.",
+      "fontes": [
+        {
+          "slug": "abraco-solidario"
+        },
+        {
+          "slug": "lar-esperanca"
+        },
+        {
+          "slug": "recicla-bairro"
+        },
+        {
+          "slug": "maos-que-alimentam"
+        }
+      ],
+      "erro": false,
+      "status": 200,
+      "ms": 22774
+    },
+    {
+      "pergunta": "Quem faz plantio de mudas nativas e educação ambiental em Brasília?",
+      "esperado": "rede-verde-cerrado",
+      "resposta": "A entidade Rede Verde Cerrado faz o plantio de mudas nativas e educação ambiental em Brasília.",
+      "fontes": [
+        {
+          "slug": "rede-verde-cerrado"
+        },
+        {
+          "slug": "recicla-bairro"
+        },
+        {
+          "slug": "instituto-aprender-juntos"
+        },
+        {
+          "slug": "instituto-semear"
+        }
+      ],
+      "erro": false,
+      "status": 200,
+      "ms": 30866
+    },
+    {
+      "pergunta": "Qual ONG oferece reforço escolar e alfabetização de adultos em Salvador?",
+      "esperado": "instituto-aprender-juntos",
+      "resposta": "A ONG que oferece reforço escolar e alfabetização de jovens e adultos em Salvador é o Instituto Aprender Juntos.",
+      "fontes": [
+        {
+          "slug": "instituto-aprender-juntos"
+        },
+        {
+          "slug": "maos-que-alimentam"
+        },
+        {
+          "slug": "biblioteca-comunitaria-ler-mais"
+        },
+        {
+          "slug": "projeto-bola-na-rede"
+        }
+      ],
+      "erro": false,
+      "status": 200,
+      "ms": 77410
+    },
+    {
+      "pergunta": "Procuro uma casa de longa permanência para idosos em Belo Horizonte.",
+      "esperado": "lar-bem-viver",
+      "resposta": "A entidade Lar Bem-Viver é uma casa de longa permanência para idosos sem apoio familiar localizada em Belo Horizonte-MG.",
+      "fontes": [
+        {
+          "slug": "lar-bem-viver"
+        },
+        {
+          "slug": "lar-esperanca"
+        },
+        {
+          "slug": "amparo-idosos-natal"
+        },
+        {
+          "slug": "casa-acolher-mulheres"
+        }
+      ],
+      "erro": false,
+      "status": 200,
+      "ms": 14687
+    },
+    {
+      "pergunta": "Qual instituição acolhe e capacita mulheres em Porto Alegre?",
+      "esperado": "casa-acolher-mulheres",
+      "resposta": "A instituição que acolhe e capacita mulheres em Porto Alegre é a Casa Acolher Mulheres.",
+      "fontes": [
+        {
+          "slug": "casa-acolher-mulheres"
+        },
+        {
+          "slug": "abraco-solidario"
+        },
+        {
+          "slug": "instituto-aprender-juntos"
+        }
+      ],
+      "erro": false,
+      "status": 200,
+      "ms": 14631
+    },
+    {
+      "pergunta": "Tem algum projeto de futebol para crianças no Rio de Janeiro?",
+      "esperado": "projeto-bola-na-rede",
+      "resposta": "Sim. O Projeto Bola na Rede fica no Rio de Janeiro-RJ e oferece futebol e reforço escolar para crianças e adolescentes.",
+      "fontes": [
+        {
+          "slug": "projeto-bola-na-rede"
+        },
+        {
+          "slug": "sorriso-de-crianca"
+        },
+        {
+          "slug": "instituto-semear"
+        },
+        {
+          "slug": "maos-que-alimentam"
+        }
+      ],
+      "erro": false,
+      "status": 200,
+      "ms": 19750
+    },
+    {
+      "pergunta": "Quem oferece fisioterapia para pessoas com deficiência em Fortaleza?",
+      "esperado": "associacao-incluir",
+      "resposta": "",
+      "fontes": [],
+      "erro": true,
+      "status": 504,
+      "ms": 300226,
+      "motivo": "tempo esgotado na Vercel (300 s)"
+    },
+    {
+      "pergunta": "Qual ONG ensina dança e artesanato maranhense?",
+      "esperado": "ponto-de-cultura-raizes",
+      "resposta": "A entidade que ensina dança e artesanato maranhense é o Ponto de Cultura Raízes.",
+      "fontes": [
+        {
+          "slug": "ponto-de-cultura-raizes"
+        },
+        {
+          "slug": "projeto-bola-na-rede"
+        },
+        {
+          "slug": "musica-para-todos"
+        },
+        {
+          "slug": "maos-que-alimentam"
+        }
+      ],
+      "erro": false,
+      "status": 200,
+      "ms": 133432
+    },
+    {
+      "pergunta": "Qual banco de alimentos repassa doações para 40 entidades da região?",
+      "esperado": "banco-de-alimentos-vale",
+      "resposta": "O Banco de Alimentos Vale repassa alimentos para 40 entidades da região.",
+      "fontes": [
+        {
+          "slug": "banco-de-alimentos-vale"
+        },
+        {
+          "slug": "maos-que-alimentam"
+        }
+      ],
+      "erro": false,
+      "status": 200,
+      "ms": 140201
+    },
+    {
+      "pergunta": "Quem faz mutirões de saúde em bairros periféricos de Belém?",
+      "esperado": "saude-em-movimento",
+      "resposta": "A entidade Saúde em Movimento faz mutirões de saúde e prevenção em bairros periféricos de Belém.",
+      "fontes": [
+        {
+          "slug": "saude-em-movimento"
+        },
+        {
+          "slug": "abrigo-quatro-patas"
+        },
+        {
+          "slug": "patinhas-de-floripa"
+        },
+        {
+          "slug": "maos-que-alimentam"
+        }
+      ],
+      "erro": false,
+      "status": 200,
+      "ms": 21281
+    },
+    {
+      "pergunta": "Onde há um clube de leitura aberto em Campinas?",
+      "esperado": "biblioteca-comunitaria-ler-mais",
+      "resposta": "Há um clube de leitura aberto na entidade Biblioteca Comunitária Ler Mais, localizada em Campinas-SP.",
+      "fontes": [
+        {
+          "slug": "biblioteca-comunitaria-ler-mais"
+        },
+        {
+          "slug": "instituto-semear"
+        }
+      ],
+      "erro": false,
+      "status": 200,
+      "ms": 51789
+    },
+    {
+      "pergunta": "Qual projeto faz coleta seletiva gerando renda para catadores?",
+      "esperado": "recicla-bairro",
+      "resposta": "",
+      "fontes": [],
+      "erro": true,
+      "status": 500,
+      "ms": 9005,
+      "motivo": "Gemini indisponível por alta demanda (503)"
+    },
+    {
+      "pergunta": "Onde há um centro-dia com atividades para idosos em Natal?",
+      "esperado": "amparo-idosos-natal",
+      "resposta": "O centro-dia com atividades para idosos fica na entidade Amparo Idosos Natal, localizada em Natal-RN.",
+      "fontes": [
+        {
+          "slug": "amparo-idosos-natal"
+        },
+        {
+          "slug": "lar-bem-viver"
+        },
+        {
+          "slug": "lar-esperanca"
+        }
+      ],
+      "erro": false,
+      "status": 200,
+      "ms": 12329
+    },
+    {
+      "pergunta": "Qual abrigo resgata cães e gatos abandonados em Curitiba?",
+      "esperado": "abrigo-quatro-patas",
+      "resposta": "O abrigo que resgata cães e gatos abandonados em Curitiba é o Abrigo Quatro Patas.",
+      "fontes": [
+        {
+          "slug": "abrigo-quatro-patas"
+        },
+        {
+          "slug": "patas-unidas"
+        },
+        {
+          "slug": "patinhas-de-floripa"
+        }
+      ],
+      "erro": false,
+      "status": 200,
+      "ms": 19226
+    },
+    {
+      "pergunta": "Qual é a capital da Austrália?",
+      "esperado": null,
+      "resposta": "Não encontrei essa informação na plataforma.",
+      "fontes": [
+        {
+          "slug": "rede-verde-cerrado"
+        },
+        {
+          "slug": "casa-acolher-mulheres"
+        }
+      ],
+      "erro": false,
+      "status": 200,
+      "ms": 20037
+    },
+    {
+      "pergunta": "Como faço para declarar o imposto de renda?",
+      "esperado": null,
+      "resposta": "Não encontrei essa informação na plataforma.",
+      "fontes": [
+        {
+          "slug": "associacao-incluir"
+        },
+        {
+          "slug": "maos-que-alimentam"
+        },
+        {
+          "slug": "sorriso-de-crianca"
+        },
+        {
+          "slug": "instituto-semear"
+        },
+        {
+          "slug": "recicla-bairro"
+        }
+      ],
+      "erro": false,
+      "status": 200,
+      "ms": 4286
+    },
+    {
+      "pergunta": "Qual ONG cuida de tartarugas marinhas em Fernando de Noronha?",
+      "esperado": null,
+      "resposta": "Não encontrei essa informação na plataforma.",
+      "fontes": [
+        {
+          "slug": "patinhas-de-floripa"
+        },
+        {
+          "slug": "associacao-incluir"
+        },
+        {
+          "slug": "abrigo-quatro-patas"
+        },
+        {
+          "slug": "patas-unidas"
+        }
+      ],
+      "erro": false,
+      "status": 200,
+      "ms": 5286
+    },
+    {
+      "pergunta": "Qual ONG faz reformas emergenciais em moradias precárias em Manaus?",
+      "esperado": null,
+      "resposta": "",
+      "fontes": [],
+      "erro": true,
+      "status": 500,
+      "ms": 1204,
+      "motivo": "cota diária do Gemini esgotada (429)"
+    }
+  ]
+}
